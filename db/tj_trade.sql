@@ -1,0 +1,87 @@
+CREATE TABLE `cart` (
+  `id` bigint NOT NULL COMMENT '购物车条目id',
+  `user_id` bigint NOT NULL COMMENT '用户id',
+  `course_id` bigint NOT NULL COMMENT '课程id',
+  `cover_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '课程封面路径',
+  `course_name` varchar(255) NOT NULL COMMENT '课程名称',
+  `price` int NOT NULL COMMENT '单价',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='购物车条目信息，也就是购物车中的课程';
+
+CREATE TABLE `order` (
+  `id` bigint NOT NULL COMMENT '订单id',
+  `user_id` bigint NOT NULL COMMENT '用户id',
+  `pay_order_no` bigint DEFAULT NULL COMMENT '交易流水支付单号',
+  `status` tinyint NOT NULL DEFAULT '1' COMMENT '订单状态，1：待支付，2：已支付，3：已关闭，4：已完成，5：已报名，6：已申请退款',
+  `message` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '状态备注',
+  `total_amount` int NOT NULL COMMENT '订单总金额，单位分',
+  `real_amount` int NOT NULL COMMENT '实付金额，单位分',
+  `discount_amount` int NOT NULL DEFAULT '0' COMMENT '优惠金额，单位分',
+  `pay_channel` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT '' COMMENT '支付渠道',
+  `coupon_ids` json DEFAULT NULL COMMENT '优惠券id',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建订单时间',
+  `pay_time` datetime DEFAULT NULL COMMENT '支付时间',
+  `close_time` datetime DEFAULT NULL COMMENT '订单关闭时间',
+  `finish_time` datetime DEFAULT NULL COMMENT '订单完成时间，支付后30天',
+  `refund_time` datetime DEFAULT NULL COMMENT '申请退款时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `creater` bigint NOT NULL COMMENT '创建人',
+  `updater` bigint NOT NULL COMMENT '更新人',
+  `deleted` tinyint NOT NULL DEFAULT '0' COMMENT '逻辑删除',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='订单';
+
+CREATE TABLE `order_detail` (
+  `id` bigint NOT NULL COMMENT '订单明细id',
+  `order_id` bigint NOT NULL COMMENT '订单id',
+  `user_id` bigint NOT NULL COMMENT '用户id',
+  `course_id` bigint NOT NULL COMMENT '课程id',
+  `price` int NOT NULL COMMENT '课程价格',
+  `name` varchar(128) NOT NULL COMMENT '课程名称',
+  `cover_url` varchar(255) NOT NULL COMMENT '封面地址',
+  `valid_duration` int DEFAULT NULL COMMENT '课程学习有效期，单位月。空则代表永久有效',
+  `course_expire_time` datetime DEFAULT NULL COMMENT '课程学习的过期时间，支付成功开始计时',
+  `discount_amount` int NOT NULL DEFAULT '0' COMMENT '折扣金额',
+  `real_pay_amount` int NOT NULL COMMENT '实付金额',
+  `status` tinyint NOT NULL COMMENT '订单详情状态，1：待支付，2：已支付，3：已关闭，4：已完成，5：已报名',
+  `refund_status` tinyint DEFAULT NULL COMMENT '1：待审批，2：取消退款，3：同意退款，4：拒绝退款，5：退款成功，6：退款失败''',
+  `pay_channel` varchar(50) NOT NULL DEFAULT '' COMMENT '支付渠道名称',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `creater` bigint NOT NULL COMMENT '创建人',
+  `updater` bigint NOT NULL COMMENT '更新人',
+  PRIMARY KEY (`id`),
+  KEY `idx_order` (`order_id`),
+  KEY `idx_user_course` (`user_id`,`course_id`),
+  KEY `idx_course_expire_time` (`course_expire_time`),
+  KEY `idx_pay_channel` (`pay_channel`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='订单明细';
+
+CREATE TABLE `refund_apply` (
+  `id` bigint NOT NULL COMMENT '退款id',
+  `order_detail_id` bigint NOT NULL COMMENT '订单明细id',
+  `order_id` bigint NOT NULL COMMENT '订单id',
+  `pay_order_no` bigint DEFAULT NULL COMMENT '流水支付单号',
+  `refund_order_no` bigint DEFAULT NULL COMMENT '流水退款单号',
+  `user_id` bigint NOT NULL DEFAULT '0' COMMENT '订单所属用户id',
+  `refund_amount` bigint NOT NULL COMMENT '退款金额',
+  `status` int NOT NULL DEFAULT '1' COMMENT '退款状态，1：待审批，2：取消退款，3：同意退款，4：拒绝退款，5：退款成功，6：退款失败',
+  `refund_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '申请退款原因',
+  `message` varchar(255) NOT NULL COMMENT '退款状态描述',
+  `approver` bigint DEFAULT NULL COMMENT '审批人id',
+  `approve_opinion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '审批意见',
+  `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '审批备注',
+  `failed_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '退款失败原因',
+  `question_desc` varchar(255) DEFAULT NULL COMMENT '退款问题说明',
+  `refund_channel` varchar(50) DEFAULT NULL COMMENT '退款渠道',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建退款申请时间',
+  `approve_time` datetime DEFAULT NULL COMMENT '审批时间',
+  `finish_time` datetime DEFAULT NULL COMMENT '退款完成时间（成功或失败）',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `creater` bigint NOT NULL COMMENT '创建人',
+  `updater` bigint NOT NULL COMMENT '更新人',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='退款申请';
+
