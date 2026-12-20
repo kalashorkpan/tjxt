@@ -1,0 +1,24 @@
+syntax = "v1"
+
+info (
+	title:  "payment api"
+	desc:   "支付服务 API"
+	author: "senior-dev"
+)
+
+type (
+	PayReq {
+		OrderNo string  `json:"orderNo"`
+		Amount  float64 `json:"amount"`
+	}
+	PayResp {
+		PayNo  string `json:"payNo"`
+		Status string `json:"status"`
+	}
+)
+
+service payment-api {
+	@handler pay
+	post /api/v1/payment (PayReq) returns (PayResp)
+}
+

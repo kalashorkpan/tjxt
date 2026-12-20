@@ -1,0 +1,47 @@
+syntax = "v1"
+
+info (
+	title:  "user api"
+	desc:   "用户服务 API - 电商/交易类"
+	author: "senior-dev"
+	email:  "dev@example.com"
+)
+
+type (
+	RegisterReq {
+		Username string `json:"username" validate:"required"`
+		Password string `json:"password" validate:"required,min=6"`
+		Phone    string `json:"phone"`
+	}
+	RegisterResp {
+		Id    int64  `json:"id"`
+		Token string `json:"token"`
+	}
+	LoginReq {
+		Username string `json:"username" validate:"required"`
+		Password string `json:"password" validate:"required"`
+	}
+	LoginResp {
+		Token string `json:"token"`
+	}
+	UserInfo {
+		Id       int64  `json:"id"`
+		Username string `json:"username"`
+		Phone    string `json:"phone"`
+	}
+	GetUserReq {
+		Id int64 `path:"id"`
+	}
+)
+
+service user-api {
+	@handler register
+	post /api/v1/user/register (RegisterReq) returns (RegisterResp)
+
+	@handler login
+	post /api/v1/user/login (LoginReq) returns (LoginResp)
+
+	@handler getUser
+	get /api/v1/user/:id (GetUserReq) returns (UserInfo)
+}
+

@@ -1,0 +1,48 @@
+# 编译产物
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.prof
+
+# 二进制文件（根目录及 bin 目录）
+/bin/
+/dist/
+/tianji
+/app/*/api/*-api
+
+# Go 工作区
+go.work
+go.work.sum
+
+# 依赖缓存（可选，通常不提交 vendor）
+/vendor/
+
+# 配置文件（含敏感信息，提交模板）
+.env
+*.env
+*-local.yaml
+app/**/etc/*-api.yaml
+!app/**/etc/*-api.yaml.example
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 日志
+*.log
+/logs/
+
+# 覆盖率
+coverage.out
+coverage.html
+
+# Drone / CI
+.drone-secrets.yml

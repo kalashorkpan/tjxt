@@ -1,0 +1,24 @@
+syntax = "v1"
+
+info (
+	title:  "auth api"
+	desc:   "认证服务 API - 签发 JWT"
+	author: "senior-dev"
+)
+
+type (
+	TokenReq {
+		Username string `json:"username"`
+		Password string `json:"password"`
+	}
+	TokenResp {
+		Token  string `json:"token"`
+		Expire int64  `json:"expire"`
+	}
+)
+
+service auth-api {
+	@handler issueToken
+	post /api/v1/auth/token (TokenReq) returns (TokenResp)
+}
+
