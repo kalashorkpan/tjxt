@@ -33,4 +33,13 @@ var (
 	ErrRequestTimeout    = New("请求超时")
 	ErrUserNotExists     = New("用户信息不存在")
 	ErrInvalidUserType   = New("无效的用户类型")
+
+	// 用户模块（对齐 UserErrorInfo.Msg）
+	ErrInvalidUnOrPw      = New("用户登录信息错误")
+	ErrInvalidUn          = New("用户名或手机号不能为空")
+	ErrPhoneNotExists     = New("手机号不存在")
+	ErrUserIdNotExists    = New("用户id不存在")
+	ErrUserFrozen         = New("账号已冻结")
+	ErrPhoneAlreadyExists = New("手机号已存在")
+	ErrInvalidUserStatus  = New("用户状态不正确")
 )

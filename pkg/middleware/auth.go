@@ -3,8 +3,9 @@ package middleware
 import (
 	"net/http"
 
-	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/google/uuid"
 	"tianji/pkg/errcode"
+	"tianji/pkg/requestid"
 	"tianji/pkg/response"
 )
 
@@ -41,12 +42,16 @@ func (m *AuthMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
-// RequestIdMiddleware 提取 requestId 注入 context
-func RequestIdMiddleware(next http.HandlerFunc) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		next(w, r)
-	}
+// RequestIdMiddleware 提取 requestId 注入 context，用于链路追踪。
+// 若请求头无 requestId，则生成一个 UUID。
+// 签名为 func(http.Handler) http.Handler，可直接用于 go-zero 的 chain.New 全局中间件。
+func RequestIdMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		id := r.Header.Get(requestid.HeaderKey)
+		if id == "" {
+			id = uuid.NewString()
+		}
+		r = r.WithContext(requestid.WithCtx(r.Context(), id))
+		next.ServeHTTP(w, r)
+	})
 }
-
-// 确保 httpx 被引用（统一响应处理可复用）
-var _ = httpx.WriteJson
