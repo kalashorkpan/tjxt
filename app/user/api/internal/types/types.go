@@ -3,32 +3,99 @@
 
 package types
 
-type GetUserReq struct {
-	Id int64 `path:"id"`
+type IdsReq struct {
+	Ids []int64 `form:"ids"`
 }
 
-type LoginReq struct {
-	Username string `json:"username" validate:"required"`
-	Password string `json:"password" validate:"required"`
+type LoginFormDTO struct {
+	CellPhone string `json:"cellPhone"`
+	Password  string `json:"password"`
 }
 
-type LoginResp struct {
-	Token string `json:"token"`
+type LoginUserDTO struct {
+	UserId   int64  `json:"userId"`
+	Username string `json:"username"`
+	Type     int    `json:"type"`
+	RoleId   int64  `json:"roleId"`
 }
 
-type RegisterReq struct {
-	Username string `json:"username" validate:"required"`
-	Password string `json:"password" validate:"required,min=6"`
-	Phone    string `json:"phone"`
+type PageQuery struct {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
 }
 
-type RegisterResp struct {
-	Id    int64  `json:"id"`
-	Token string `json:"token"`
+type StaffPageDTO struct {
+	Total int64     `json:"total"`
+	Pages int64     `json:"pages"`
+	List  []StaffVO `json:"list"`
 }
 
-type UserInfo struct {
+type StaffVO struct {
 	Id       int64  `json:"id"`
 	Username string `json:"username"`
-	Phone    string `json:"phone"`
+	Name     string `json:"name"`
+	Job      string `json:"job"`
+}
+
+type StudentFormDTO struct {
+	CellPhone string `json:"cellPhone"`
+	Password  string `json:"password"`
+	Code      string `json:"code,optional"`
+}
+
+type StudentPageDTO struct {
+	Total int64           `json:"total"`
+	Pages int64           `json:"pages"`
+	List  []StudentPageVO `json:"list"`
+}
+
+type StudentPageVO struct {
+	Id       int64  `json:"id"`
+	Username string `json:"username"`
+	Name     string `json:"name"`
+}
+
+type TeacherPageDTO struct {
+	Total int64           `json:"total"`
+	Pages int64           `json:"pages"`
+	List  []TeacherPageVO `json:"list"`
+}
+
+type TeacherPageVO struct {
+	Id       int64  `json:"id"`
+	Username string `json:"username"`
+	Name     string `json:"name"`
+	Job      string `json:"job"`
+}
+
+type UserDTO struct {
+	Id        int64  `json:"id,optional"`
+	Username  string `json:"username,optional"`
+	CellPhone string `json:"cellPhone,optional"`
+	Password  string `json:"password,optional"`
+	Status    int    `json:"status,optional"`
+	Type      int    `json:"type,optional"`
+}
+
+type UserDetailVO struct {
+	Id        int64  `json:"id"`
+	Username  string `json:"username"`
+	CellPhone string `json:"cellPhone"`
+	Name      string `json:"name"`
+	Icon      string `json:"icon"`
+	Type      int    `json:"type"`
+}
+
+type UserFormDTO struct {
+	Username    string `json:"username,optional"`
+	CellPhone   string `json:"cellPhone,optional"`
+	OldPassword string `json:"oldPassword,optional"`
+	NewPassword string `json:"newPassword,optional"`
+}
+
+type UserPageQuery struct {
+	PageNo   int    `form:"pageNo,default=1"`
+	PageSize int    `form:"pageSize,default=10"`
+	Keyword  string `form:"keyword,optional"`
+	Type     int    `form:"type,optional"`
 }

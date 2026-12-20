@@ -16,18 +16,88 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		[]rest.Route{
 			{
 				Method:  http.MethodGet,
-				Path:    "/api/v1/user/:id",
-				Handler: getUserHandler(serverCtx),
+				Path:    "/staffs/page",
+				Handler: queryStaffPageHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/students/page",
+				Handler: queryStudentPageHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPut,
+				Path:    "/students/password",
+				Handler: updateMyPasswordHandler(serverCtx),
 			},
 			{
 				Method:  http.MethodPost,
-				Path:    "/api/v1/user/login",
-				Handler: loginHandler(serverCtx),
+				Path:    "/students/register",
+				Handler: registerStudentHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/teachers/page",
+				Handler: queryTeacherPageHandler(serverCtx),
 			},
 			{
 				Method:  http.MethodPost,
-				Path:    "/api/v1/user/register",
-				Handler: registerHandler(serverCtx),
+				Path:    "/users",
+				Handler: saveUserHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPut,
+				Path:    "/users",
+				Handler: updateCurrentUserHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPut,
+				Path:    "/users/:id",
+				Handler: updateUserHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/users/:id",
+				Handler: queryUserByIdHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPut,
+				Path:    "/users/:id/password/default",
+				Handler: resetPasswordHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPut,
+				Path:    "/users/:id/status/:status",
+				Handler: updateUserStatusHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/users/:id/type",
+				Handler: queryUserTypeHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/users/checkCellphone",
+				Handler: checkCellphoneHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/users/detail/:isStaff",
+				Handler: queryUserDetailHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/users/ids",
+				Handler: exchangeUserIdWithPhoneHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/users/list",
+				Handler: queryUserByIdsHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/users/me",
+				Handler: meHandler(serverCtx),
 			},
 		},
 	)

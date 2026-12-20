@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package remark;
+
+option go_package = "./remark";
+
+// remark-service 对外 RPC（原 RemarkClient Feign 契约）
+service RemarkService {
+  // 批量查询点赞状态
+  rpc IsBizLiked(IsBizLikedReq) returns (IsBizLikedResp);
+}
+
+message IsBizLikedReq {
+  repeated int64 bizIds = 1;
+}
+
+message IsBizLikedResp {
+  repeated int64 likedBizIds = 1;
+}

@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package promotion;
+
+option go_package = "./promotion";
+
+// promotion-service 对外 RPC（原 PromotionClient Feign 契约）
+service PromotionService {
+  // 查询可用优惠方案
+  rpc FindDiscountSolution(FindDiscountSolutionReq) returns (FindDiscountSolutionResp);
+  // 根据订单查询优惠明细
+  rpc QueryDiscountDetailByOrder(QueryDiscountDetailByOrderReq) returns (QueryDiscountDetailByOrderResp);
+  // 核销优惠券
+  rpc WriteOffCoupon(WriteOffCouponReq) returns (WriteOffCouponResp);
+  // 退还优惠券
+  rpc RefundCoupon(RefundCouponReq) returns (RefundCouponResp);
+  // 查询优惠规则
+  rpc QueryDiscountRules(EmptyReq) returns (QueryDiscountRulesResp);
+}
+
+message EmptyReq {}
+
+message OrderCourse {
+  int64 courseId = 1;
+  double price = 2;
+}
+
+message FindDiscountSolutionReq {
+  repeated OrderCourse courses = 1;
+}
+
+message CouponDiscount {
+  int64 userCouponId = 1;
+  int32 discountAmount = 2;
+}
+
+message FindDiscountSolutionResp {
+  repeated CouponDiscount list = 1;
+}
+
+message QueryDiscountDetailByOrderReq {
+  repeated int64 courseIds = 1;
+  repeated int64 couponIds = 2;
+}
+
+message QueryDiscountDetailByOrderResp {
+  int64 userCouponId = 1;
+  int32 discountAmount = 2;
+}
+
+message WriteOffCouponReq {
+  repeated int64 couponIds = 1;
+}
+
+message WriteOffCouponResp {}
+
+message RefundCouponReq {
+  repeated int64 couponIds = 1;
+}
+
+message RefundCouponResp {}
+
+message QueryDiscountRulesResp {
+  repeated string rules = 1;
+}

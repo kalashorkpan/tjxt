@@ -1,0 +1,74 @@
+syntax = "v1"
+
+info (
+	title:   "pay-service api"
+	desc:    "天机学堂 - 支付中心（支付/退款/渠道）"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+type PayApplyDTO {
+	BizOrderId int64  `json:"bizOrderId"`
+	BizType    string `json:"bizType"`
+	PayChannel string `json:"payChannel"`
+	Amount     int    `json:"amount"`
+}
+
+type PayResultDTO {
+	Status int    `json:"status"`
+	PayNo  string `json:"payNo"`
+}
+
+type RefundApplyDTO {
+	BizRefundOrderId int64  `json:"bizRefundOrderId"`
+	Amount           int    `json:"amount"`
+	Reason           string `json:"reason"`
+}
+
+type RefundResultDTO {
+	Status   int    `json:"status"`
+	RefundNo string `json:"refundNo"`
+}
+
+type PayChannelDTO {
+	Id   int64  `json:"id,optional"`
+	Name string `json:"name"`
+	Code string `json:"code"`
+}
+
+service pay-api {
+	// 支付订单
+	@handler applyPayOrder
+	post /pay-orders (PayApplyDTO) returns (string)
+
+	@handler queryPayResult
+	get /pay-orders/:bizOrderId/status returns (PayResultDTO)
+
+	// 退款
+	@handler applyRefund
+	post /refund-orders (RefundApplyDTO) returns (RefundResultDTO)
+
+	@handler queryRefundResult
+	get /refund-orders/:bizRefundOrderId/status returns (RefundResultDTO)
+
+	// 渠道
+	@handler listAllPayChannels
+	get /pay-channels/list returns ([]PayChannelDTO)
+
+	@handler addPayChannel
+	post /pay-channels (PayChannelDTO) returns (int64)
+
+	@handler updatePayChannel
+	put /pay-channels/:id (PayChannelDTO)
+
+	// 支付回调
+	@handler handleAliPayNotify
+	post /notify/ali returns (string)
+
+	@handler handleWxPayNotify
+	post /notify/wx returns (string)
+
+	@handler handleWxPayRefundNotify
+	post /notify/refund/wx returns (string)
+}
+

@@ -1,0 +1,115 @@
+syntax = "v1"
+
+info (
+	title:   "exam-service api"
+	desc:    "天机学堂 - 考试题目管理"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+type QuestionFormDTO {
+	Id        int64  `json:"id,optional"`
+	Title     string `json:"title"`
+	Content   string `json:"content"`
+	Type      int    `json:"type"`
+	Score     int    `json:"score"`
+	Answer    string `json:"answer,optional"`
+	SubjectId int64  `json:"subjectId,optional"`
+}
+
+type QuestionPageQuery {
+	PageNo    int    `form:"pageNo,default=1"`
+	PageSize  int    `form:"pageSize,default=10"`
+	Keyword   string `form:"keyword,optional"`
+	SubjectId int64  `form:"subjectId,optional"`
+}
+
+type QuestionPageVO {
+	Id    int64  `json:"id"`
+	Title string `json:"title"`
+	Type  int    `json:"type"`
+}
+
+type QuestionPageDTO {
+	Total int64            `json:"total"`
+	Pages int64            `json:"pages"`
+	List  []QuestionPageVO `json:"list"`
+}
+
+type QuestionDetailVO {
+	Id      int64  `json:"id"`
+	Title   string `json:"title"`
+	Content string `json:"content"`
+	Type    int    `json:"type"`
+	Answer  string `json:"answer"`
+}
+
+type QuestionDTO {
+	Id    int64 `json:"id"`
+	Score int   `json:"score"`
+}
+
+type QuestionBizDTO {
+	BizId      int64 `json:"bizId"`
+	QuestionId int64 `json:"questionId"`
+	Score      int   `json:"score"`
+}
+
+type QuestionBizListDTO {
+	Items []QuestionBizDTO `json:"items"`
+}
+
+type IdsReq {
+	Ids []int64 `form:"ids"`
+}
+
+type ScoreMap {
+	Map map[int64]int `json:"map"`
+}
+
+service exam-api {
+	// 题目
+	@handler addQuestion
+	post /questions (QuestionFormDTO)
+
+	@handler updateQuestion
+	put /questions/:id (QuestionFormDTO)
+
+	@handler deleteQuestionById
+	delete /questions/:id
+
+	@handler queryQuestionByPage
+	get /questions/page (QuestionPageQuery) returns (QuestionPageDTO)
+
+	@handler queryQuestionDetailById
+	get /questions/:id returns (QuestionDetailVO)
+
+	@handler queryQuestionByIds
+	get /questions/list (IdsReq) returns ([]QuestionDTO)
+
+	@handler queryQuestionScores
+	get /questions/scores (IdsReq) returns (ScoreMap)
+
+	@handler countSubjectNumOfTeacher
+	get /questions/numOfTeacher returns (ScoreMap)
+
+	@handler queryQuestionByBizId
+	get /questions/listOfBiz returns ([]QuestionDTO)
+
+	@handler checkNameValid
+	get /questions/checkName returns (bool)
+
+	// 题目业务关联
+	@handler saveQuestionBizInfoBatch
+	post /question-biz/list (QuestionBizListDTO)
+
+	@handler queryQuestionIdsByBizId
+	get /question-biz/biz/:id returns ([]QuestionBizDTO)
+
+	@handler queryQuestionIdsByBizIds
+	get /question-biz/biz/list (IdsReq) returns ([]QuestionBizDTO)
+
+	@handler queryQuestionScoresByBizIds
+	get /question-biz/scores (IdsReq) returns (ScoreMap)
+}
+

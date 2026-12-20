@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package trade;
+
+option go_package = "./trade";
+
+// trade-service 对外 RPC（原 TradeClient Feign 契约）
+service TradeService {
+  // 统计课程报名人数
+  rpc CountEnrollNumOfCourse(CountEnrollNumOfCourseReq) returns (CountEnrollNumOfCourseResp);
+  // 统计学员报名课程数
+  rpc CountEnrollCourseOfStudent(CountEnrollCourseOfStudentReq) returns (CountEnrollCourseOfStudentResp);
+  // 校验课程订单信息
+  rpc CheckCourseOrderInfo(CheckCourseOrderInfoReq) returns (CheckCourseOrderInfoResp);
+  // 查询课程购买信息
+  rpc GetPurchaseInfoOfCourse(GetPurchaseInfoOfCourseReq) returns (GetPurchaseInfoOfCourseResp);
+}
+
+message CountEnrollNumOfCourseReq {
+  repeated int64 courseIds = 1;
+}
+
+message CountEnrollNumOfCourseResp {
+  map<int64, int32> enrollNums = 1;
+}
+
+message CountEnrollCourseOfStudentReq {
+  repeated int64 studentIds = 1;
+}
+
+message CountEnrollCourseOfStudentResp {
+  map<int64, int32> enrollCourses = 1;
+}
+
+message CheckCourseOrderInfoReq {
+  int64 courseId = 1;
+}
+
+message CheckCourseOrderInfoResp {
+  bool hasOrder = 1;
+}
+
+message GetPurchaseInfoOfCourseReq {
+  int64 courseId = 1;
+}
+
+message GetPurchaseInfoOfCourseResp {
+  int64 courseId = 1;
+  int32 status = 2;
+}

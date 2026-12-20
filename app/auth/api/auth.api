@@ -1,24 +1,152 @@
 syntax = "v1"
 
 info (
-	title:  "auth api"
-	desc:   "认证服务 API - 签发 JWT"
-	author: "senior-dev"
+	title:   "auth-service api"
+	desc:    "天机学堂 - 认证中心（登录/角色/菜单/权限）"
+	author:  "senior-dev"
+	version: "v1.0"
 )
 
-type (
-	TokenReq {
-		Username string `json:"username"`
-		Password string `json:"password"`
-	}
-	TokenResp {
-		Token  string `json:"token"`
-		Expire int64  `json:"expire"`
-	}
-)
+type LoginFormDTO {
+	CellPhone string `json:"cellPhone"`
+	Password  string `json:"password"`
+}
+
+type RoleDTO {
+	Id   int64  `json:"id,optional"`
+	Name string `json:"name"`
+	Code string `json:"code,optional"`
+}
+
+type MenuDTO {
+	Id       int64  `json:"id,optional"`
+	Name     string `json:"name"`
+	ParentId int64  `json:"parentId,optional"`
+	Type     int    `json:"type,optional"`
+	Order    int    `json:"order,optional"`
+}
+
+type MenuOptionVO {
+	Id       int64  `json:"id"`
+	Name     string `json:"name"`
+	ParentId int64  `json:"parentId"`
+}
+
+type PrivilegeDTO {
+	Id     int64  `json:"id,optional"`
+	Name   string `json:"name"`
+	MenuId int64  `json:"menuId,optional"`
+}
+
+type PrivilegeOptionVO {
+	Id     int64  `json:"id"`
+	Name   string `json:"name"`
+	MenuId int64  `json:"menuId"`
+}
+
+type PageQuery {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+}
+
+type PrivilegePageDTO {
+	Total int64          `json:"total"`
+	Pages int64          `json:"pages"`
+	List  []PrivilegeDTO `json:"list"`
+}
+
+type RoleIdsDTO {
+	RoleId int64 `json:"roleId"`
+}
 
 service auth-api {
-	@handler issueToken
-	post /api/v1/auth/token (TokenReq) returns (TokenResp)
+	// 登录
+	@handler loginByPw
+	post /accounts/login (LoginFormDTO) returns (string)
+
+	@handler adminLoginByPw
+	post /accounts/admin/login (LoginFormDTO) returns (string)
+
+	@handler logout
+	post /accounts/logout
+
+	@handler refreshToken
+	get /accounts/refresh returns (string)
+
+	// JWK
+	@handler getJwk
+	get /jwks returns (string)
+
+	// 菜单
+	@handler listMenusByParent
+	get /menus/parent/:pid returns ([]MenuOptionVO)
+
+	@handler getMenuById
+	get /menus/:id returns (MenuOptionVO)
+
+	@handler listMenuTree
+	get /menus returns ([]MenuOptionVO)
+
+	@handler listMenuTreeByUser
+	get /menus/me returns ([]MenuOptionVO)
+
+	@handler saveMenu
+	post /menus (MenuDTO)
+
+	@handler updateMenu
+	put /menus/:id (MenuDTO)
+
+	@handler deleteMenu
+	delete /menus/:id
+
+	@handler bindRoleMenus
+	post /menus/role/:roleId
+
+	@handler deleteRoleMenus
+	delete /menus/role/:roleId
+
+	// 权限
+	@handler listAllPrivileges
+	get /privileges (PageQuery) returns (PrivilegePageDTO)
+
+	@handler listAllPrivilegesOptionsByMenuId
+	get /privileges/options/:menuId returns ([]PrivilegeOptionVO)
+
+	@handler listPrivilegeByRoleId
+	get /privileges/roles/:roleId/:menuId returns ([]PrivilegeOptionVO)
+
+	@handler savePrivilege
+	post /privileges (PrivilegeDTO) returns (PrivilegeDTO)
+
+	@handler updatePrivilege
+	put /privileges/:id (PrivilegeDTO) returns (PrivilegeDTO)
+
+	@handler removePrivilegeById
+	delete /privileges/:id
+
+	@handler bindRolePrivileges
+	post /privileges/role/:roleId
+
+	@handler deleteRolePrivileges
+	delete /privileges/role/:roleId
+
+	// 角色
+	@handler listAllRoles
+	get /roles/list returns ([]RoleDTO)
+
+	@handler listStaffRoles
+	get /roles returns ([]RoleDTO)
+
+	@handler queryRoleById
+	get /roles/:id returns (RoleDTO)
+
+	@handler saveRole
+	post /roles (RoleDTO) returns (RoleDTO)
+
+	@handler updateRole
+	put /roles/:id (RoleDTO)
+
+	@handler deleteRole
+	delete /roles/:id
 }
 

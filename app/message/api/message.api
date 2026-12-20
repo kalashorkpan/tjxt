@@ -1,0 +1,143 @@
+syntax = "v1"
+
+info (
+	title:   "message-service api"
+	desc:    "天机学堂 - 消息中心（短信/站内信/通知模板）"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+type MessageTemplateFormDTO {
+	Id      int64  `json:"id,optional"`
+	Title   string `json:"title"`
+	Content string `json:"content"`
+	Type    int    `json:"type"`
+}
+
+type MessageTemplateDTO {
+	Id      int64  `json:"id"`
+	Title   string `json:"title"`
+	Content string `json:"content"`
+}
+
+type NoticeTemplateFormDTO {
+	Id      int64  `json:"id,optional"`
+	Title   string `json:"title"`
+	Content string `json:"content"`
+}
+
+type NoticeTemplateDTO {
+	Id    int64  `json:"id"`
+	Title string `json:"title"`
+}
+
+type NoticeTaskFormDTO {
+	Id             int64  `json:"id,optional"`
+	TemplateId     int64  `json:"templateId"`
+	TargetUserType int    `json:"targetUserType,optional"`
+	SendTime       string `json:"sendTime,optional"`
+}
+
+type NoticeTaskDTO {
+	Id     int64 `json:"id"`
+	Status int   `json:"status"`
+}
+
+type SmsThirdPlatformFormDTO {
+	Id   int64  `json:"id,optional"`
+	Name string `json:"name"`
+	Code string `json:"code"`
+}
+
+type SmsThirdPlatformDTO {
+	Id   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type SmsInfoDTO {
+	Phone   string `json:"phone"`
+	Content string `json:"content"`
+}
+
+type PageQuery {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+}
+
+type MessageTemplatePageDTO {
+	Total int64                `json:"total"`
+	Pages int64                `json:"pages"`
+	List  []MessageTemplateDTO `json:"list"`
+}
+
+type NoticeTemplatePageDTO {
+	Total int64               `json:"total"`
+	Pages int64               `json:"pages"`
+	List  []NoticeTemplateDTO `json:"list"`
+}
+
+type NoticeTaskPageDTO {
+	Total int64           `json:"total"`
+	Pages int64           `json:"pages"`
+	List  []NoticeTaskDTO `json:"list"`
+}
+
+type SmsThirdPlatformPageDTO {
+	Total int64                 `json:"total"`
+	Pages int64                 `json:"pages"`
+	List  []SmsThirdPlatformDTO `json:"list"`
+}
+
+service message-api {
+	@handler saveMessageTemplate
+	post /message-templates (MessageTemplateFormDTO) returns (int64)
+
+	@handler updateMessageTemplate
+	put /message-templates/:id (MessageTemplateFormDTO)
+
+	@handler queryMessageTemplates
+	get /message-templates (PageQuery) returns (MessageTemplatePageDTO)
+
+	@handler queryMessageTemplate
+	get /message-templates/:id returns (MessageTemplateDTO)
+
+	@handler saveNoticeTask
+	post /notice-tasks (NoticeTaskFormDTO) returns (int64)
+
+	@handler updateNoticeTask
+	put /notice-tasks/:id (NoticeTaskFormDTO)
+
+	@handler queryNoticeTasks
+	get /notice-tasks (PageQuery) returns (NoticeTaskPageDTO)
+
+	@handler queryNoticeTask
+	get /notice-tasks/:id returns (NoticeTaskDTO)
+
+	@handler saveNoticeTemplate
+	post /notice-templates (NoticeTemplateFormDTO) returns (int64)
+
+	@handler updateNoticeTemplate
+	put /notice-templates/:id (NoticeTemplateFormDTO)
+
+	@handler queryNoticeTemplates
+	get /notice-templates (PageQuery) returns (NoticeTemplatePageDTO)
+
+	@handler queryNoticeTemplate
+	get /notice-templates/:id returns (NoticeTemplateDTO)
+
+	@handler sendMessage
+	post /sms/message (SmsInfoDTO)
+
+	@handler saveSmsThirdPlatform
+	post /sms-platforms (SmsThirdPlatformFormDTO) returns (int64)
+
+	@handler updateSmsThirdPlatform
+	put /sms-platforms/:id (SmsThirdPlatformFormDTO)
+
+	@handler querySmsThirdPlatforms
+	get /sms-platforms (PageQuery) returns (SmsThirdPlatformPageDTO)
+
+	@handler querySmsThirdPlatform
+	get /sms-platforms/:id returns (SmsThirdPlatformDTO)
+}
+

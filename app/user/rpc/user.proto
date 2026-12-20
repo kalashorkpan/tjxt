@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "./user";
+
+// user-service 对外 RPC（原 UserClient Feign 契约）
+service UserService {
+  // 根据手机号查询用户id
+  rpc ExchangeUserIdWithPhone(ExchangeUserIdWithPhoneReq) returns (ExchangeUserIdWithPhoneResp);
+  // 登录校验，返回用户详情
+  rpc QueryUserDetail(QueryUserDetailReq) returns (QueryUserDetailResp);
+  // 查询用户类型
+  rpc QueryUserType(QueryUserTypeReq) returns (QueryUserTypeResp);
+  // 批量查询用户信息
+  rpc QueryUserByIds(QueryUserByIdsReq) returns (QueryUserByIdsResp);
+  // 根据id查询单个用户信息
+  rpc QueryUserById(QueryUserByIdReq) returns (QueryUserByIdResp);
+}
+
+message ExchangeUserIdWithPhoneReq {
+  string phone = 1;
+}
+
+message ExchangeUserIdWithPhoneResp {
+  int64 id = 1;
+}
+
+message QueryUserDetailReq {
+  string cellPhone = 1;
+  string password = 2;
+  bool isStaff = 3;
+}
+
+message UserDTO {
+  int64 id = 1;
+  string username = 2;
+  string cellPhone = 3;
+  int32 status = 4;
+  int32 type = 5;
+}
+
+message QueryUserDetailResp {
+  int64 userId = 1;
+  string username = 2;
+  int32 type = 3;
+  int64 roleId = 4;
+}
+
+message QueryUserTypeReq {
+  int64 id = 1;
+}
+
+message QueryUserTypeResp {
+  int32 type = 1;
+}
+
+message QueryUserByIdsReq {
+  repeated int64 ids = 1;
+}
+
+message QueryUserByIdsResp {
+  repeated UserDTO users = 1;
+}
+
+message QueryUserByIdReq {
+  int64 id = 1;
+}
+
+message QueryUserByIdResp {
+  UserDTO user = 1;
+}

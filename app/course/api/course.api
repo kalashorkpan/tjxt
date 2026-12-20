@@ -1,0 +1,322 @@
+syntax = "v1"
+
+info (
+	title:   "course-service api"
+	desc:    "天机学堂 - 课程管理（课程/分类/目录/学科）"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+// ===== 通用 =====
+type IdsReq {
+	Ids []int64 `form:"ids"`
+}
+
+type CateNameMap {
+	Map map[int64]string `json:"map"`
+}
+
+type CataSaveListDTO {
+	Items []CataSaveDTO `json:"items"`
+}
+
+type CourseMediaListDTO {
+	Items []CourseMediaDTO `json:"items"`
+}
+
+type CataSubjectListDTO {
+	Items []CataSubjectDTO `json:"items"`
+}
+
+// ===== 分页 =====
+type CoursePageQuery {
+	PageNo   int    `form:"pageNo,default=1"`
+	PageSize int    `form:"pageSize,default=10"`
+	Name     string `form:"name,optional"`
+	Category int64  `form:"category,optional"`
+	Status   int    `form:"status,optional"`
+}
+
+// ===== 分类 =====
+type CategoryListDTO {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+}
+
+type CategoryAddDTO {
+	Name     string `json:"name"`
+	Level    int    `json:"level"`
+	ParentId int64  `json:"parentId,optional"`
+	Order    int    `json:"order,optional"`
+}
+
+type CategoryUpdateDTO {
+	Id    int64  `json:"id"`
+	Name  string `json:"name,optional"`
+	Order int    `json:"order,optional"`
+}
+
+type CategoryDisableOrEnableDTO {
+	Id     int64 `json:"id"`
+	Status int   `json:"status"`
+}
+
+type CategoryVO {
+	Id       int64  `json:"id"`
+	Name     string `json:"name"`
+	Level    int    `json:"level"`
+	ParentId int64  `json:"parentId"`
+}
+
+type CategoryInfoVO {
+	Id    int64  `json:"id"`
+	Name  string `json:"name"`
+	Level int    `json:"level"`
+}
+
+type SimpleCategoryVO {
+	Id   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+// ===== 课程 =====
+type CourseBaseInfoSaveDTO {
+	Id       int64   `json:"id,optional"`
+	Name     string  `json:"name"`
+	Category int64   `json:"category,optional"`
+	Price    float64 `json:"price,optional"`
+	CoverUrl string  `json:"coverUrl,optional"`
+	Intro    string  `json:"intro,optional"`
+}
+
+type CourseSaveVO {
+	Id int64 `json:"id"`
+}
+
+type CourseBaseInfoVO {
+	Id       int64   `json:"id"`
+	Name     string  `json:"name"`
+	Price    float64 `json:"price"`
+	CoverUrl string  `json:"coverUrl"`
+}
+
+type CataSaveDTO {
+	Id      int64  `json:"id,optional"`
+	Name    string `json:"name"`
+	Order   int    `json:"order,optional"`
+	MediaId int64  `json:"mediaId,optional"`
+}
+
+type CataVO {
+	Id    int64  `json:"id"`
+	Name  string `json:"name"`
+	Order int    `json:"order"`
+}
+
+type CataSimpleInfoVO {
+	Id   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type CataSubjectDTO {
+	CataId    int64 `json:"cataId"`
+	SubjectId int64 `json:"subjectId"`
+}
+
+type CataSimpleSubjectVO {
+	CataId    int64 `json:"cataId"`
+	SubjectId int64 `json:"subjectId"`
+}
+
+type CourseMediaDTO {
+	CataId  int64 `json:"cataId"`
+	MediaId int64 `json:"mediaId"`
+	Order   int   `json:"order,optional"`
+}
+
+type CourseTeacherSaveDTO {
+	CourseId  int64 `json:"courseId"`
+	TeacherId int64 `json:"teacherId"`
+	IsLead    bool  `json:"isLead,optional"`
+}
+
+type CourseTeacherVO {
+	TeacherId int64 `json:"teacherId"`
+	IsLead    bool  `json:"isLead"`
+}
+
+type CourseIdDTO {
+	Id int64 `json:"id"`
+}
+
+type CourseSimpleInfoListDTO {
+	Ids []int64 `form:"ids,optional"`
+}
+
+type CourseSimpleInfoDTO {
+	Id   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type CourseCataIdVO {
+	Id int64 `json:"id"`
+}
+
+type CoursePageVO {
+	Id       int64   `json:"id"`
+	Name     string  `json:"name"`
+	Price    float64 `json:"price"`
+	Category int64   `json:"category"`
+}
+
+type CoursePageDTO {
+	Total int64          `json:"total"`
+	Pages int64          `json:"pages"`
+	List  []CoursePageVO `json:"list"`
+}
+
+type NameExistVO {
+	Exist bool `json:"exist"`
+}
+
+type CourseAndSectionVO {
+	CourseId int64  `json:"courseId"`
+	Name     string `json:"name"`
+}
+
+type SectionInfoDTO {
+	Id   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type MediaQuoteDTO {
+	MediaId  int64 `json:"mediaId"`
+	QuoteNum int   `json:"quoteNum"`
+}
+
+type CourseFullInfoDTO {
+	Id   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type SubNumAndCourseNumDTO {
+	TeacherId  int64 `json:"teacherId"`
+	SubjectNum int   `json:"subjectNum"`
+	CourseNum  int   `json:"courseNum"`
+}
+
+// ===== 接口 =====
+service course-api {
+	// catalogues
+	@handler batchQueryCatalogue
+	get /catalogues/batchQuery (IdsReq) returns ([]CataSimpleInfoVO)
+
+	@handler querySectionInfoById
+	get /catalogues/querySectionInfoById/:id returns (CataSimpleInfoVO)
+
+	// categorys
+	@handler listCategory
+	get /categorys/list (CategoryListDTO) returns ([]CategoryVO)
+
+	@handler getCategory
+	get /categorys/:id returns (CategoryInfoVO)
+
+	@handler addCategory
+	post /categorys/add (CategoryAddDTO)
+
+	@handler deleteCategory
+	delete /categorys/:id
+
+	@handler disableOrEnableCategory
+	put /categorys/disableOrEnable (CategoryDisableOrEnableDTO)
+
+	@handler updateCategory
+	put /categorys/update (CategoryUpdateDTO)
+
+	@handler allCategory
+	get /categorys/all returns ([]SimpleCategoryVO)
+
+	@handler allOfOneLevel
+	get /categorys/getAllOfOneLevel returns ([]CategoryVO)
+
+	// courses
+	@handler baseInfo
+	get /courses/baseInfo/:id returns (CourseBaseInfoVO)
+
+	@handler saveBaseInfo
+	post /courses/baseInfo/save (CourseBaseInfoSaveDTO) returns (CourseSaveVO)
+
+	@handler catas
+	get /courses/catas/:id returns ([]CataVO)
+
+	@handler catasSave
+	post /courses/catas/save/:id/:step (CataSaveListDTO)
+
+	@handler mediaSave
+	post /courses/media/save/:id (CourseMediaListDTO)
+
+	@handler saveSubject
+	post /courses/subjects/save/:id (CataSubjectListDTO)
+
+	@handler getSubject
+	get /courses/subjects/get/:id returns ([]CataSimpleSubjectVO)
+
+	@handler teacher
+	get /courses/teachers/:id returns ([]CourseTeacherVO)
+
+	@handler teachersSave
+	post /courses/teachers/save (CourseTeacherSaveDTO)
+
+	@handler upShelf
+	post /courses/upShelf (CourseIdDTO)
+
+	@handler checkBeforeUpShelf
+	get /courses/checkBeforeUpShelf/:id
+
+	@handler downShelf
+	post /courses/downShelf (CourseIdDTO)
+
+	@handler deleteCourse
+	delete /courses/delete/:id
+
+	@handler getSimpleInfoList
+	get /courses/simpleInfo/list (CourseSimpleInfoListDTO) returns ([]CourseSimpleInfoDTO)
+
+	@handler catasIndexList
+	get /courses/catas/index/list/:id returns ([]CataSimpleInfoVO)
+
+	@handler generator
+	get /courses/generator returns (CourseCataIdVO)
+
+	@handler queryForPage
+	get /courses/page (CoursePageQuery) returns (CoursePageDTO)
+
+	@handler checkNameExist
+	get /courses/checkName returns (NameExistVO)
+
+	@handler queryCourseAndCatalogById
+	get /courses/:id/catalogs returns (CourseAndSectionVO)
+
+	// course（Feign 对外）
+	@handler infoByTeacherIds
+	get /course/infoByTeacherIds returns ([]SubNumAndCourseNumDTO)
+
+	@handler sectionInfo
+	get /course/section/:id returns (SectionInfoDTO)
+
+	@handler mediaUserInfo
+	get /course/media/useInfo returns ([]MediaQuoteDTO)
+
+	@handler getSearchInfo
+	get /course/:id/searchInfo returns (CourseFullInfoDTO)
+
+	@handler getById
+	get /course/:id returns (CourseFullInfoDTO)
+
+	@handler getCateNameMap
+	get /course/getCateNameMap returns (CateNameMap)
+
+	@handler queryCoursesIdByName
+	get /course/name returns ([]int64)
+}
+

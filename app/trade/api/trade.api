@@ -1,0 +1,250 @@
+syntax = "v1"
+
+info (
+	title:   "trade-service api"
+	desc:    "天机学堂 - 交易中心（购物车/订单/退款）"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+// ===== 分页 =====
+type OrderPageQuery {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+	Status   int `form:"status,optional"`
+}
+
+type OrderDetailPageQuery {
+	PageNo   int   `form:"pageNo,default=1"`
+	PageSize int   `form:"pageSize,default=10"`
+	OrderId  int64 `form:"orderId,optional"`
+}
+
+type RefundApplyPageQuery {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+	Status   int `form:"status,optional"`
+}
+
+// ===== 购物车 =====
+type CartsAddDTO {
+	CourseId int64 `json:"courseId"`
+}
+
+type CartVO {
+	Id       int64   `json:"id"`
+	CourseId int64   `json:"courseId"`
+	Name     string  `json:"name"`
+	Price    float64 `json:"price"`
+}
+
+type CartsDeleteDTO {
+	Ids []int64 `form:"ids"`
+}
+
+// ===== 订单 =====
+type PlaceOrderDTO {
+	CourseIds []int64 `json:"courseIds"`
+	CouponIds []int64 `json:"couponIds,optional"`
+}
+
+type PlaceOrderResultVO {
+	OrderId int64  `json:"orderId"`
+	PayUrl  string `json:"payUrl,optional"`
+	Status  int    `json:"status"`
+}
+
+type OrderConfirmVO {
+	OrderId     int64           `json:"orderId"`
+	TotalAmount float64         `json:"totalAmount"`
+	Courses     []OrderCourseVO `json:"courses"`
+}
+
+type OrderCourseVO {
+	CourseId int64   `json:"courseId"`
+	Name     string  `json:"name"`
+	Price    float64 `json:"price"`
+}
+
+type OrderVO {
+	Id          int64   `json:"id"`
+	OrderNo     string  `json:"orderNo"`
+	TotalAmount float64 `json:"totalAmount"`
+	Status      int     `json:"status"`
+	CreateTime  string  `json:"createTime"`
+}
+
+type OrderPageVO {
+	Id          int64   `json:"id"`
+	OrderNo     string  `json:"orderNo"`
+	TotalAmount float64 `json:"totalAmount"`
+	Status      int     `json:"status"`
+}
+
+type OrderPageDTO {
+	Total int64         `json:"total"`
+	Pages int64         `json:"pages"`
+	List  []OrderPageVO `json:"list"`
+}
+
+type OrderDetailVO {
+	Id       int64 `json:"id"`
+	OrderId  int64 `json:"orderId"`
+	CourseId int64 `json:"courseId"`
+	Status   int   `json:"status"`
+}
+
+type OrderDetailPageVO {
+	Id      int64 `json:"id"`
+	OrderId int64 `json:"orderId"`
+	Status  int   `json:"status"`
+}
+
+type OrderDetailPageDTO {
+	Total int64               `json:"total"`
+	Pages int64               `json:"pages"`
+	List  []OrderDetailPageVO `json:"list"`
+}
+
+type OrderDetailAdminVO {
+	Id       int64 `json:"id"`
+	OrderId  int64 `json:"orderId"`
+	CourseId int64 `json:"courseId"`
+}
+
+type PayApplyFormDTO {
+	OrderId    int64  `json:"orderId"`
+	PayChannel string `json:"payChannel"`
+}
+
+type PayChannelVO {
+	Code string `json:"code"`
+	Name string `json:"name"`
+}
+
+// ===== 退款 =====
+type RefundFormDTO {
+	OrderDetailId int64  `json:"orderDetailId"`
+	Reason        string `json:"reason"`
+}
+
+type ApproveFormDTO {
+	Id    int64 `json:"id"`
+	Agree bool  `json:"agree"`
+}
+
+type RefundCancelDTO {
+	Id int64 `json:"id"`
+}
+
+type RefundApplyVO {
+	Id            int64  `json:"id"`
+	OrderDetailId int64  `json:"orderDetailId"`
+	Status        int    `json:"status"`
+	Reason        string `json:"reason"`
+}
+
+type RefundApplyPageVO {
+	Id     int64 `json:"id"`
+	Status int   `json:"status"`
+}
+
+type RefundApplyPageDTO {
+	Total int64               `json:"total"`
+	Pages int64               `json:"pages"`
+	List  []RefundApplyPageVO `json:"list"`
+}
+
+type EnrollNumMap {
+	Map map[int64]int `json:"map"`
+}
+
+// ===== 接口 =====
+service trade-api {
+	// 购物车
+	@handler addCourse2Cart
+	post /carts (CartsAddDTO)
+
+	@handler getMyCarts
+	get /carts returns ([]CartVO)
+
+	@handler deleteCartById
+	delete /carts/:id
+
+	@handler deleteCartByIds
+	delete /carts (CartsDeleteDTO)
+
+	// 订单
+	@handler queryMyOrderPage
+	get /orders/page (OrderPageQuery) returns (OrderPageDTO)
+
+	@handler queryOrderById
+	get /orders/:id returns (OrderVO)
+
+	@handler queryOrderStatus
+	get /orders/:id/status returns (PlaceOrderResultVO)
+
+	@handler prePlaceOrder
+	get /orders/prePlaceOrder returns (OrderConfirmVO)
+
+	@handler placeOrder
+	post /orders/placeOrder (PlaceOrderDTO) returns (PlaceOrderResultVO)
+
+	@handler enrolledFreeCourse
+	post /orders/freeCourse/:courseId returns (PlaceOrderResultVO)
+
+	@handler cancelOrder
+	put /orders/:id/cancel
+
+	@handler deleteOrder
+	delete /orders/:id
+
+	// 订单明细
+	@handler queryDetailForPage
+	get /order-details/page (OrderDetailPageQuery) returns (OrderDetailPageDTO)
+
+	@handler queryOrdersDetailProgress
+	get /order-details/:id returns (OrderDetailAdminVO)
+
+	@handler checkCourseOrderInfo
+	get /order-details/course/:id returns (bool)
+
+	@handler countEnrollNumOfCourse
+	get /order-details/enrollNum returns (EnrollNumMap)
+
+	@handler countEnrollCourseOfStudent
+	get /order-details/enrollCourse returns (EnrollNumMap)
+
+	@handler getPurchaseInfoOfCourse
+	get /order-details/purchaseInfo returns (OrderDetailVO)
+
+	// 支付
+	@handler applyPayOrder
+	post /pay/order (PayApplyFormDTO) returns (string)
+
+	@handler queryPayChannels
+	get /pay/channels returns ([]PayChannelVO)
+
+	// 退款申请
+	@handler applyRefund
+	post /refund-apply (RefundFormDTO)
+
+	@handler approveRefundApply
+	put /refund-apply/approval (ApproveFormDTO)
+
+	@handler cancelRefundApply
+	put /refund-apply/cancel (RefundCancelDTO)
+
+	@handler queryRefundApplyByPage
+	get /refund-apply/page (RefundApplyPageQuery) returns (RefundApplyPageDTO)
+
+	@handler queryRefundDetailById
+	get /refund-apply/:id returns (RefundApplyVO)
+
+	@handler queryRefundDetailByDetailId
+	get /refund-apply/detail/:id returns (RefundApplyVO)
+
+	@handler nextRefundApplyToApprove
+	get /refund-apply/next returns (RefundApplyVO)
+}
+

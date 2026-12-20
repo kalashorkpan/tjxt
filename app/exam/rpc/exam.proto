@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package exam;
+
+option go_package = "./exam";
+
+// exam-service 对外 RPC（原 ExamClient Feign 契约）
+service ExamService {
+  // 保存题目业务关联
+  rpc SaveQuestionBizInfoBatch(SaveQuestionBizInfoBatchReq) returns (EmptyResp);
+  // 根据业务id集合查询题目
+  rpc QueryQuestionIdsByBizIds(QueryQuestionIdsByBizIdsReq) returns (QueryQuestionIdsByBizIdsResp);
+  // 查询题目分数
+  rpc QueryQuestionScoresByBizIds(QueryQuestionScoresByBizIdsReq) returns (QueryQuestionScoresByBizIdsResp);
+  // 根据id集合查询题目
+  rpc QueryQuestionByIds(QueryQuestionByIdsReq) returns (QueryQuestionByIdsResp);
+  // 统计教师题目数
+  rpc CountSubjectNumOfTeacher(EmptyReq) returns (CountSubjectNumOfTeacherResp);
+  // 查询题目分数
+  rpc QueryQuestionScores(QueryQuestionScoresReq) returns (QueryQuestionScoresResp);
+}
+
+message EmptyReq {}
+message EmptyResp {}
+
+message QuestionBiz {
+  int64 bizId = 1;
+  int64 questionId = 2;
+  int32 score = 3;
+}
+
+message SaveQuestionBizInfoBatchReq {
+  repeated QuestionBiz items = 1;
+}
+
+message QueryQuestionIdsByBizIdsReq {
+  repeated int64 bizIds = 1;
+}
+
+message QueryQuestionIdsByBizIdsResp {
+  repeated QuestionBiz list = 1;
+}
+
+message QueryQuestionScoresByBizIdsReq {
+  repeated int64 bizIds = 1;
+}
+
+message QueryQuestionScoresByBizIdsResp {
+  map<int64, int32> scores = 1;
+}
+
+message QueryQuestionByIdsReq {
+  repeated int64 ids = 1;
+}
+
+message QuestionDTO {
+  int64 id = 1;
+  int32 score = 2;
+}
+
+message QueryQuestionByIdsResp {
+  repeated QuestionDTO list = 1;
+}
+
+message CountSubjectNumOfTeacherResp {
+  map<int64, int32> nums = 1;
+}
+
+message QueryQuestionScoresReq {
+  repeated int64 ids = 1;
+}
+
+message QueryQuestionScoresResp {
+  map<int64, int32> scores = 1;
+}

@@ -1,0 +1,70 @@
+syntax = "v1"
+
+info (
+	title:   "search-service api"
+	desc:    "天机学堂 - 搜索/推荐/兴趣（ES）"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+type CoursePageQuery {
+	PageNo   int    `form:"pageNo,default=1"`
+	PageSize int    `form:"pageSize,default=10"`
+	Keyword  string `form:"keyword,optional"`
+	Category int64  `form:"category,optional"`
+}
+
+type CourseVO {
+	Id    int64   `json:"id"`
+	Name  string  `json:"name"`
+	Price float64 `json:"price"`
+	Cover string  `json:"cover"`
+}
+
+type CoursePageDTO {
+	Total int64      `json:"total"`
+	Pages int64      `json:"pages"`
+	List  []CourseVO `json:"list"`
+}
+
+type CategoryBasicDTO {
+	Id   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type InterestsReq {
+	InterestedIds []int64 `form:"interestedIds"`
+}
+
+service search-api {
+	@handler queryCoursesForPortal
+	get /courses/portal (CoursePageQuery) returns (CoursePageDTO)
+
+	@handler queryCoursesIdByName
+	get /courses/name returns ([]int64)
+
+	@handler handleCoursesUp
+	post /courses/up
+
+	@handler handleCoursesDown
+	post /courses/down
+
+	@handler saveMyInterests
+	post /interests (InterestsReq)
+
+	@handler queryMyInterests
+	get /interests returns ([]CategoryBasicDTO)
+
+	@handler queryCourseByCateId
+	get /interests/:id/courses returns ([]CourseVO)
+
+	@handler queryBestTopN
+	get /recommend/best returns ([]CourseVO)
+
+	@handler queryNewTopN
+	get /recommend/new returns ([]CourseVO)
+
+	@handler queryFreeTopN
+	get /recommend/free returns ([]CourseVO)
+}
+

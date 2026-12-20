@@ -1,29 +1,36 @@
 package errcode
 
-import "net/http"
+// 对齐天机学堂 Java 端约定：成功 code=200，失败 code=0（非 HTTP 语义）
+type Code int
 
-// 统一错误码：前三位遵循 HTTP 状态码，后三位为业务细分
-type ErrCode struct {
-	Code int
+const (
+	Success Code = 200
+	Failed  Code = 0
+)
+
+// 业务异常类型
+type BizError struct {
+	Code Code
 	Msg  string
 }
 
-func (e *ErrCode) Error() string { return e.Msg }
+func (e *BizError) Error() string { return e.Msg }
 
+func New(msg string) *BizError { return &BizError{Code: Failed, Msg: msg} }
+
+func NewWithCode(code Code, msg string) *BizError { return &BizError{Code: code, Msg: msg} }
+
+// 预定义错误（对齐 ErrorInfo.Msg）
 var (
-	OK           = &ErrCode{0, "ok"}
-	ParamInvalid = &ErrCode{400001, "参数错误"}
-	Unauthorized = &ErrCode{401001, "未登录"}
-	Forbidden    = &ErrCode{403001, "无权限"}
-	NotFound     = &ErrCode{404001, "资源不存在"}
-	Internal     = &ErrCode{500001, "服务内部错误"}
-	DbError      = &ErrCode{500002, "数据库错误"}
+	ErrInvalidVerifyCode = New("验证码错误")
+	ErrServerInternal    = New("服务器内部错误")
+	ErrDbSave            = New("数据新增失败")
+	ErrDbDelete          = New("数据删除失败")
+	ErrDbUpdate          = New("数据更新失败")
+	ErrOperateFailed     = New("操作失败")
+	ErrParamIllegal      = New("请求参数不合法")
+	ErrOperateFrequently = New("操作频繁,请稍后重试")
+	ErrRequestTimeout    = New("请求超时")
+	ErrUserNotExists     = New("用户信息不存在")
+	ErrInvalidUserType   = New("无效的用户类型")
 )
-
-// HTTPStatus 将业务码映射回 HTTP 状态码
-func HTTPStatus(code int) int {
-	if code == 0 {
-		return http.StatusOK
-	}
-	return code / 1000
-}

@@ -1,0 +1,31 @@
+syntax = "v1"
+
+info (
+	title:   "remark-service api"
+	desc:    "天机学堂 - 点赞评价"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+type LikeRecordFormDTO {
+	BizId   int64  `json:"bizId"`
+	BizType string `json:"bizType"`
+	Liked   bool   `json:"liked"`
+}
+
+type BizIdsReq {
+	BizIds []int64 `form:"bizIds"`
+}
+
+type LikedSetDTO {
+	Set []int64 `json:"set"`
+}
+
+service remark-api {
+	@handler addLikeRecord
+	post /likes (LikeRecordFormDTO)
+
+	@handler isBizLiked
+	get /likes/list (BizIdsReq) returns (LikedSetDTO)
+}
+

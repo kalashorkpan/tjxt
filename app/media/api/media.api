@@ -1,0 +1,88 @@
+syntax = "v1"
+
+info (
+	title:   "media-service api"
+	desc:    "天机学堂 - 媒体/文件管理（腾讯云 VOD/COS）"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+type MediaQuery {
+	PageNo   int    `form:"pageNo,default=1"`
+	PageSize int    `form:"pageSize,default=10"`
+	Keyword  string `form:"keyword,optional"`
+}
+
+type FileDTO {
+	Id   int64  `json:"id"`
+	Url  string `json:"url"`
+	Name string `json:"name"`
+}
+
+type MediaUploadResultDTO {
+	FileId string `json:"fileId"`
+	Name   string `json:"name"`
+	Url    string `json:"url"`
+}
+
+type MediaVO {
+	Id     int64  `json:"id"`
+	Name   string `json:"name"`
+	Url    string `json:"url"`
+	Status int    `json:"status"`
+}
+
+type MediaDTO {
+	Id   int64  `json:"id"`
+	Name string `json:"name"`
+}
+
+type MediaPageDTO {
+	Total int64     `json:"total"`
+	Pages int64     `json:"pages"`
+	List  []MediaVO `json:"list"`
+}
+
+type VideoPlayVO {
+	Url    string `json:"url"`
+	Expire int64  `json:"expire"`
+}
+
+type MediaIdsDTO {
+	MediaIds []int64 `json:"mediaIds"`
+}
+
+service media-api {
+	// 文件
+	@handler uploadFile
+	post /files returns (FileDTO)
+
+	@handler getFileInfo
+	get /files/:id returns (FileDTO)
+
+	@handler deleteFileById
+	delete /files/:id
+
+	// 媒体
+	@handler queryMediaPage
+	get /medias (MediaQuery) returns (MediaPageDTO)
+
+	@handler saveMedia
+	post /medias (MediaUploadResultDTO) returns (MediaDTO)
+
+	@handler getUploadSignature
+	get /medias/signature/upload returns (string)
+
+	@handler getPlaySignature
+	get /medias/signature/play returns (VideoPlayVO)
+
+	@handler getPreviewSignature
+	get /medias/signature/preview returns (VideoPlayVO)
+
+	@handler deleteMedia
+	delete /medias/:mediaId
+
+	@handler deleteMedias
+	delete /medias (MediaIdsDTO)
+}
+

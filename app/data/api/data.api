@@ -1,0 +1,62 @@
+syntax = "v1"
+
+info (
+	title:   "data-service api"
+	desc:    "天机学堂 - 数据看板"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+type BoardDataReq {
+	Types []int `form:"types"`
+}
+
+type BoardDataSetDTO {
+	Type  int    `json:"type"`
+	Value string `json:"value"`
+}
+
+type EchartsVO {
+	Title string `json:"title"`
+	Data  string `json:"data"`
+}
+
+type TodayDataVO {
+	NewUserNum int `json:"newUserNum"`
+	OrderNum   int `json:"orderNum"`
+	CourseNum  int `json:"courseNum"`
+}
+
+type TodayDataDTO {
+	NewUserNum int `json:"newUserNum"`
+	OrderNum   int `json:"orderNum"`
+}
+
+type Top10DataVO {
+	List string `json:"list"`
+}
+
+type Top10DataSetDTO {
+	Type int `json:"type"`
+}
+
+service data-api {
+	@handler boardData
+	get /data/board (BoardDataReq) returns (EchartsVO)
+
+	@handler setBoardData
+	put /data/board/set (BoardDataSetDTO)
+
+	@handler todayData
+	get /data/today returns (TodayDataVO)
+
+	@handler setTodayData
+	put /data/today/set (TodayDataDTO)
+
+	@handler getTop10Data
+	get /data/top10 returns (Top10DataVO)
+
+	@handler setTop10Data
+	put /data/top10/set (Top10DataSetDTO)
+}
+

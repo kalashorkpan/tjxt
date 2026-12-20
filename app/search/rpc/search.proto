@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package search;
+
+option go_package = "./search";
+
+// search-service 对外 RPC（原 SearchClient Feign 契约）
+service SearchService {
+  // 根据关键词查询课程id
+  rpc QueryCoursesIdByName(QueryCoursesIdByNameReq) returns (QueryCoursesIdByNameResp);
+}
+
+message QueryCoursesIdByNameReq {
+  string keyword = 1;
+}
+
+message QueryCoursesIdByNameResp {
+  repeated int64 ids = 1;
+}

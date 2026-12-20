@@ -1,0 +1,165 @@
+syntax = "v1"
+
+info (
+	title:   "promotion-service api"
+	desc:    "天机学堂 - 营销中心（优惠券/兑换码）"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+// ===== 分页 =====
+type CouponQuery {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+	Status   int `form:"status,optional"`
+}
+
+type CodeQuery {
+	PageNo   int   `form:"pageNo,default=1"`
+	PageSize int   `form:"pageSize,default=10"`
+	CouponId int64 `form:"couponId"`
+}
+
+type UserCouponQuery {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+	Status   int `form:"status,optional"`
+}
+
+// ===== 优惠券 =====
+type CouponFormDTO {
+	Id             int64  `json:"id,optional"`
+	Name           string `json:"name"`
+	Type           int    `json:"type"`
+	Discount       int    `json:"discount"`
+	Threshold      int    `json:"threshold,optional"`
+	TotalNum       int    `json:"totalNum"`
+	IssueBeginTime string `json:"issueBeginTime,optional"`
+	IssueEndTime   string `json:"issueEndTime,optional"`
+	UseBeginTime   string `json:"useBeginTime,optional"`
+	UseEndTime     string `json:"useEndTime,optional"`
+}
+
+type CouponIssueFormDTO {
+	Id       int64 `json:"id"`
+	IssueNum int   `json:"issueNum"`
+}
+
+type CouponVO {
+	Id       int64  `json:"id"`
+	Name     string `json:"name"`
+	Type     int    `json:"type"`
+	Discount int    `json:"discount"`
+	Status   int    `json:"status"`
+}
+
+type CouponPageVO {
+	Id     int64  `json:"id"`
+	Name   string `json:"name"`
+	Status int    `json:"status"`
+}
+
+type CouponDetailVO {
+	Id       int64  `json:"id"`
+	Name     string `json:"name"`
+	Type     int    `json:"type"`
+	Discount int    `json:"discount"`
+}
+
+type CouponPageDTO {
+	Total int64          `json:"total"`
+	Pages int64          `json:"pages"`
+	List  []CouponPageVO `json:"list"`
+}
+
+// ===== 兑换码 =====
+type ExchangeCodeVO {
+	Code     string `json:"code"`
+	Status   int    `json:"status"`
+	CouponId int64  `json:"couponId"`
+}
+
+type ExchangeCodePageDTO {
+	Total int64            `json:"total"`
+	Pages int64            `json:"pages"`
+	List  []ExchangeCodeVO `json:"list"`
+}
+
+// ===== 用户优惠券 =====
+type OrderCourseDTO {
+	CourseId int64   `json:"courseId"`
+	Price    float64 `json:"price"`
+}
+
+type OrderCourseListDTO {
+	Items []OrderCourseDTO `json:"items"`
+}
+
+type CouponDiscountDTO {
+	UserCouponId   int64 `json:"userCouponId"`
+	DiscountAmount int   `json:"discountAmount"`
+}
+
+type OrderCouponDTO {
+	CourseIds []int64 `json:"courseIds"`
+	CouponIds []int64 `json:"couponIds"`
+}
+
+type CouponIdsDTO {
+	CouponIds []int64 `form:"couponIds"`
+}
+
+// ===== 接口 =====
+service promotion-api {
+	// 优惠券管理
+	@handler saveCoupon
+	post /coupons (CouponFormDTO)
+
+	@handler queryCouponByPage
+	get /coupons/page (CouponQuery) returns (CouponPageDTO)
+
+	@handler queryCouponById
+	get /coupons/:id returns (CouponDetailVO)
+
+	@handler beginIssue
+	put /coupons/:id/issue (CouponIssueFormDTO)
+
+	@handler pauseIssue
+	put /coupons/:id/pause
+
+	@handler queryIssuingCoupons
+	get /coupons/list returns ([]CouponVO)
+
+	@handler deleteCoupon
+	delete /coupons/:id
+
+	// 兑换码
+	@handler queryCodePage
+	get /codes/page (CodeQuery) returns (ExchangeCodePageDTO)
+
+	// 用户优惠券
+	@handler receiveCoupon
+	post /user-coupons/:couponId/receive
+
+	@handler exchangeCoupon
+	post /user-coupons/:code/exchange
+
+	@handler queryMyCouponPage
+	get /user-coupons/page (UserCouponQuery) returns (CouponPageDTO)
+
+	@handler findDiscountSolution
+	post /user-coupons/available (OrderCourseListDTO) returns ([]CouponDiscountDTO)
+
+	@handler queryDiscountDetailByOrder
+	post /user-coupons/discount (OrderCouponDTO) returns (CouponDiscountDTO)
+
+	@handler writeOffCoupon
+	put /user-coupons/use (CouponIdsDTO)
+
+	@handler refundCoupon
+	put /user-coupons/refund (CouponIdsDTO)
+
+	@handler queryDiscountRules
+	get /user-coupons/rules returns ([]string)
+}
+

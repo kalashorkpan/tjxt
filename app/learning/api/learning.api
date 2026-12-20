@@ -1,0 +1,327 @@
+syntax = "v1"
+
+info (
+	title:   "learning-service api"
+	desc:    "天机学堂 - 学习中心（学习记录/笔记/积分/互动问答）"
+	author:  "senior-dev"
+	version: "v1.0"
+)
+
+// ===== 分页 =====
+type PageQuery {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+}
+
+type QuestionPageQuery {
+	PageNo   int    `form:"pageNo,default=1"`
+	PageSize int    `form:"pageSize,default=10"`
+	Keyword  string `form:"keyword,optional"`
+	OnlyMine bool   `form:"onlyMine,optional"`
+	CourseId int64  `form:"courseId,optional"`
+}
+
+type ReplyPageQuery {
+	PageNo     int   `form:"pageNo,default=1"`
+	PageSize   int   `form:"pageSize,default=10"`
+	QuestionId int64 `form:"questionId"`
+}
+
+type NotePageQuery {
+	PageNo   int    `form:"pageNo,default=1"`
+	PageSize int    `form:"pageSize,default=10"`
+	CourseId int64  `form:"courseId,optional"`
+	Keyword  string `form:"keyword,optional"`
+}
+
+type NoteAdminPageQuery {
+	PageNo   int    `form:"pageNo,default=1"`
+	PageSize int    `form:"pageSize,default=10"`
+	Keyword  string `form:"keyword,optional"`
+}
+
+type PointsBoardQuery {
+	Season int `form:"season,optional"`
+}
+
+// ===== 互动问答 =====
+type QuestionFormDTO {
+	Id        int64  `json:"id,optional"`
+	Title     string `json:"title"`
+	Content   string `json:"content"`
+	CourseId  int64  `json:"courseId,optional"`
+	SectionId int64  `json:"sectionId,optional"`
+	Anonymous bool   `json:"anonymous,optional"`
+}
+
+type QuestionVO {
+	Id        int64  `json:"id"`
+	Title     string `json:"title"`
+	Content   string `json:"content"`
+	AnswerNum int    `json:"answerNum"`
+	UserId    int64  `json:"userId"`
+}
+
+type QuestionAdminVO {
+	Id     int64  `json:"id"`
+	Title  string `json:"title"`
+	Hidden bool   `json:"hidden"`
+}
+
+type QuestionPageDTO {
+	Total int64        `json:"total"`
+	Pages int64        `json:"pages"`
+	List  []QuestionVO `json:"list"`
+}
+
+type QuestionAdminPageDTO {
+	Total int64             `json:"total"`
+	Pages int64             `json:"pages"`
+	List  []QuestionAdminVO `json:"list"`
+}
+
+type ReplyDTO {
+	QuestionId    int64  `json:"questionId"`
+	Content       string `json:"content"`
+	TargetReplyId int64  `json:"targetReplyId,optional"`
+	Anonymous     bool   `json:"anonymous,optional"`
+}
+
+type ReplyVO {
+	Id         int64  `json:"id"`
+	Content    string `json:"content"`
+	QuestionId int64  `json:"questionId"`
+	UserId     int64  `json:"userId"`
+}
+
+type ReplyPageDTO {
+	Total int64     `json:"total"`
+	Pages int64     `json:"pages"`
+	List  []ReplyVO `json:"list"`
+}
+
+// ===== 学习记录 =====
+type LearningPlanDTO {
+	CourseId int64 `json:"courseId"`
+	WeekFreq int   `json:"weekFreq"`
+	PlanMin  int   `json:"planMin"`
+}
+
+type LearningRecordFormDTO {
+	LessonId  int64 `json:"lessonId"`
+	SectionId int64 `json:"sectionId"`
+	Moment    int   `json:"moment"`
+	Duration  int   `json:"duration,optional"`
+}
+
+type LearningLessonVO {
+	Id         int64 `json:"id"`
+	CourseId   int64 `json:"courseId"`
+	Status     int   `json:"status"`
+	ExpireTime int64 `json:"expireTime,optional"`
+}
+
+type LearningPlanVO {
+	Id       int64 `json:"id"`
+	CourseId int64 `json:"courseId"`
+	WeekFreq int   `json:"weekFreq"`
+}
+
+type LearningPlanPageVO {
+	Total int64            `json:"total"`
+	Pages int64            `json:"pages"`
+	List  []LearningPlanVO `json:"list"`
+}
+
+type LearningLessonPageDTO {
+	Total int64              `json:"total"`
+	Pages int64              `json:"pages"`
+	List  []LearningLessonVO `json:"list"`
+}
+
+// ===== 笔记 =====
+type NoteFormDTO {
+	Id        int64  `json:"id,optional"`
+	Content   string `json:"content"`
+	CourseId  int64  `json:"courseId,optional"`
+	SectionId int64  `json:"sectionId,optional"`
+}
+
+type NoteVO {
+	Id       int64  `json:"id"`
+	Content  string `json:"content"`
+	CourseId int64  `json:"courseId"`
+}
+
+type NoteAdminVO {
+	Id     int64 `json:"id"`
+	Hidden bool  `json:"hidden"`
+}
+
+type NoteAdminDetailVO {
+	Id      int64  `json:"id"`
+	Content string `json:"content"`
+}
+
+type NotePageDTO {
+	Total int64    `json:"total"`
+	Pages int64    `json:"pages"`
+	List  []NoteVO `json:"list"`
+}
+
+type NoteAdminPageDTO {
+	Total int64         `json:"total"`
+	Pages int64         `json:"pages"`
+	List  []NoteAdminVO `json:"list"`
+}
+
+// ===== 积分 =====
+type PointsBoardVO {
+	Season int                 `json:"season"`
+	Board  []PointsBoardItemVO `json:"board"`
+}
+
+type PointsBoardItemVO {
+	Rank   int   `json:"rank"`
+	UserId int64 `json:"userId"`
+	Points int   `json:"points"`
+}
+
+type PointsBoardSeasonVO {
+	Season int    `json:"season"`
+	Name   string `json:"name"`
+}
+
+type PointsStatisticsVO {
+	Type   string `json:"type"`
+	Points int    `json:"points"`
+}
+
+type SignResultVO {
+	Points int `json:"points"`
+}
+
+// ===== 接口 =====
+service learning-api {
+	// 互动问答 - 用户端
+	@handler saveQuestion
+	post /questions (QuestionFormDTO)
+
+	@handler updateQuestion
+	put /questions/:id (QuestionFormDTO)
+
+	@handler queryQuestionPage
+	get /questions/page (QuestionPageQuery) returns (QuestionPageDTO)
+
+	@handler queryQuestionById
+	get /questions/:id returns (QuestionVO)
+
+	@handler deleteQuestion
+	delete /questions/:id
+
+	// 互动问答 - 管理端
+	@handler queryQuestionPageAdmin
+	get /admin/questions/page (QuestionPageQuery) returns (QuestionAdminPageDTO)
+
+	@handler queryQuestionByIdAdmin
+	get /admin/questions/:id returns (QuestionAdminVO)
+
+	@handler hiddenQuestion
+	put /admin/questions/:id/hidden/:hidden
+
+	// 回复
+	@handler saveReply
+	post /replies (ReplyDTO)
+
+	@handler queryReplyPage
+	get /replies/page (ReplyPageQuery) returns (ReplyPageDTO)
+
+	@handler hiddenReply
+	put /admin/replies/:id/hidden/:hidden
+
+	@handler queryReplyPageAdmin
+	get /admin/replies/page (ReplyPageQuery) returns (ReplyPageDTO)
+
+	@handler queryReplyById
+	get /admin/replies/:id returns (ReplyVO)
+
+	// 学习课程
+	@handler queryMyLessons
+	get /lessons/page (PageQuery) returns (LearningLessonPageDTO)
+
+	@handler queryMyCurrentLesson
+	get /lessons/now returns (LearningLessonVO)
+
+	@handler queryLessonByCourseId
+	get /lessons/:courseId returns (LearningLessonVO)
+
+	@handler deleteCourseFromLesson
+	delete /lessons/:courseId
+
+	@handler countLearningLessonByCourse
+	get /lessons/:courseId/count returns (int)
+
+	@handler isLessonValid
+	get /lessons/:courseId/valid returns (int64)
+
+	@handler createLearningPlans
+	post /lessons/plans (LearningPlanDTO)
+
+	@handler queryMyPlans
+	get /lessons/plans (PageQuery) returns (LearningPlanPageVO)
+
+	// 学习记录
+	@handler queryLearningRecordByCourse
+	get /learning-records/course/:courseId returns (LearningLessonVO)
+
+	@handler addLearningRecord
+	post /learning-records (LearningRecordFormDTO)
+
+	// 笔记
+	@handler saveNote
+	post /notes (NoteFormDTO)
+
+	@handler gatherNote
+	post /notes/gathers/:id
+
+	@handler removeGatherNote
+	delete /notes/gathers/:id
+
+	@handler updateNote
+	put /notes/:id (NoteFormDTO)
+
+	@handler removeMyNote
+	delete /notes/:id
+
+	@handler queryNotePage
+	get /notes/page (NotePageQuery) returns (NotePageDTO)
+
+	// 笔记 - 管理端
+	@handler queryNotePageForAdmin
+	get /admin/notes/page (NoteAdminPageQuery) returns (NoteAdminPageDTO)
+
+	@handler queryNoteDetailForAdmin
+	get /admin/notes/:id returns (NoteAdminDetailVO)
+
+	@handler hiddenNote
+	put /admin/notes/:id/hidden/:hidden
+
+	// 积分榜
+	@handler queryPointsBoardBySeason
+	get /boards (PointsBoardQuery) returns (PointsBoardVO)
+
+	@handler queryPointsBoardSeasons
+	get /boards/seasons/list returns ([]PointsBoardSeasonVO)
+
+	// 积分记录
+	@handler queryMyPointsToday
+	get /points/today returns ([]PointsStatisticsVO)
+
+	// 签到
+	@handler addSignRecords
+	post /sign-records returns (SignResultVO)
+
+	@handler querySignRecords
+	get /sign-records returns ([]byte)
+}
+

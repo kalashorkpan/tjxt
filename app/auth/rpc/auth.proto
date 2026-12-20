@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "./auth";
+
+// auth-service 对外 RPC（原 AuthClient Feign 契约）
+service AuthService {
+  // 查询角色
+  rpc QueryRoleById(QueryRoleByIdReq) returns (QueryRoleByIdResp);
+  // 查询所有角色
+  rpc ListAllRoles(EmptyReq) returns (ListAllRolesResp);
+}
+
+message EmptyReq {}
+
+message QueryRoleByIdReq {
+  int64 id = 1;
+}
+
+message RoleDTO {
+  int64 id = 1;
+  string name = 2;
+  string code = 3;
+}
+
+message QueryRoleByIdResp {
+  RoleDTO role = 1;
+}
+
+message ListAllRolesResp {
+  repeated RoleDTO roles = 1;
+}

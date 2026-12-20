@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package course;
+
+option go_package = "./course";
+
+// course-service 对外 RPC（原 CourseClient/CatalogueClient/CategoryClient/SubjectClient Feign 契约）
+service CourseService {
+  // 根据教师id查询学科与课程数量
+  rpc InfoByTeacherIds(InfoByTeacherIdsReq) returns (InfoByTeacherIdsResp);
+  // 查询小节信息
+  rpc SectionInfo(SectionInfoReq) returns (SectionInfoResp);
+  // 查询媒体引用信息
+  rpc MediaUseInfo(MediaUseInfoReq) returns (MediaUseInfoResp);
+  // 查询课程搜索信息
+  rpc GetSearchInfo(GetSearchInfoReq) returns (GetSearchInfoResp);
+  // 查询课程完整信息
+  rpc GetCourseInfoById(GetCourseInfoByIdReq) returns (GetCourseInfoByIdResp);
+  // 批量查询目录
+  rpc BatchQueryCatalogue(BatchQueryCatalogueReq) returns (BatchQueryCatalogueResp);
+  // 查询所有一级分类
+  rpc GetAllOfOneLevel(EmptyReq) returns (GetAllOfOneLevelResp);
+  // 查询课程简单信息列表
+  rpc GetSimpleInfoList(GetSimpleInfoListReq) returns (GetSimpleInfoListResp);
+}
+
+message EmptyReq {}
+
+message InfoByTeacherIdsReq {
+  repeated int64 teacherIds = 1;
+}
+
+message InfoByTeacherIdsResp {
+  map<int64, int32> subjectNums = 1;
+  map<int64, int32> courseNums = 2;
+}
+
+message SectionInfoReq {
+  int64 id = 1;
+}
+
+message SectionInfoResp {
+  int64 id = 1;
+  string name = 2;
+}
+
+message MediaUseInfoReq {
+  repeated int64 mediaIds = 1;
+}
+
+message MediaUseInfoResp {
+  map<int64, int32> quoteNums = 1;
+}
+
+message GetSearchInfoReq {
+  int64 id = 1;
+}
+
+message GetSearchInfoResp {
+  int64 id = 1;
+  string name = 2;
+}
+
+message GetCourseInfoByIdReq {
+  int64 id = 1;
+}
+
+message GetCourseInfoByIdResp {
+  int64 id = 1;
+  string name = 2;
+}
+
+message BatchQueryCatalogueReq {
+  repeated int64 ids = 1;
+}
+
+message CataSimpleInfo {
+  int64 id = 1;
+  string name = 2;
+}
+
+message BatchQueryCatalogueResp {
+  repeated CataSimpleInfo list = 1;
+}
+
+message CategoryBasic {
+  int64 id = 1;
+  string name = 2;
+}
+
+message GetAllOfOneLevelResp {
+  repeated CategoryBasic list = 1;
+}
+
+message GetSimpleInfoListReq {
+  repeated int64 ids = 1;
+}
+
+message CourseSimpleInfo {
+  int64 id = 1;
+  string name = 2;
+}
+
+message GetSimpleInfoListResp {
+  repeated CourseSimpleInfo list = 1;
+}

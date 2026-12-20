@@ -1,47 +1,166 @@
 syntax = "v1"
 
 info (
-	title:  "user api"
-	desc:   "用户服务 API - 电商/交易类"
-	author: "senior-dev"
-	email:  "dev@example.com"
+	title:   "user-service api"
+	desc:    "天机学堂 - 用户中心（用户/学员/教师/员工管理）"
+	author:  "senior-dev"
+	version: "v1.0"
 )
 
-type (
-	RegisterReq {
-		Username string `json:"username" validate:"required"`
-		Password string `json:"password" validate:"required,min=6"`
-		Phone    string `json:"phone"`
-	}
-	RegisterResp {
-		Id    int64  `json:"id"`
-		Token string `json:"token"`
-	}
-	LoginReq {
-		Username string `json:"username" validate:"required"`
-		Password string `json:"password" validate:"required"`
-	}
-	LoginResp {
-		Token string `json:"token"`
-	}
-	UserInfo {
-		Id       int64  `json:"id"`
-		Username string `json:"username"`
-		Phone    string `json:"phone"`
-	}
-	GetUserReq {
-		Id int64 `path:"id"`
-	}
-)
+// ===== 分页 =====
+type PageQuery {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+}
 
+type UserPageQuery {
+	PageNo   int    `form:"pageNo,default=1"`
+	PageSize int    `form:"pageSize,default=10"`
+	Keyword  string `form:"keyword,optional"`
+	Type     int    `form:"type,optional"`
+}
+
+// ===== DTO/VO =====
+type UserDTO {
+	Id        int64  `json:"id,optional"`
+	Username  string `json:"username,optional"`
+	CellPhone string `json:"cellPhone,optional"`
+	Password  string `json:"password,optional"`
+	Status    int    `json:"status,optional"`
+	Type      int    `json:"type,optional"`
+}
+
+type UserFormDTO {
+	Username    string `json:"username,optional"`
+	CellPhone   string `json:"cellPhone,optional"`
+	OldPassword string `json:"oldPassword,optional"`
+	NewPassword string `json:"newPassword,optional"`
+}
+
+type UserDetailVO {
+	Id        int64  `json:"id"`
+	Username  string `json:"username"`
+	CellPhone string `json:"cellPhone"`
+	Name      string `json:"name"`
+	Icon      string `json:"icon"`
+	Type      int    `json:"type"`
+}
+
+type LoginFormDTO {
+	CellPhone string `json:"cellPhone"`
+	Password  string `json:"password"`
+}
+
+type LoginUserDTO {
+	UserId   int64  `json:"userId"`
+	Username string `json:"username"`
+	Type     int    `json:"type"`
+	RoleId   int64  `json:"roleId"`
+}
+
+type StudentFormDTO {
+	CellPhone string `json:"cellPhone"`
+	Password  string `json:"password"`
+	Code      string `json:"code,optional"`
+}
+
+type IdsReq {
+	Ids []int64 `form:"ids"`
+}
+
+type StaffVO {
+	Id       int64  `json:"id"`
+	Username string `json:"username"`
+	Name     string `json:"name"`
+	Job      string `json:"job"`
+}
+
+type StudentPageVO {
+	Id       int64  `json:"id"`
+	Username string `json:"username"`
+	Name     string `json:"name"`
+}
+
+type TeacherPageVO {
+	Id       int64  `json:"id"`
+	Username string `json:"username"`
+	Name     string `json:"name"`
+	Job      string `json:"job"`
+}
+
+type StaffPageDTO {
+	Total int64     `json:"total"`
+	Pages int64     `json:"pages"`
+	List  []StaffVO `json:"list"`
+}
+
+type StudentPageDTO {
+	Total int64           `json:"total"`
+	Pages int64           `json:"pages"`
+	List  []StudentPageVO `json:"list"`
+}
+
+type TeacherPageDTO {
+	Total int64           `json:"total"`
+	Pages int64           `json:"pages"`
+	List  []TeacherPageVO `json:"list"`
+}
+
+// ===== 接口 =====
 service user-api {
-	@handler register
-	post /api/v1/user/register (RegisterReq) returns (RegisterResp)
+	// users 分组
+	@handler saveUser
+	post /users (UserDTO) returns (int64)
 
-	@handler login
-	post /api/v1/user/login (LoginReq) returns (LoginResp)
+	@handler updateUser
+	put /users/:id (UserDTO)
 
-	@handler getUser
-	get /api/v1/user/:id (GetUserReq) returns (UserInfo)
+	@handler updateCurrentUser
+	put /users (UserFormDTO)
+
+	@handler resetPassword
+	put /users/:id/password/default
+
+	@handler updateUserStatus
+	put /users/:id/status/:status
+
+	@handler me
+	get /users/me returns (UserDetailVO)
+
+	@handler queryUserById
+	get /users/:id returns (UserDTO)
+
+	@handler queryUserDetail
+	post /users/detail/:isStaff (LoginFormDTO) returns (LoginUserDTO)
+
+	@handler queryUserByIds
+	get /users/list (IdsReq) returns ([]UserDTO)
+
+	@handler queryUserType
+	get /users/:id/type returns (int)
+
+	@handler exchangeUserIdWithPhone
+	get /users/ids returns (int64)
+
+	@handler checkCellphone
+	get /users/checkCellphone returns (bool)
+
+	// students 分组
+	@handler queryStudentPage
+	get /students/page (UserPageQuery) returns (StudentPageDTO)
+
+	@handler registerStudent
+	post /students/register (StudentFormDTO)
+
+	@handler updateMyPassword
+	put /students/password (StudentFormDTO)
+
+	// teachers 分组
+	@handler queryTeacherPage
+	get /teachers/page (UserPageQuery) returns (TeacherPageDTO)
+
+	// staffs 分组
+	@handler queryStaffPage
+	get /staffs/page (UserPageQuery) returns (StaffPageDTO)
 }
 

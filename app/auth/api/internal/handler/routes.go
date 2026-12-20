@@ -16,8 +16,143 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		[]rest.Route{
 			{
 				Method:  http.MethodPost,
-				Path:    "/api/v1/auth/token",
-				Handler: issueTokenHandler(serverCtx),
+				Path:    "/accounts/admin/login",
+				Handler: adminLoginByPwHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/accounts/login",
+				Handler: loginByPwHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/accounts/logout",
+				Handler: logoutHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/accounts/refresh",
+				Handler: refreshTokenHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/jwks",
+				Handler: getJwkHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/menus",
+				Handler: listMenuTreeHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/menus",
+				Handler: saveMenuHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/menus/:id",
+				Handler: getMenuByIdHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPut,
+				Path:    "/menus/:id",
+				Handler: updateMenuHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodDelete,
+				Path:    "/menus/:id",
+				Handler: deleteMenuHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/menus/me",
+				Handler: listMenuTreeByUserHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/menus/parent/:pid",
+				Handler: listMenusByParentHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/menus/role/:roleId",
+				Handler: bindRoleMenusHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodDelete,
+				Path:    "/menus/role/:roleId",
+				Handler: deleteRoleMenusHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/privileges",
+				Handler: listAllPrivilegesHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/privileges",
+				Handler: savePrivilegeHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPut,
+				Path:    "/privileges/:id",
+				Handler: updatePrivilegeHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodDelete,
+				Path:    "/privileges/:id",
+				Handler: removePrivilegeByIdHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/privileges/options/:menuId",
+				Handler: listAllPrivilegesOptionsByMenuIdHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/privileges/role/:roleId",
+				Handler: bindRolePrivilegesHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodDelete,
+				Path:    "/privileges/role/:roleId",
+				Handler: deleteRolePrivilegesHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/privileges/roles/:roleId/:menuId",
+				Handler: listPrivilegeByRoleIdHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/roles",
+				Handler: listStaffRolesHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/roles",
+				Handler: saveRoleHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/roles/:id",
+				Handler: queryRoleByIdHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPut,
+				Path:    "/roles/:id",
+				Handler: updateRoleHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodDelete,
+				Path:    "/roles/:id",
+				Handler: deleteRoleHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/roles/list",
+				Handler: listAllRolesHandler(serverCtx),
 			},
 		},
 	)

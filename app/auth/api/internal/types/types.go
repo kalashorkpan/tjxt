@@ -3,12 +3,54 @@
 
 package types
 
-type TokenReq struct {
-	Username string `json:"username"`
-	Password string `json:"password"`
+type LoginFormDTO struct {
+	CellPhone string `json:"cellPhone"`
+	Password  string `json:"password"`
 }
 
-type TokenResp struct {
-	Token  string `json:"token"`
-	Expire int64  `json:"expire"`
+type MenuDTO struct {
+	Id       int64  `json:"id,optional"`
+	Name     string `json:"name"`
+	ParentId int64  `json:"parentId,optional"`
+	Type     int    `json:"type,optional"`
+	Order    int    `json:"order,optional"`
+}
+
+type MenuOptionVO struct {
+	Id       int64  `json:"id"`
+	Name     string `json:"name"`
+	ParentId int64  `json:"parentId"`
+}
+
+type PageQuery struct {
+	PageNo   int `form:"pageNo,default=1"`
+	PageSize int `form:"pageSize,default=10"`
+}
+
+type PrivilegeDTO struct {
+	Id     int64  `json:"id,optional"`
+	Name   string `json:"name"`
+	MenuId int64  `json:"menuId,optional"`
+}
+
+type PrivilegeOptionVO struct {
+	Id     int64  `json:"id"`
+	Name   string `json:"name"`
+	MenuId int64  `json:"menuId"`
+}
+
+type PrivilegePageDTO struct {
+	Total int64          `json:"total"`
+	Pages int64          `json:"pages"`
+	List  []PrivilegeDTO `json:"list"`
+}
+
+type RoleDTO struct {
+	Id   int64  `json:"id,optional"`
+	Name string `json:"name"`
+	Code string `json:"code,optional"`
+}
+
+type RoleIdsDTO struct {
+	RoleId int64 `json:"roleId"`
 }
