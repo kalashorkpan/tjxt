@@ -1,6 +1,6 @@
-# 电商交易微服务（Go + go-zero）
+# tianji · 电商交易微服务（Go + go-zero）
 
-Java 微服务重构后的 Go 版本骨架。技术栈：go-zero / Nginx / Etcd / Redis / MySQL / RabbitMQ / DTM / Loki+Grafana / Asynq / Mosquitto / Vector / Drone / Gitea。
+Java 微服务重构后的 Go 版本骨架（项目名：tianji）。技术栈：go-zero / Nginx / Etcd / Redis / MySQL / RabbitMQ / DTM / Loki+Grafana / Asynq / Mosquitto / Vector / Drone / Gitea。
 
 ## 目录结构
 
