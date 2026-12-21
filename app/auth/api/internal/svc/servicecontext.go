@@ -1,7 +1,9 @@
 package svc
 
 import (
+	"github.com/zeromicro/go-zero/zrpc"
 	"tianji/app/auth/api/internal/config"
+	"tianji/app/user/rpc/userservice"
 	"tianji/pkg/jwt"
 )
 
@@ -10,6 +12,8 @@ type ServiceContext struct {
 	TokenManager *jwt.TokenManager
 	// PublicKeyBase64 预生成的 X.509 Base64 公钥，供 /jwks 直接返回
 	PublicKeyBase64 string
+	// UserRpc user 服务 RPC 客户端（登录时查用户详情）
+	UserRpc userservice.UserService
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -33,5 +37,6 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		Config:          c,
 		TokenManager:    jwt.NewTokenManager(publicKey, privateKey),
 		PublicKeyBase64: pubBase64,
+		UserRpc:         userservice.NewUserService(zrpc.MustNewClient(c.UserRpc)),
 	}
 }

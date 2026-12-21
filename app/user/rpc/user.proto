@@ -30,6 +30,8 @@ message QueryUserDetailReq {
   string cellPhone = 1;
   string password = 2;
   bool isStaff = 3;
+  string username = 4;
+  int32 loginType = 5; // 1-密码登录 2-验证码登录
 }
 
 message UserDTO {

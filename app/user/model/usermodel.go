@@ -17,6 +17,8 @@ type (
 		userModel
 		// FindOneByCellPhone 根据手机号查询用户（不分类型）
 		FindOneByCellPhone(ctx context.Context, cellPhone string) (*User, error)
+		// FindOneByUsername 根据用户名查询用户（不分类型）
+		FindOneByUsername(ctx context.Context, username string) (*User, error)
 	}
 
 	customUserModel struct {
@@ -36,6 +38,17 @@ func (m *customUserModel) FindOneByCellPhone(ctx context.Context, cellPhone stri
 	query := fmt.Sprintf("select %s from %s where `cell_phone` = ? limit 1", userRows, m.table)
 	var resp User
 	err := m.QueryRowNoCacheCtx(ctx, &resp, query, cellPhone)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
+// FindOneByUsername 根据用户名查询用户（不分类型）
+func (m *customUserModel) FindOneByUsername(ctx context.Context, username string) (*User, error) {
+	query := fmt.Sprintf("select %s from %s where `username` = ? limit 1", userRows, m.table)
+	var resp User
+	err := m.QueryRowNoCacheCtx(ctx, &resp, query, username)
 	if err != nil {
 		return nil, err
 	}

@@ -26,8 +26,12 @@ func NewAdminLoginByPwLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ad
 	}
 }
 
+// AdminLoginByPw 管理端登录，对齐 Java AccountServiceImpl.login（isStaff=true）。
 func (l *AdminLoginByPwLogic) AdminLoginByPw(req *types.LoginFormDTO) (resp string, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	loginLogic := &LoginByPwLogic{
+		Logger: l.Logger,
+		ctx:    l.ctx,
+		svcCtx: l.svcCtx,
+	}
+	return loginLogic.login(req, true)
 }

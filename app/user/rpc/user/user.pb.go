@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v5.28.2
-// source: app/user/rpc/user.proto
+// source: user.proto
 
 package user
 
@@ -30,7 +30,7 @@ type ExchangeUserIdWithPhoneReq struct {
 
 func (x *ExchangeUserIdWithPhoneReq) Reset() {
 	*x = ExchangeUserIdWithPhoneReq{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[0]
+	mi := &file_user_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +42,7 @@ func (x *ExchangeUserIdWithPhoneReq) String() string {
 func (*ExchangeUserIdWithPhoneReq) ProtoMessage() {}
 
 func (x *ExchangeUserIdWithPhoneReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[0]
+	mi := &file_user_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +55,7 @@ func (x *ExchangeUserIdWithPhoneReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExchangeUserIdWithPhoneReq.ProtoReflect.Descriptor instead.
 func (*ExchangeUserIdWithPhoneReq) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{0}
+	return file_user_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *ExchangeUserIdWithPhoneReq) GetPhone() string {
@@ -74,7 +74,7 @@ type ExchangeUserIdWithPhoneResp struct {
 
 func (x *ExchangeUserIdWithPhoneResp) Reset() {
 	*x = ExchangeUserIdWithPhoneResp{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[1]
+	mi := &file_user_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +86,7 @@ func (x *ExchangeUserIdWithPhoneResp) String() string {
 func (*ExchangeUserIdWithPhoneResp) ProtoMessage() {}
 
 func (x *ExchangeUserIdWithPhoneResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[1]
+	mi := &file_user_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +99,7 @@ func (x *ExchangeUserIdWithPhoneResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExchangeUserIdWithPhoneResp.ProtoReflect.Descriptor instead.
 func (*ExchangeUserIdWithPhoneResp) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{1}
+	return file_user_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *ExchangeUserIdWithPhoneResp) GetId() int64 {
@@ -114,13 +114,15 @@ type QueryUserDetailReq struct {
 	CellPhone     string                 `protobuf:"bytes,1,opt,name=cellPhone,proto3" json:"cellPhone,omitempty"`
 	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
 	IsStaff       bool                   `protobuf:"varint,3,opt,name=isStaff,proto3" json:"isStaff,omitempty"`
+	Username      string                 `protobuf:"bytes,4,opt,name=username,proto3" json:"username,omitempty"`
+	LoginType     int32                  `protobuf:"varint,5,opt,name=loginType,proto3" json:"loginType,omitempty"` // 1-密码登录 2-验证码登录
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *QueryUserDetailReq) Reset() {
 	*x = QueryUserDetailReq{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[2]
+	mi := &file_user_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -132,7 +134,7 @@ func (x *QueryUserDetailReq) String() string {
 func (*QueryUserDetailReq) ProtoMessage() {}
 
 func (x *QueryUserDetailReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[2]
+	mi := &file_user_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -145,7 +147,7 @@ func (x *QueryUserDetailReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUserDetailReq.ProtoReflect.Descriptor instead.
 func (*QueryUserDetailReq) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{2}
+	return file_user_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *QueryUserDetailReq) GetCellPhone() string {
@@ -169,6 +171,20 @@ func (x *QueryUserDetailReq) GetIsStaff() bool {
 	return false
 }
 
+func (x *QueryUserDetailReq) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *QueryUserDetailReq) GetLoginType() int32 {
+	if x != nil {
+		return x.LoginType
+	}
+	return 0
+}
+
 type UserDTO struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -182,7 +198,7 @@ type UserDTO struct {
 
 func (x *UserDTO) Reset() {
 	*x = UserDTO{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[3]
+	mi := &file_user_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -194,7 +210,7 @@ func (x *UserDTO) String() string {
 func (*UserDTO) ProtoMessage() {}
 
 func (x *UserDTO) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[3]
+	mi := &file_user_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -207,7 +223,7 @@ func (x *UserDTO) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDTO.ProtoReflect.Descriptor instead.
 func (*UserDTO) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{3}
+	return file_user_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *UserDTO) GetId() int64 {
@@ -257,7 +273,7 @@ type QueryUserDetailResp struct {
 
 func (x *QueryUserDetailResp) Reset() {
 	*x = QueryUserDetailResp{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[4]
+	mi := &file_user_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -269,7 +285,7 @@ func (x *QueryUserDetailResp) String() string {
 func (*QueryUserDetailResp) ProtoMessage() {}
 
 func (x *QueryUserDetailResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[4]
+	mi := &file_user_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -282,7 +298,7 @@ func (x *QueryUserDetailResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUserDetailResp.ProtoReflect.Descriptor instead.
 func (*QueryUserDetailResp) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{4}
+	return file_user_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *QueryUserDetailResp) GetUserId() int64 {
@@ -322,7 +338,7 @@ type QueryUserTypeReq struct {
 
 func (x *QueryUserTypeReq) Reset() {
 	*x = QueryUserTypeReq{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[5]
+	mi := &file_user_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -334,7 +350,7 @@ func (x *QueryUserTypeReq) String() string {
 func (*QueryUserTypeReq) ProtoMessage() {}
 
 func (x *QueryUserTypeReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[5]
+	mi := &file_user_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -347,7 +363,7 @@ func (x *QueryUserTypeReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUserTypeReq.ProtoReflect.Descriptor instead.
 func (*QueryUserTypeReq) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{5}
+	return file_user_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *QueryUserTypeReq) GetId() int64 {
@@ -366,7 +382,7 @@ type QueryUserTypeResp struct {
 
 func (x *QueryUserTypeResp) Reset() {
 	*x = QueryUserTypeResp{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[6]
+	mi := &file_user_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -378,7 +394,7 @@ func (x *QueryUserTypeResp) String() string {
 func (*QueryUserTypeResp) ProtoMessage() {}
 
 func (x *QueryUserTypeResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[6]
+	mi := &file_user_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -391,7 +407,7 @@ func (x *QueryUserTypeResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUserTypeResp.ProtoReflect.Descriptor instead.
 func (*QueryUserTypeResp) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{6}
+	return file_user_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *QueryUserTypeResp) GetType() int32 {
@@ -410,7 +426,7 @@ type QueryUserByIdsReq struct {
 
 func (x *QueryUserByIdsReq) Reset() {
 	*x = QueryUserByIdsReq{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[7]
+	mi := &file_user_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -422,7 +438,7 @@ func (x *QueryUserByIdsReq) String() string {
 func (*QueryUserByIdsReq) ProtoMessage() {}
 
 func (x *QueryUserByIdsReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[7]
+	mi := &file_user_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -435,7 +451,7 @@ func (x *QueryUserByIdsReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUserByIdsReq.ProtoReflect.Descriptor instead.
 func (*QueryUserByIdsReq) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{7}
+	return file_user_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *QueryUserByIdsReq) GetIds() []int64 {
@@ -454,7 +470,7 @@ type QueryUserByIdsResp struct {
 
 func (x *QueryUserByIdsResp) Reset() {
 	*x = QueryUserByIdsResp{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[8]
+	mi := &file_user_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -466,7 +482,7 @@ func (x *QueryUserByIdsResp) String() string {
 func (*QueryUserByIdsResp) ProtoMessage() {}
 
 func (x *QueryUserByIdsResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[8]
+	mi := &file_user_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -479,7 +495,7 @@ func (x *QueryUserByIdsResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUserByIdsResp.ProtoReflect.Descriptor instead.
 func (*QueryUserByIdsResp) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{8}
+	return file_user_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *QueryUserByIdsResp) GetUsers() []*UserDTO {
@@ -498,7 +514,7 @@ type QueryUserByIdReq struct {
 
 func (x *QueryUserByIdReq) Reset() {
 	*x = QueryUserByIdReq{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[9]
+	mi := &file_user_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -510,7 +526,7 @@ func (x *QueryUserByIdReq) String() string {
 func (*QueryUserByIdReq) ProtoMessage() {}
 
 func (x *QueryUserByIdReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[9]
+	mi := &file_user_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -523,7 +539,7 @@ func (x *QueryUserByIdReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUserByIdReq.ProtoReflect.Descriptor instead.
 func (*QueryUserByIdReq) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{9}
+	return file_user_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *QueryUserByIdReq) GetId() int64 {
@@ -542,7 +558,7 @@ type QueryUserByIdResp struct {
 
 func (x *QueryUserByIdResp) Reset() {
 	*x = QueryUserByIdResp{}
-	mi := &file_app_user_rpc_user_proto_msgTypes[10]
+	mi := &file_user_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -554,7 +570,7 @@ func (x *QueryUserByIdResp) String() string {
 func (*QueryUserByIdResp) ProtoMessage() {}
 
 func (x *QueryUserByIdResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_user_rpc_user_proto_msgTypes[10]
+	mi := &file_user_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -567,7 +583,7 @@ func (x *QueryUserByIdResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUserByIdResp.ProtoReflect.Descriptor instead.
 func (*QueryUserByIdResp) Descriptor() ([]byte, []int) {
-	return file_app_user_rpc_user_proto_rawDescGZIP(), []int{10}
+	return file_user_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *QueryUserByIdResp) GetUser() *UserDTO {
@@ -577,19 +593,22 @@ func (x *QueryUserByIdResp) GetUser() *UserDTO {
 	return nil
 }
 
-var File_app_user_rpc_user_proto protoreflect.FileDescriptor
+var File_user_proto protoreflect.FileDescriptor
 
-const file_app_user_rpc_user_proto_rawDesc = "" +
+const file_user_proto_rawDesc = "" +
 	"\n" +
-	"\x17app/user/rpc/user.proto\x12\x04user\"2\n" +
+	"\n" +
+	"user.proto\x12\x04user\"2\n" +
 	"\x1aExchangeUserIdWithPhoneReq\x12\x14\n" +
 	"\x05phone\x18\x01 \x01(\tR\x05phone\"-\n" +
 	"\x1bExchangeUserIdWithPhoneResp\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\"h\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\"\xa2\x01\n" +
 	"\x12QueryUserDetailReq\x12\x1c\n" +
 	"\tcellPhone\x18\x01 \x01(\tR\tcellPhone\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x18\n" +
-	"\aisStaff\x18\x03 \x01(\bR\aisStaff\"\x7f\n" +
+	"\aisStaff\x18\x03 \x01(\bR\aisStaff\x12\x1a\n" +
+	"\busername\x18\x04 \x01(\tR\busername\x12\x1c\n" +
+	"\tloginType\x18\x05 \x01(\x05R\tloginType\"\x7f\n" +
 	"\aUserDTO\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x1c\n" +
@@ -621,19 +640,19 @@ const file_app_user_rpc_user_proto_rawDesc = "" +
 	"\rQueryUserById\x12\x16.user.QueryUserByIdReq\x1a\x17.user.QueryUserByIdRespB\bZ\x06./userb\x06proto3"
 
 var (
-	file_app_user_rpc_user_proto_rawDescOnce sync.Once
-	file_app_user_rpc_user_proto_rawDescData []byte
+	file_user_proto_rawDescOnce sync.Once
+	file_user_proto_rawDescData []byte
 )
 
-func file_app_user_rpc_user_proto_rawDescGZIP() []byte {
-	file_app_user_rpc_user_proto_rawDescOnce.Do(func() {
-		file_app_user_rpc_user_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_app_user_rpc_user_proto_rawDesc), len(file_app_user_rpc_user_proto_rawDesc)))
+func file_user_proto_rawDescGZIP() []byte {
+	file_user_proto_rawDescOnce.Do(func() {
+		file_user_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_user_proto_rawDesc), len(file_user_proto_rawDesc)))
 	})
-	return file_app_user_rpc_user_proto_rawDescData
+	return file_user_proto_rawDescData
 }
 
-var file_app_user_rpc_user_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
-var file_app_user_rpc_user_proto_goTypes = []any{
+var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_user_proto_goTypes = []any{
 	(*ExchangeUserIdWithPhoneReq)(nil),  // 0: user.ExchangeUserIdWithPhoneReq
 	(*ExchangeUserIdWithPhoneResp)(nil), // 1: user.ExchangeUserIdWithPhoneResp
 	(*QueryUserDetailReq)(nil),          // 2: user.QueryUserDetailReq
@@ -646,7 +665,7 @@ var file_app_user_rpc_user_proto_goTypes = []any{
 	(*QueryUserByIdReq)(nil),            // 9: user.QueryUserByIdReq
 	(*QueryUserByIdResp)(nil),           // 10: user.QueryUserByIdResp
 }
-var file_app_user_rpc_user_proto_depIdxs = []int32{
+var file_user_proto_depIdxs = []int32{
 	3,  // 0: user.QueryUserByIdsResp.users:type_name -> user.UserDTO
 	3,  // 1: user.QueryUserByIdResp.user:type_name -> user.UserDTO
 	0,  // 2: user.UserService.ExchangeUserIdWithPhone:input_type -> user.ExchangeUserIdWithPhoneReq
@@ -666,26 +685,26 @@ var file_app_user_rpc_user_proto_depIdxs = []int32{
 	0,  // [0:2] is the sub-list for field type_name
 }
 
-func init() { file_app_user_rpc_user_proto_init() }
-func file_app_user_rpc_user_proto_init() {
-	if File_app_user_rpc_user_proto != nil {
+func init() { file_user_proto_init() }
+func file_user_proto_init() {
+	if File_user_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_user_rpc_user_proto_rawDesc), len(file_app_user_rpc_user_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_proto_rawDesc), len(file_user_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_app_user_rpc_user_proto_goTypes,
-		DependencyIndexes: file_app_user_rpc_user_proto_depIdxs,
-		MessageInfos:      file_app_user_rpc_user_proto_msgTypes,
+		GoTypes:           file_user_proto_goTypes,
+		DependencyIndexes: file_user_proto_depIdxs,
+		MessageInfos:      file_user_proto_msgTypes,
 	}.Build()
-	File_app_user_rpc_user_proto = out.File
-	file_app_user_rpc_user_proto_goTypes = nil
-	file_app_user_rpc_user_proto_depIdxs = nil
+	File_user_proto = out.File
+	file_user_proto_goTypes = nil
+	file_user_proto_depIdxs = nil
 }

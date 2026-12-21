@@ -4,8 +4,11 @@
 package types
 
 type LoginFormDTO struct {
-	CellPhone string `json:"cellPhone"`
-	Password  string `json:"password"`
+	CellPhone  string `json:"cellPhone,optional"`
+	Password   string `json:"password"`
+	Username   string `json:"username,optional"`
+	Type       int    `json:"type,default=1"`
+	RememberMe bool   `json:"rememberMe,optional"`
 }
 
 type MenuDTO struct {
