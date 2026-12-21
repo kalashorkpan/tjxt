@@ -9,10 +9,13 @@ type ApproveFormDTO struct {
 }
 
 type CartVO struct {
-	Id       int64   `json:"id"`
-	CourseId int64   `json:"courseId"`
-	Name     string  `json:"name"`
-	Price    float64 `json:"price"`
+	Id         int64  `json:"id"`
+	CourseId   int64  `json:"courseId"`
+	CourseName string `json:"courseName"`
+	CoverUrl   string `json:"coverUrl"`
+	Price      int64  `json:"price"`
+	NowPrice   int64  `json:"nowPrice"`
+	Expired    bool   `json:"expired"`
 }
 
 type CartsAddDTO struct {
@@ -23,20 +26,28 @@ type CartsDeleteDTO struct {
 	Ids []int64 `form:"ids"`
 }
 
+type CouponDiscountVO struct {
+	Ids            []int64         `json:"ids"`
+	DiscountAmount int64           `json:"discountAmount"`
+	DiscountDetail map[int64]int64 `json:"discountDetail"`
+}
+
 type EnrollNumMap struct {
 	Map map[int64]int `json:"map"`
 }
 
 type OrderConfirmVO struct {
-	OrderId     int64           `json:"orderId"`
-	TotalAmount float64         `json:"totalAmount"`
-	Courses     []OrderCourseVO `json:"courses"`
+	OrderId     int64              `json:"orderId"`
+	TotalAmount int64              `json:"totalAmount"`
+	Discounts   []CouponDiscountVO `json:"discounts,optional"`
+	Courses     []OrderCourseVO    `json:"courses"`
 }
 
 type OrderCourseVO struct {
-	CourseId int64   `json:"courseId"`
-	Name     string  `json:"name"`
-	Price    float64 `json:"price"`
+	Id       int64  `json:"id"`
+	Name     string `json:"name"`
+	CoverUrl string `json:"coverUrl"`
+	Price    int64  `json:"price"`
 }
 
 type OrderDetailAdminVO struct {
@@ -64,10 +75,16 @@ type OrderDetailPageVO struct {
 }
 
 type OrderDetailVO struct {
-	Id       int64 `json:"id"`
-	OrderId  int64 `json:"orderId"`
-	CourseId int64 `json:"courseId"`
-	Status   int   `json:"status"`
+	Id            int64  `json:"id"`
+	OrderId       int64  `json:"orderId"`
+	CourseId      int64  `json:"courseId"`
+	Name          string `json:"name"`
+	CoverUrl      string `json:"coverUrl"`
+	Price         int64  `json:"price"`
+	RealPayAmount int64  `json:"realPayAmount"`
+	RefundStatus  int64  `json:"refundStatus,optional"`
+	CouponDesc    string `json:"couponDesc,optional"`
+	CanRefund     bool   `json:"canRefund"`
 }
 
 type OrderPageDTO struct {
@@ -83,39 +100,58 @@ type OrderPageQuery struct {
 }
 
 type OrderPageVO struct {
-	Id          int64   `json:"id"`
-	OrderNo     string  `json:"orderNo"`
-	TotalAmount float64 `json:"totalAmount"`
-	Status      int     `json:"status"`
+	Id          int64           `json:"id"`
+	CreateTime  int64           `json:"createTime"`
+	RealAmount  int64           `json:"realAmount"`
+	TotalAmount int64           `json:"totalAmount"`
+	Status      int64           `json:"status"`
+	StatusDesc  string          `json:"statusDesc"`
+	Details     []OrderDetailVO `json:"details"`
+}
+
+type OrderProgressNodeVO struct {
+	Title string `json:"title"`
+	Time  int64  `json:"time,optional"`
 }
 
 type OrderVO struct {
-	Id          int64   `json:"id"`
-	OrderNo     string  `json:"orderNo"`
-	TotalAmount float64 `json:"totalAmount"`
-	Status      int     `json:"status"`
-	CreateTime  string  `json:"createTime"`
+	Id             int64                 `json:"id"`
+	CreateTime     int64                 `json:"createTime"`
+	RealAmount     int64                 `json:"realAmount"`
+	TotalAmount    int64                 `json:"totalAmount"`
+	CouponDesc     string                `json:"couponDesc,optional"`
+	DiscountAmount int64                 `json:"discountAmount"`
+	Status         int64                 `json:"status"`
+	StatusDesc     string                `json:"statusDesc"`
+	Message        string                `json:"message,optional"`
+	ProgressNodes  []OrderProgressNodeVO `json:"progressNodes,optional"`
+	Details        []OrderDetailVO       `json:"details"`
 }
 
 type PayApplyFormDTO struct {
-	OrderId    int64  `json:"orderId"`
-	PayChannel string `json:"payChannel"`
+	OrderId        int64  `json:"orderId"`
+	PayChannelCode string `json:"payChannelCode"`
 }
 
 type PayChannelVO struct {
-	Code string `json:"code"`
-	Name string `json:"name"`
+	Id              int64  `json:"id"`
+	Name            string `json:"name"`
+	ChannelCode     string `json:"channelCode"`
+	ChannelPriority int64  `json:"channelPriority"`
+	ChannelIcon     string `json:"channelIcon"`
 }
 
 type PlaceOrderDTO struct {
 	CourseIds []int64 `json:"courseIds"`
 	CouponIds []int64 `json:"couponIds,optional"`
+	OrderId   int64   `json:"orderId"`
 }
 
 type PlaceOrderResultVO struct {
-	OrderId int64  `json:"orderId"`
-	PayUrl  string `json:"payUrl,optional"`
-	Status  int    `json:"status"`
+	OrderId    int64 `json:"orderId"`
+	PayAmount  int64 `json:"payAmount"`
+	PayOutTime int64 `json:"payOutTime,optional"`
+	Status     int64 `json:"status"`
 }
 
 type RefundApplyPageDTO struct {

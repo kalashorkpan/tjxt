@@ -13,8 +13,9 @@ import (
 
 func prePlaceOrderHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		courseIds := r.URL.Query().Get("courseIds")
 		l := logic.NewPrePlaceOrderLogic(r.Context(), svcCtx)
-		resp, err := l.PrePlaceOrder()
+		resp, err := l.PrePlaceOrder(courseIds)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

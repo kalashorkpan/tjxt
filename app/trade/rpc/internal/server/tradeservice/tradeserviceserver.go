@@ -46,3 +46,9 @@ func (s *TradeServiceServer) GetPurchaseInfoOfCourse(ctx context.Context, in *tr
 	l := tradeservicelogic.NewGetPurchaseInfoOfCourseLogic(ctx, s.svcCtx)
 	return l.GetPurchaseInfoOfCourse(in)
 }
+
+// 处理支付成功
+func (s *TradeServiceServer) HandlePaySuccess(ctx context.Context, in *trade.HandlePaySuccessReq) (*trade.HandlePaySuccessResp, error) {
+	l := tradeservicelogic.NewHandlePaySuccessLogic(ctx, s.svcCtx)
+	return l.HandlePaySuccess(in)
+}

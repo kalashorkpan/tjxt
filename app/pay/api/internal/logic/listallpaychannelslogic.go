@@ -26,8 +26,19 @@ func NewListAllPayChannelsLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 	}
 }
 
+// ListAllPayChannels 查询所有使用中的支付渠道。
 func (l *ListAllPayChannelsLogic) ListAllPayChannels() (resp []types.PayChannelDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	channels, err := l.svcCtx.PayChannelModel.ListAllEnabled(l.ctx)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.PayChannelDTO, 0, len(channels))
+	for _, c := range channels {
+		resp = append(resp, types.PayChannelDTO{
+			Id:   c.Id,
+			Name: c.Name,
+			Code: c.ChannelCode,
+		})
+	}
+	return resp, nil
 }

@@ -10,9 +10,14 @@ import (
 	"tianji/app/pay/api/internal/config"
 	"tianji/app/pay/api/internal/handler"
 	"tianji/app/pay/api/internal/svc"
+	"tianji/pkg/jwt"
+	"tianji/pkg/middleware"
+	"tianji/pkg/response"
+	"tianji/pkg/snowflake"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/rest"
+	"github.com/zeromicro/go-zero/rest/chain"
 )
 
 var configFile = flag.String("f", "etc/pay-api.yaml", "the config file")
@@ -23,10 +28,36 @@ func main() {
 	var c config.Config
 	conf.MustLoad(*configFile, &c)
 
-	server := rest.MustNewServer(c.RestConf)
-	defer server.Stop()
+	// 统一响应结构 {code,msg,data,requestId}
+	response.Init()
+
+	// 初始化雪花 ID（支付单号应用层生成）
+	if err := snowflake.Init(c.Snowflake.Node); err != nil {
+		panic("snowflake init failed: " + err.Error())
+	}
 
 	ctx := svc.NewServiceContext(c)
+
+	// 加载 RSA 公钥，构建 JWT 鉴权中间件
+	// 第三方支付回调接口（/notify/**）免登录，其余接口需登录
+	publicKey, err := jwt.LoadPublicKey(c.JwtAuth.PublicKeyPath)
+	if err != nil {
+		panic("load jwt public key failed: " + err.Error())
+	}
+	auth := middleware.NewAuthMiddleware(publicKey,
+		"/notify/aliPay",
+		"/notify/wxPay",
+		"/notify/refund/wxPay",
+	)
+
+	server := rest.MustNewServer(c.RestConf,
+		rest.WithChain(chain.New(
+			middleware.RequestIdMiddleware,
+			auth.Handle,
+		)),
+	)
+	defer server.Stop()
+
 	handler.RegisterHandlers(server, ctx)
 
 	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)

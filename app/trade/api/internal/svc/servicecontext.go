@@ -1,18 +1,34 @@
-// Code scaffolded by goctl. Safe to edit.
-// goctl 1.11.0
-
 package svc
 
 import (
+	"github.com/zeromicro/go-zero/core/stores/sqlx"
+	"github.com/zeromicro/go-zero/zrpc"
+	"tianji/app/course/rpc/client/courseservice"
+	"tianji/app/pay/rpc/client/payservice"
 	"tianji/app/trade/api/internal/config"
+	"tianji/app/trade/model"
 )
 
 type ServiceContext struct {
-	Config config.Config
+	Config           config.Config
+	OrderModel       model.OrderModel
+	OrderDetailModel model.OrderDetailModel
+	CartModel        model.CartModel
+	RefundApplyModel model.RefundApplyModel
+	CourseRpc        courseservice.CourseService
+	PayRpc           payservice.PayService
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
+	conn := sqlx.NewMysql(c.Mysql.DataSource)
+
 	return &ServiceContext{
-		Config: c,
+		Config:           c,
+		OrderModel:       model.NewOrderModel(conn, c.Cache),
+		OrderDetailModel: model.NewOrderDetailModel(conn, c.Cache),
+		CartModel:        model.NewCartModel(conn, c.Cache),
+		RefundApplyModel: model.NewRefundApplyModel(conn, c.Cache),
+		CourseRpc:        courseservice.NewCourseService(zrpc.MustNewClient(c.CourseRpc)),
+		PayRpc:           payservice.NewPayService(zrpc.MustNewClient(c.PayRpc)),
 	}
 }

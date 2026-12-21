@@ -6,6 +6,7 @@ package logic
 import (
 	"context"
 
+	"tianji/app/pay/rpc/client/payservice"
 	"tianji/app/trade/api/internal/svc"
 	"tianji/app/trade/api/internal/types"
 
@@ -26,8 +27,21 @@ func NewQueryPayChannelsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 	}
 }
 
+// QueryPayChannels 查询支付渠道列表（调 pay 服务）。
 func (l *QueryPayChannelsLogic) QueryPayChannels() (resp []types.PayChannelVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	channels, err := l.svcCtx.PayRpc.ListPayChannels(l.ctx, &payservice.ListPayChannelsReq{})
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.PayChannelVO, 0, len(channels.GetList()))
+	for _, c := range channels.GetList() {
+		resp = append(resp, types.PayChannelVO{
+			Id:              c.GetId(),
+			Name:            c.GetName(),
+			ChannelCode:     c.GetChannelCode(),
+			ChannelPriority: c.GetChannelPriority(),
+			ChannelIcon:     c.GetChannelIcon(),
+		})
+	}
+	return resp, nil
 }

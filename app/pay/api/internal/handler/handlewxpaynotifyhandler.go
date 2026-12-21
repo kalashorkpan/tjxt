@@ -14,7 +14,7 @@ import (
 func handleWxPayNotifyHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		l := logic.NewHandleWxPayNotifyLogic(r.Context(), svcCtx)
-		resp, err := l.HandleWxPayNotify()
+		resp, err := l.HandleWxPayNotify(r)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

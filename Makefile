@@ -51,7 +51,7 @@ run-api:
 
 # 启动所有 RPC 服务（前台）
 run-rpc:
-	@for svc in auth user search course trade exam learning remark promotion; do \
+	@for svc in auth user search course pay trade exam learning remark promotion; do \
 		echo ">> start $$svc rpc"; \
 		(go run app/$$svc/rpc/$$svc.go -f app/$$svc/rpc/etc/$$svc.yaml &) ; \
 	done; \

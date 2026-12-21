@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v5.28.2
-// source: app/trade/rpc/trade.proto
+// source: trade.proto
 
 package trade
 
@@ -30,7 +30,7 @@ type CountEnrollNumOfCourseReq struct {
 
 func (x *CountEnrollNumOfCourseReq) Reset() {
 	*x = CountEnrollNumOfCourseReq{}
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[0]
+	mi := &file_trade_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +42,7 @@ func (x *CountEnrollNumOfCourseReq) String() string {
 func (*CountEnrollNumOfCourseReq) ProtoMessage() {}
 
 func (x *CountEnrollNumOfCourseReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[0]
+	mi := &file_trade_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +55,7 @@ func (x *CountEnrollNumOfCourseReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountEnrollNumOfCourseReq.ProtoReflect.Descriptor instead.
 func (*CountEnrollNumOfCourseReq) Descriptor() ([]byte, []int) {
-	return file_app_trade_rpc_trade_proto_rawDescGZIP(), []int{0}
+	return file_trade_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *CountEnrollNumOfCourseReq) GetCourseIds() []int64 {
@@ -74,7 +74,7 @@ type CountEnrollNumOfCourseResp struct {
 
 func (x *CountEnrollNumOfCourseResp) Reset() {
 	*x = CountEnrollNumOfCourseResp{}
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[1]
+	mi := &file_trade_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +86,7 @@ func (x *CountEnrollNumOfCourseResp) String() string {
 func (*CountEnrollNumOfCourseResp) ProtoMessage() {}
 
 func (x *CountEnrollNumOfCourseResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[1]
+	mi := &file_trade_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +99,7 @@ func (x *CountEnrollNumOfCourseResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountEnrollNumOfCourseResp.ProtoReflect.Descriptor instead.
 func (*CountEnrollNumOfCourseResp) Descriptor() ([]byte, []int) {
-	return file_app_trade_rpc_trade_proto_rawDescGZIP(), []int{1}
+	return file_trade_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *CountEnrollNumOfCourseResp) GetEnrollNums() map[int64]int32 {
@@ -118,7 +118,7 @@ type CountEnrollCourseOfStudentReq struct {
 
 func (x *CountEnrollCourseOfStudentReq) Reset() {
 	*x = CountEnrollCourseOfStudentReq{}
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[2]
+	mi := &file_trade_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -130,7 +130,7 @@ func (x *CountEnrollCourseOfStudentReq) String() string {
 func (*CountEnrollCourseOfStudentReq) ProtoMessage() {}
 
 func (x *CountEnrollCourseOfStudentReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[2]
+	mi := &file_trade_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -143,7 +143,7 @@ func (x *CountEnrollCourseOfStudentReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountEnrollCourseOfStudentReq.ProtoReflect.Descriptor instead.
 func (*CountEnrollCourseOfStudentReq) Descriptor() ([]byte, []int) {
-	return file_app_trade_rpc_trade_proto_rawDescGZIP(), []int{2}
+	return file_trade_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *CountEnrollCourseOfStudentReq) GetStudentIds() []int64 {
@@ -162,7 +162,7 @@ type CountEnrollCourseOfStudentResp struct {
 
 func (x *CountEnrollCourseOfStudentResp) Reset() {
 	*x = CountEnrollCourseOfStudentResp{}
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[3]
+	mi := &file_trade_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -174,7 +174,7 @@ func (x *CountEnrollCourseOfStudentResp) String() string {
 func (*CountEnrollCourseOfStudentResp) ProtoMessage() {}
 
 func (x *CountEnrollCourseOfStudentResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[3]
+	mi := &file_trade_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -187,7 +187,7 @@ func (x *CountEnrollCourseOfStudentResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountEnrollCourseOfStudentResp.ProtoReflect.Descriptor instead.
 func (*CountEnrollCourseOfStudentResp) Descriptor() ([]byte, []int) {
-	return file_app_trade_rpc_trade_proto_rawDescGZIP(), []int{3}
+	return file_trade_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CountEnrollCourseOfStudentResp) GetEnrollCourses() map[int64]int32 {
@@ -206,7 +206,7 @@ type CheckCourseOrderInfoReq struct {
 
 func (x *CheckCourseOrderInfoReq) Reset() {
 	*x = CheckCourseOrderInfoReq{}
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[4]
+	mi := &file_trade_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -218,7 +218,7 @@ func (x *CheckCourseOrderInfoReq) String() string {
 func (*CheckCourseOrderInfoReq) ProtoMessage() {}
 
 func (x *CheckCourseOrderInfoReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[4]
+	mi := &file_trade_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -231,7 +231,7 @@ func (x *CheckCourseOrderInfoReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckCourseOrderInfoReq.ProtoReflect.Descriptor instead.
 func (*CheckCourseOrderInfoReq) Descriptor() ([]byte, []int) {
-	return file_app_trade_rpc_trade_proto_rawDescGZIP(), []int{4}
+	return file_trade_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CheckCourseOrderInfoReq) GetCourseId() int64 {
@@ -250,7 +250,7 @@ type CheckCourseOrderInfoResp struct {
 
 func (x *CheckCourseOrderInfoResp) Reset() {
 	*x = CheckCourseOrderInfoResp{}
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[5]
+	mi := &file_trade_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -262,7 +262,7 @@ func (x *CheckCourseOrderInfoResp) String() string {
 func (*CheckCourseOrderInfoResp) ProtoMessage() {}
 
 func (x *CheckCourseOrderInfoResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[5]
+	mi := &file_trade_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -275,7 +275,7 @@ func (x *CheckCourseOrderInfoResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckCourseOrderInfoResp.ProtoReflect.Descriptor instead.
 func (*CheckCourseOrderInfoResp) Descriptor() ([]byte, []int) {
-	return file_app_trade_rpc_trade_proto_rawDescGZIP(), []int{5}
+	return file_trade_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CheckCourseOrderInfoResp) GetHasOrder() bool {
@@ -294,7 +294,7 @@ type GetPurchaseInfoOfCourseReq struct {
 
 func (x *GetPurchaseInfoOfCourseReq) Reset() {
 	*x = GetPurchaseInfoOfCourseReq{}
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[6]
+	mi := &file_trade_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -306,7 +306,7 @@ func (x *GetPurchaseInfoOfCourseReq) String() string {
 func (*GetPurchaseInfoOfCourseReq) ProtoMessage() {}
 
 func (x *GetPurchaseInfoOfCourseReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[6]
+	mi := &file_trade_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -319,7 +319,7 @@ func (x *GetPurchaseInfoOfCourseReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPurchaseInfoOfCourseReq.ProtoReflect.Descriptor instead.
 func (*GetPurchaseInfoOfCourseReq) Descriptor() ([]byte, []int) {
-	return file_app_trade_rpc_trade_proto_rawDescGZIP(), []int{6}
+	return file_trade_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetPurchaseInfoOfCourseReq) GetCourseId() int64 {
@@ -339,7 +339,7 @@ type GetPurchaseInfoOfCourseResp struct {
 
 func (x *GetPurchaseInfoOfCourseResp) Reset() {
 	*x = GetPurchaseInfoOfCourseResp{}
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[7]
+	mi := &file_trade_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -351,7 +351,7 @@ func (x *GetPurchaseInfoOfCourseResp) String() string {
 func (*GetPurchaseInfoOfCourseResp) ProtoMessage() {}
 
 func (x *GetPurchaseInfoOfCourseResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_trade_rpc_trade_proto_msgTypes[7]
+	mi := &file_trade_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -364,7 +364,7 @@ func (x *GetPurchaseInfoOfCourseResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPurchaseInfoOfCourseResp.ProtoReflect.Descriptor instead.
 func (*GetPurchaseInfoOfCourseResp) Descriptor() ([]byte, []int) {
-	return file_app_trade_rpc_trade_proto_rawDescGZIP(), []int{7}
+	return file_trade_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetPurchaseInfoOfCourseResp) GetCourseId() int64 {
@@ -381,11 +381,123 @@ func (x *GetPurchaseInfoOfCourseResp) GetStatus() int32 {
 	return 0
 }
 
-var File_app_trade_rpc_trade_proto protoreflect.FileDescriptor
+type HandlePaySuccessReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BizOrderId    int64                  `protobuf:"varint,1,opt,name=bizOrderId,proto3" json:"bizOrderId,omitempty"`   // 业务订单号（trade order.id）
+	PayOrderNo    int64                  `protobuf:"varint,2,opt,name=payOrderNo,proto3" json:"payOrderNo,omitempty"`   // 支付单号
+	PayChannel    string                 `protobuf:"bytes,3,opt,name=payChannel,proto3" json:"payChannel,omitempty"`    // 支付渠道编码
+	SuccessTime   int64                  `protobuf:"varint,4,opt,name=successTime,proto3" json:"successTime,omitempty"` // 支付成功时间（unix 秒）
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
 
-const file_app_trade_rpc_trade_proto_rawDesc = "" +
+func (x *HandlePaySuccessReq) Reset() {
+	*x = HandlePaySuccessReq{}
+	mi := &file_trade_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HandlePaySuccessReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HandlePaySuccessReq) ProtoMessage() {}
+
+func (x *HandlePaySuccessReq) ProtoReflect() protoreflect.Message {
+	mi := &file_trade_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HandlePaySuccessReq.ProtoReflect.Descriptor instead.
+func (*HandlePaySuccessReq) Descriptor() ([]byte, []int) {
+	return file_trade_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *HandlePaySuccessReq) GetBizOrderId() int64 {
+	if x != nil {
+		return x.BizOrderId
+	}
+	return 0
+}
+
+func (x *HandlePaySuccessReq) GetPayOrderNo() int64 {
+	if x != nil {
+		return x.PayOrderNo
+	}
+	return 0
+}
+
+func (x *HandlePaySuccessReq) GetPayChannel() string {
+	if x != nil {
+		return x.PayChannel
+	}
+	return ""
+}
+
+func (x *HandlePaySuccessReq) GetSuccessTime() int64 {
+	if x != nil {
+		return x.SuccessTime
+	}
+	return 0
+}
+
+type HandlePaySuccessResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HandlePaySuccessResp) Reset() {
+	*x = HandlePaySuccessResp{}
+	mi := &file_trade_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HandlePaySuccessResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HandlePaySuccessResp) ProtoMessage() {}
+
+func (x *HandlePaySuccessResp) ProtoReflect() protoreflect.Message {
+	mi := &file_trade_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HandlePaySuccessResp.ProtoReflect.Descriptor instead.
+func (*HandlePaySuccessResp) Descriptor() ([]byte, []int) {
+	return file_trade_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *HandlePaySuccessResp) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+var File_trade_proto protoreflect.FileDescriptor
+
+const file_trade_proto_rawDesc = "" +
 	"\n" +
-	"\x19app/trade/rpc/trade.proto\x12\x05trade\"9\n" +
+	"\vtrade.proto\x12\x05trade\"9\n" +
 	"\x19CountEnrollNumOfCourseReq\x12\x1c\n" +
 	"\tcourseIds\x18\x01 \x03(\x03R\tcourseIds\"\xae\x01\n" +
 	"\x1aCountEnrollNumOfCourseResp\x12Q\n" +
@@ -412,27 +524,41 @@ const file_app_trade_rpc_trade_proto_rawDesc = "" +
 	"\bcourseId\x18\x01 \x01(\x03R\bcourseId\"Q\n" +
 	"\x1bGetPurchaseInfoOfCourseResp\x12\x1a\n" +
 	"\bcourseId\x18\x01 \x01(\x03R\bcourseId\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\x05R\x06status2\x93\x03\n" +
+	"\x06status\x18\x02 \x01(\x05R\x06status\"\x97\x01\n" +
+	"\x13HandlePaySuccessReq\x12\x1e\n" +
+	"\n" +
+	"bizOrderId\x18\x01 \x01(\x03R\n" +
+	"bizOrderId\x12\x1e\n" +
+	"\n" +
+	"payOrderNo\x18\x02 \x01(\x03R\n" +
+	"payOrderNo\x12\x1e\n" +
+	"\n" +
+	"payChannel\x18\x03 \x01(\tR\n" +
+	"payChannel\x12 \n" +
+	"\vsuccessTime\x18\x04 \x01(\x03R\vsuccessTime\"0\n" +
+	"\x14HandlePaySuccessResp\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess2\xe0\x03\n" +
 	"\fTradeService\x12]\n" +
 	"\x16CountEnrollNumOfCourse\x12 .trade.CountEnrollNumOfCourseReq\x1a!.trade.CountEnrollNumOfCourseResp\x12i\n" +
 	"\x1aCountEnrollCourseOfStudent\x12$.trade.CountEnrollCourseOfStudentReq\x1a%.trade.CountEnrollCourseOfStudentResp\x12W\n" +
 	"\x14CheckCourseOrderInfo\x12\x1e.trade.CheckCourseOrderInfoReq\x1a\x1f.trade.CheckCourseOrderInfoResp\x12`\n" +
-	"\x17GetPurchaseInfoOfCourse\x12!.trade.GetPurchaseInfoOfCourseReq\x1a\".trade.GetPurchaseInfoOfCourseRespB\tZ\a./tradeb\x06proto3"
+	"\x17GetPurchaseInfoOfCourse\x12!.trade.GetPurchaseInfoOfCourseReq\x1a\".trade.GetPurchaseInfoOfCourseResp\x12K\n" +
+	"\x10HandlePaySuccess\x12\x1a.trade.HandlePaySuccessReq\x1a\x1b.trade.HandlePaySuccessRespB\tZ\a./tradeb\x06proto3"
 
 var (
-	file_app_trade_rpc_trade_proto_rawDescOnce sync.Once
-	file_app_trade_rpc_trade_proto_rawDescData []byte
+	file_trade_proto_rawDescOnce sync.Once
+	file_trade_proto_rawDescData []byte
 )
 
-func file_app_trade_rpc_trade_proto_rawDescGZIP() []byte {
-	file_app_trade_rpc_trade_proto_rawDescOnce.Do(func() {
-		file_app_trade_rpc_trade_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_app_trade_rpc_trade_proto_rawDesc), len(file_app_trade_rpc_trade_proto_rawDesc)))
+func file_trade_proto_rawDescGZIP() []byte {
+	file_trade_proto_rawDescOnce.Do(func() {
+		file_trade_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_trade_proto_rawDesc), len(file_trade_proto_rawDesc)))
 	})
-	return file_app_trade_rpc_trade_proto_rawDescData
+	return file_trade_proto_rawDescData
 }
 
-var file_app_trade_rpc_trade_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
-var file_app_trade_rpc_trade_proto_goTypes = []any{
+var file_trade_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_trade_proto_goTypes = []any{
 	(*CountEnrollNumOfCourseReq)(nil),      // 0: trade.CountEnrollNumOfCourseReq
 	(*CountEnrollNumOfCourseResp)(nil),     // 1: trade.CountEnrollNumOfCourseResp
 	(*CountEnrollCourseOfStudentReq)(nil),  // 2: trade.CountEnrollCourseOfStudentReq
@@ -441,47 +567,51 @@ var file_app_trade_rpc_trade_proto_goTypes = []any{
 	(*CheckCourseOrderInfoResp)(nil),       // 5: trade.CheckCourseOrderInfoResp
 	(*GetPurchaseInfoOfCourseReq)(nil),     // 6: trade.GetPurchaseInfoOfCourseReq
 	(*GetPurchaseInfoOfCourseResp)(nil),    // 7: trade.GetPurchaseInfoOfCourseResp
-	nil,                                    // 8: trade.CountEnrollNumOfCourseResp.EnrollNumsEntry
-	nil,                                    // 9: trade.CountEnrollCourseOfStudentResp.EnrollCoursesEntry
+	(*HandlePaySuccessReq)(nil),            // 8: trade.HandlePaySuccessReq
+	(*HandlePaySuccessResp)(nil),           // 9: trade.HandlePaySuccessResp
+	nil,                                    // 10: trade.CountEnrollNumOfCourseResp.EnrollNumsEntry
+	nil,                                    // 11: trade.CountEnrollCourseOfStudentResp.EnrollCoursesEntry
 }
-var file_app_trade_rpc_trade_proto_depIdxs = []int32{
-	8, // 0: trade.CountEnrollNumOfCourseResp.enrollNums:type_name -> trade.CountEnrollNumOfCourseResp.EnrollNumsEntry
-	9, // 1: trade.CountEnrollCourseOfStudentResp.enrollCourses:type_name -> trade.CountEnrollCourseOfStudentResp.EnrollCoursesEntry
-	0, // 2: trade.TradeService.CountEnrollNumOfCourse:input_type -> trade.CountEnrollNumOfCourseReq
-	2, // 3: trade.TradeService.CountEnrollCourseOfStudent:input_type -> trade.CountEnrollCourseOfStudentReq
-	4, // 4: trade.TradeService.CheckCourseOrderInfo:input_type -> trade.CheckCourseOrderInfoReq
-	6, // 5: trade.TradeService.GetPurchaseInfoOfCourse:input_type -> trade.GetPurchaseInfoOfCourseReq
-	1, // 6: trade.TradeService.CountEnrollNumOfCourse:output_type -> trade.CountEnrollNumOfCourseResp
-	3, // 7: trade.TradeService.CountEnrollCourseOfStudent:output_type -> trade.CountEnrollCourseOfStudentResp
-	5, // 8: trade.TradeService.CheckCourseOrderInfo:output_type -> trade.CheckCourseOrderInfoResp
-	7, // 9: trade.TradeService.GetPurchaseInfoOfCourse:output_type -> trade.GetPurchaseInfoOfCourseResp
-	6, // [6:10] is the sub-list for method output_type
-	2, // [2:6] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+var file_trade_proto_depIdxs = []int32{
+	10, // 0: trade.CountEnrollNumOfCourseResp.enrollNums:type_name -> trade.CountEnrollNumOfCourseResp.EnrollNumsEntry
+	11, // 1: trade.CountEnrollCourseOfStudentResp.enrollCourses:type_name -> trade.CountEnrollCourseOfStudentResp.EnrollCoursesEntry
+	0,  // 2: trade.TradeService.CountEnrollNumOfCourse:input_type -> trade.CountEnrollNumOfCourseReq
+	2,  // 3: trade.TradeService.CountEnrollCourseOfStudent:input_type -> trade.CountEnrollCourseOfStudentReq
+	4,  // 4: trade.TradeService.CheckCourseOrderInfo:input_type -> trade.CheckCourseOrderInfoReq
+	6,  // 5: trade.TradeService.GetPurchaseInfoOfCourse:input_type -> trade.GetPurchaseInfoOfCourseReq
+	8,  // 6: trade.TradeService.HandlePaySuccess:input_type -> trade.HandlePaySuccessReq
+	1,  // 7: trade.TradeService.CountEnrollNumOfCourse:output_type -> trade.CountEnrollNumOfCourseResp
+	3,  // 8: trade.TradeService.CountEnrollCourseOfStudent:output_type -> trade.CountEnrollCourseOfStudentResp
+	5,  // 9: trade.TradeService.CheckCourseOrderInfo:output_type -> trade.CheckCourseOrderInfoResp
+	7,  // 10: trade.TradeService.GetPurchaseInfoOfCourse:output_type -> trade.GetPurchaseInfoOfCourseResp
+	9,  // 11: trade.TradeService.HandlePaySuccess:output_type -> trade.HandlePaySuccessResp
+	7,  // [7:12] is the sub-list for method output_type
+	2,  // [2:7] is the sub-list for method input_type
+	2,  // [2:2] is the sub-list for extension type_name
+	2,  // [2:2] is the sub-list for extension extendee
+	0,  // [0:2] is the sub-list for field type_name
 }
 
-func init() { file_app_trade_rpc_trade_proto_init() }
-func file_app_trade_rpc_trade_proto_init() {
-	if File_app_trade_rpc_trade_proto != nil {
+func init() { file_trade_proto_init() }
+func file_trade_proto_init() {
+	if File_trade_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_trade_rpc_trade_proto_rawDesc), len(file_app_trade_rpc_trade_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_trade_proto_rawDesc), len(file_trade_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_app_trade_rpc_trade_proto_goTypes,
-		DependencyIndexes: file_app_trade_rpc_trade_proto_depIdxs,
-		MessageInfos:      file_app_trade_rpc_trade_proto_msgTypes,
+		GoTypes:           file_trade_proto_goTypes,
+		DependencyIndexes: file_trade_proto_depIdxs,
+		MessageInfos:      file_trade_proto_msgTypes,
 	}.Build()
-	File_app_trade_rpc_trade_proto = out.File
-	file_app_trade_rpc_trade_proto_goTypes = nil
-	file_app_trade_rpc_trade_proto_depIdxs = nil
+	File_trade_proto = out.File
+	file_trade_proto_goTypes = nil
+	file_trade_proto_depIdxs = nil
 }

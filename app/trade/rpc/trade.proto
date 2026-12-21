@@ -14,6 +14,8 @@ service TradeService {
   rpc CheckCourseOrderInfo(CheckCourseOrderInfoReq) returns (CheckCourseOrderInfoResp);
   // 查询课程购买信息
   rpc GetPurchaseInfoOfCourse(GetPurchaseInfoOfCourseReq) returns (GetPurchaseInfoOfCourseResp);
+  // 处理支付成功（pay 服务回调，替代 Java 的 MQ 通知）
+  rpc HandlePaySuccess(HandlePaySuccessReq) returns (HandlePaySuccessResp);
 }
 
 message CountEnrollNumOfCourseReq {
@@ -47,4 +49,15 @@ message GetPurchaseInfoOfCourseReq {
 message GetPurchaseInfoOfCourseResp {
   int64 courseId = 1;
   int32 status = 2;
+}
+
+message HandlePaySuccessReq {
+  int64 bizOrderId = 1;      // 业务订单号（trade order.id）
+  int64 payOrderNo = 2;      // 支付单号
+  string payChannel = 3;     // 支付渠道编码
+  int64 successTime = 4;     // 支付成功时间（unix 秒）
+}
+
+message HandlePaySuccessResp {
+  bool success = 1;
 }

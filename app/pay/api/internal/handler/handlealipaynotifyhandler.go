@@ -14,7 +14,7 @@ import (
 func handleAliPayNotifyHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		l := logic.NewHandleAliPayNotifyLogic(r.Context(), svcCtx)
-		resp, err := l.HandleAliPayNotify()
+		resp, err := l.HandleAliPayNotify(r)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

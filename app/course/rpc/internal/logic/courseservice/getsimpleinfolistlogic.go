@@ -35,10 +35,15 @@ func (l *GetSimpleInfoListLogic) GetSimpleInfoList(in *course.GetSimpleInfoListR
 	}
 	for _, c := range list {
 		info := &course.CourseSimpleInfo{
-			Id:            c.Id,
-			Name:          c.Name,
-			CoverUrl:      c.CoverUrl,
-			ValidDuration: c.ValidDuration,
+			Id:              c.Id,
+			Name:            c.Name,
+			CoverUrl:        c.CoverUrl,
+			ValidDuration:   c.ValidDuration,
+			Price:           c.Price,
+			Free:            c.Free,
+			Status:          c.Status,
+			ThirdCateId:     c.ThirdCateId,
+			PurchaseEndTime: c.PurchaseEndTime.Unix(),
 		}
 		if c.SectionNum.Valid {
 			info.SectionNum = c.SectionNum.Int64

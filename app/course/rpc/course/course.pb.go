@@ -842,14 +842,19 @@ func (x *GetSimpleInfoListReq) GetIds() []int64 {
 }
 
 type CourseSimpleInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	CoverUrl      string                 `protobuf:"bytes,3,opt,name=coverUrl,proto3" json:"coverUrl,omitempty"`            // 封面地址
-	SectionNum    int64                  `protobuf:"varint,4,opt,name=sectionNum,proto3" json:"sectionNum,omitempty"`       // 课程总小节数
-	ValidDuration int64                  `protobuf:"varint,5,opt,name=validDuration,proto3" json:"validDuration,omitempty"` // 有效期，单位月
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name            string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	CoverUrl        string                 `protobuf:"bytes,3,opt,name=coverUrl,proto3" json:"coverUrl,omitempty"`                 // 封面地址
+	SectionNum      int64                  `protobuf:"varint,4,opt,name=sectionNum,proto3" json:"sectionNum,omitempty"`            // 课程总小节数
+	ValidDuration   int64                  `protobuf:"varint,5,opt,name=validDuration,proto3" json:"validDuration,omitempty"`      // 有效期，单位月
+	Price           int64                  `protobuf:"varint,6,opt,name=price,proto3" json:"price,omitempty"`                      // 课程价格，单位分
+	Free            int64                  `protobuf:"varint,7,opt,name=free,proto3" json:"free,omitempty"`                        // 售卖方式：0付费，1免费
+	Status          int64                  `protobuf:"varint,8,opt,name=status,proto3" json:"status,omitempty"`                    // 课程状态：1待上架，2已上架，3下架，4已完结
+	ThirdCateId     int64                  `protobuf:"varint,9,opt,name=thirdCateId,proto3" json:"thirdCateId,omitempty"`          // 三级分类id
+	PurchaseEndTime int64                  `protobuf:"varint,10,opt,name=purchaseEndTime,proto3" json:"purchaseEndTime,omitempty"` // 购买有效期结束时间（unix 秒）
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CourseSimpleInfo) Reset() {
@@ -913,6 +918,41 @@ func (x *CourseSimpleInfo) GetSectionNum() int64 {
 func (x *CourseSimpleInfo) GetValidDuration() int64 {
 	if x != nil {
 		return x.ValidDuration
+	}
+	return 0
+}
+
+func (x *CourseSimpleInfo) GetPrice() int64 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+func (x *CourseSimpleInfo) GetFree() int64 {
+	if x != nil {
+		return x.Free
+	}
+	return 0
+}
+
+func (x *CourseSimpleInfo) GetStatus() int64 {
+	if x != nil {
+		return x.Status
+	}
+	return 0
+}
+
+func (x *CourseSimpleInfo) GetThirdCateId() int64 {
+	if x != nil {
+		return x.ThirdCateId
+	}
+	return 0
+}
+
+func (x *CourseSimpleInfo) GetPurchaseEndTime() int64 {
+	if x != nil {
+		return x.PurchaseEndTime
 	}
 	return 0
 }
@@ -1024,7 +1064,7 @@ const file_course_proto_rawDesc = "" +
 	"\x14GetAllOfOneLevelResp\x12)\n" +
 	"\x04list\x18\x01 \x03(\v2\x15.course.CategoryBasicR\x04list\"(\n" +
 	"\x14GetSimpleInfoListReq\x12\x10\n" +
-	"\x03ids\x18\x01 \x03(\x03R\x03ids\"\x98\x01\n" +
+	"\x03ids\x18\x01 \x03(\x03R\x03ids\"\xa6\x02\n" +
 	"\x10CourseSimpleInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -1032,7 +1072,13 @@ const file_course_proto_rawDesc = "" +
 	"\n" +
 	"sectionNum\x18\x04 \x01(\x03R\n" +
 	"sectionNum\x12$\n" +
-	"\rvalidDuration\x18\x05 \x01(\x03R\rvalidDuration\"E\n" +
+	"\rvalidDuration\x18\x05 \x01(\x03R\rvalidDuration\x12\x14\n" +
+	"\x05price\x18\x06 \x01(\x03R\x05price\x12\x12\n" +
+	"\x04free\x18\a \x01(\x03R\x04free\x12\x16\n" +
+	"\x06status\x18\b \x01(\x03R\x06status\x12 \n" +
+	"\vthirdCateId\x18\t \x01(\x03R\vthirdCateId\x12(\n" +
+	"\x0fpurchaseEndTime\x18\n" +
+	" \x01(\x03R\x0fpurchaseEndTime\"E\n" +
 	"\x15GetSimpleInfoListResp\x12,\n" +
 	"\x04list\x18\x01 \x03(\v2\x18.course.CourseSimpleInfoR\x04list2\xe7\x04\n" +
 	"\rCourseService\x12M\n" +

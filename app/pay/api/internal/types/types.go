@@ -4,10 +4,12 @@
 package types
 
 type PayApplyDTO struct {
-	BizOrderId int64  `json:"bizOrderId"`
-	BizType    string `json:"bizType"`
-	PayChannel string `json:"payChannel"`
-	Amount     int    `json:"amount"`
+	BizOrderNo     int64  `json:"bizOrderNo"`
+	BizUserId      int64  `json:"bizUserId"`
+	Amount         int64  `json:"amount"`
+	PayChannelCode string `json:"payChannelCode"`
+	PayType        int64  `json:"payType"`
+	OrderInfo      string `json:"orderInfo"`
 }
 
 type PayChannelDTO struct {
@@ -17,8 +19,12 @@ type PayChannelDTO struct {
 }
 
 type PayResultDTO struct {
-	Status int    `json:"status"`
-	PayNo  string `json:"payNo"`
+	Status      int64  `json:"status"`
+	Msg         string `json:"msg,optional"`
+	BizOrderId  int64  `json:"bizOrderId,optional"`
+	PayOrderNo  int64  `json:"payOrderNo,optional"`
+	PayChannel  string `json:"payChannel,optional"`
+	SuccessTime int64  `json:"successTime,optional"`
 }
 
 type RefundApplyDTO struct {

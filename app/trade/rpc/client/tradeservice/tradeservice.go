@@ -22,6 +22,8 @@ type (
 	CountEnrollNumOfCourseResp     = trade.CountEnrollNumOfCourseResp
 	GetPurchaseInfoOfCourseReq     = trade.GetPurchaseInfoOfCourseReq
 	GetPurchaseInfoOfCourseResp    = trade.GetPurchaseInfoOfCourseResp
+	HandlePaySuccessReq            = trade.HandlePaySuccessReq
+	HandlePaySuccessResp           = trade.HandlePaySuccessResp
 
 	TradeService interface {
 		// 统计课程报名人数
@@ -32,6 +34,8 @@ type (
 		CheckCourseOrderInfo(ctx context.Context, in *CheckCourseOrderInfoReq, opts ...grpc.CallOption) (*CheckCourseOrderInfoResp, error)
 		// 查询课程购买信息
 		GetPurchaseInfoOfCourse(ctx context.Context, in *GetPurchaseInfoOfCourseReq, opts ...grpc.CallOption) (*GetPurchaseInfoOfCourseResp, error)
+		// 处理支付成功
+		HandlePaySuccess(ctx context.Context, in *HandlePaySuccessReq, opts ...grpc.CallOption) (*HandlePaySuccessResp, error)
 	}
 
 	defaultTradeService struct {
@@ -67,4 +71,10 @@ func (m *defaultTradeService) CheckCourseOrderInfo(ctx context.Context, in *Chec
 func (m *defaultTradeService) GetPurchaseInfoOfCourse(ctx context.Context, in *GetPurchaseInfoOfCourseReq, opts ...grpc.CallOption) (*GetPurchaseInfoOfCourseResp, error) {
 	client := trade.NewTradeServiceClient(m.cli.Conn())
 	return client.GetPurchaseInfoOfCourse(ctx, in, opts...)
+}
+
+// 处理支付成功
+func (m *defaultTradeService) HandlePaySuccess(ctx context.Context, in *HandlePaySuccessReq, opts ...grpc.CallOption) (*HandlePaySuccessResp, error) {
+	client := trade.NewTradeServiceClient(m.cli.Conn())
+	return client.HandlePaySuccess(ctx, in, opts...)
 }

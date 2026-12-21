@@ -7,14 +7,16 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest/pathvar"
 	"tianji/app/trade/api/internal/logic"
 	"tianji/app/trade/api/internal/svc"
 )
 
 func cancelOrderHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathvar.Vars(r)["id"]
 		l := logic.NewCancelOrderLogic(r.Context(), svcCtx)
-		err := l.CancelOrder()
+		err := l.CancelOrder(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

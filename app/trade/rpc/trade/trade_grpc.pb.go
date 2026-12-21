@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v5.28.2
-// source: app/trade/rpc/trade.proto
+// source: trade.proto
 
 package trade
 
@@ -23,6 +23,7 @@ const (
 	TradeService_CountEnrollCourseOfStudent_FullMethodName = "/trade.TradeService/CountEnrollCourseOfStudent"
 	TradeService_CheckCourseOrderInfo_FullMethodName       = "/trade.TradeService/CheckCourseOrderInfo"
 	TradeService_GetPurchaseInfoOfCourse_FullMethodName    = "/trade.TradeService/GetPurchaseInfoOfCourse"
+	TradeService_HandlePaySuccess_FullMethodName           = "/trade.TradeService/HandlePaySuccess"
 )
 
 // TradeServiceClient is the client API for TradeService service.
@@ -39,6 +40,8 @@ type TradeServiceClient interface {
 	CheckCourseOrderInfo(ctx context.Context, in *CheckCourseOrderInfoReq, opts ...grpc.CallOption) (*CheckCourseOrderInfoResp, error)
 	// 查询课程购买信息
 	GetPurchaseInfoOfCourse(ctx context.Context, in *GetPurchaseInfoOfCourseReq, opts ...grpc.CallOption) (*GetPurchaseInfoOfCourseResp, error)
+	// 处理支付成功（pay 服务回调，替代 Java 的 MQ 通知）
+	HandlePaySuccess(ctx context.Context, in *HandlePaySuccessReq, opts ...grpc.CallOption) (*HandlePaySuccessResp, error)
 }
 
 type tradeServiceClient struct {
@@ -89,6 +92,16 @@ func (c *tradeServiceClient) GetPurchaseInfoOfCourse(ctx context.Context, in *Ge
 	return out, nil
 }
 
+func (c *tradeServiceClient) HandlePaySuccess(ctx context.Context, in *HandlePaySuccessReq, opts ...grpc.CallOption) (*HandlePaySuccessResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HandlePaySuccessResp)
+	err := c.cc.Invoke(ctx, TradeService_HandlePaySuccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TradeServiceServer is the server API for TradeService service.
 // All implementations must embed UnimplementedTradeServiceServer
 // for forward compatibility.
@@ -103,6 +116,8 @@ type TradeServiceServer interface {
 	CheckCourseOrderInfo(context.Context, *CheckCourseOrderInfoReq) (*CheckCourseOrderInfoResp, error)
 	// 查询课程购买信息
 	GetPurchaseInfoOfCourse(context.Context, *GetPurchaseInfoOfCourseReq) (*GetPurchaseInfoOfCourseResp, error)
+	// 处理支付成功（pay 服务回调，替代 Java 的 MQ 通知）
+	HandlePaySuccess(context.Context, *HandlePaySuccessReq) (*HandlePaySuccessResp, error)
 	mustEmbedUnimplementedTradeServiceServer()
 }
 
@@ -124,6 +139,9 @@ func (UnimplementedTradeServiceServer) CheckCourseOrderInfo(context.Context, *Ch
 }
 func (UnimplementedTradeServiceServer) GetPurchaseInfoOfCourse(context.Context, *GetPurchaseInfoOfCourseReq) (*GetPurchaseInfoOfCourseResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPurchaseInfoOfCourse not implemented")
+}
+func (UnimplementedTradeServiceServer) HandlePaySuccess(context.Context, *HandlePaySuccessReq) (*HandlePaySuccessResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method HandlePaySuccess not implemented")
 }
 func (UnimplementedTradeServiceServer) mustEmbedUnimplementedTradeServiceServer() {}
 func (UnimplementedTradeServiceServer) testEmbeddedByValue()                      {}
@@ -218,6 +236,24 @@ func _TradeService_GetPurchaseInfoOfCourse_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TradeService_HandlePaySuccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HandlePaySuccessReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TradeServiceServer).HandlePaySuccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TradeService_HandlePaySuccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TradeServiceServer).HandlePaySuccess(ctx, req.(*HandlePaySuccessReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TradeService_ServiceDesc is the grpc.ServiceDesc for TradeService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -241,7 +277,11 @@ var TradeService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "GetPurchaseInfoOfCourse",
 			Handler:    _TradeService_GetPurchaseInfoOfCourse_Handler,
 		},
+		{
+			MethodName: "HandlePaySuccess",
+			Handler:    _TradeService_HandlePaySuccess_Handler,
+		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "app/trade/rpc/trade.proto",
+	Metadata: "trade.proto",
 }

@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package pay;
+
+option go_package = "./pay";
+
+// pay-service 对外 RPC（供 trade 服务跨服务调用）
+service PayService {
+  // 申请支付单，返回支付二维码 url
+  rpc ApplyPayOrder(ApplyPayOrderReq) returns (ApplyPayOrderResp);
+  // 查询支付结果
+  rpc QueryPayResult(QueryPayResultReq) returns (QueryPayResultResp);
+  // 查询所有使用中的支付渠道
+  rpc ListPayChannels(ListPayChannelsReq) returns (ListPayChannelsResp);
+}
+
+message ApplyPayOrderReq {
+  int64 bizOrderNo = 1;     // 业务订单号
+  int64 bizUserId = 2;      // 下单用户id
+  int64 amount = 3;         // 支付金额（分）
+  string payChannelCode = 4; // 支付渠道编码，如 aliPay/wxPay
+  int64 payType = 5;        // 支付方式：1-h5 2-小程序 3-公众号 4-扫码
+  string orderInfo = 6;     // 订单商品信息
+}
+
+message ApplyPayOrderResp {
+  string payUrl = 1;        // 支付二维码 url
+}
+
+message QueryPayResultReq {
+  int64 bizOrderNo = 1;     // 业务订单号
+}
+
+message QueryPayResultResp {
+  int64 status = 1;         // 1支付中 2支付失败 3支付成功
+  string msg = 2;           // 失败原因
+  int64 bizOrderId = 3;
+  int64 payOrderNo = 4;
+  string payChannel = 5;
+  int64 successTime = 6;    // unix 秒
+}
+
+message ListPayChannelsReq {}
+
+message PayChannel {
+  int64 id = 1;
+  string name = 2;
+  string channelCode = 3;
+  int64 channelPriority = 4;
+  string channelIcon = 5;
+}
+
+message ListPayChannelsResp {
+  repeated PayChannel list = 1;
+}
