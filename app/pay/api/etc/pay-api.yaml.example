@@ -20,3 +20,7 @@ Snowflake:
 
 JwtAuth:
   PublicKeyPath: keys/public_key.pem
+
+Dtm:
+  Server: http://127.0.0.1:36789/api/dtmsvr
+  CallbackBaseUrl: http://127.0.0.1:8087

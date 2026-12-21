@@ -8,7 +8,6 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/pay/api/internal/svc"
 	"tianji/app/pay/model"
-	"tianji/app/trade/rpc/client/tradeservice"
 )
 
 type HandleAliPayNotifyLogic struct {
@@ -60,8 +59,8 @@ func (l *HandleAliPayNotifyLogic) HandleAliPayNotify(r *http.Request) (resp stri
 		}
 	}
 
-	// 2.校验通知数据 + 幂等 + 金额
-	payOrder, err := l.checkNotifyData(tradingOrderNo, amount, successTime)
+	// 2.校验通知数据 + 幂等 + 金额（不在此处标记成功，交给 MSG 本地事务）
+	payOrder, err := l.checkNotifyData(tradingOrderNo, amount)
 	if err != nil {
 		return "fail", err
 	}
@@ -69,22 +68,24 @@ func (l *HandleAliPayNotifyLogic) HandleAliPayNotify(r *http.Request) (resp stri
 		return "success", nil
 	}
 
-	// 3.通知 trade 处理支付成功
-	if _, err := l.svcCtx.TradeRpc.HandlePaySuccess(l.ctx, &tradeservice.HandlePaySuccessReq{
+	// 3.提交 DTM MSG：本地更新支付单 + 可靠通知 trade
+	if err := SubmitPaySuccessMsg(l.ctx, l.svcCtx, &PayNotifyPayload{
+		PayOrderId:  payOrder.Id,
 		BizOrderId:  payOrder.BizOrderNo,
 		PayOrderNo:  payOrder.PayOrderNo,
 		PayChannel:  payOrder.PayChannelCode,
 		SuccessTime: successTime.Unix(),
 	}); err != nil {
-		l.Errorf("通知 trade 支付成功失败: %v", err)
+		l.Errorf("提交支付成功 MSG 失败 payOrderId=%d err=%v", payOrder.Id, err)
 		return "fail", err
 	}
 
 	return "success", nil
 }
 
-// checkNotifyData 校验通知数据 + 幂等处理。
-func (l *HandleAliPayNotifyLogic) checkNotifyData(tradingOrderNo, amount int64, successTime time.Time) (*model.PayOrder, error) {
+// checkNotifyData 校验通知数据 + 幂等处理，返回需要处理的支付单（nil 表示重复/无需处理）。
+// 支付单状态更新交给 MSG 本地事务完成，此处只做查询校验。
+func (l *HandleAliPayNotifyLogic) checkNotifyData(tradingOrderNo, amount int64) (*model.PayOrder, error) {
 	if tradingOrderNo == 0 || amount == 0 {
 		return nil, errcodeNew("回调参数不合法")
 	}
@@ -100,13 +101,6 @@ func (l *HandleAliPayNotifyLogic) checkNotifyData(tradingOrderNo, amount int64, 
 	}
 	if payOrder.Amount != amount {
 		return nil, errcodeNew("支付宝通知的金额有误")
-	}
-	success, err := l.svcCtx.PayOrderModel.MarkPaySuccess(l.ctx, payOrder.Id, successTime)
-	if err != nil {
-		return nil, err
-	}
-	if !success {
-		return nil, nil
 	}
 	return payOrder, nil
 }

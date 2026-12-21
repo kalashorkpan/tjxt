@@ -1,6 +1,8 @@
 package svc
 
 import (
+	"database/sql"
+
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 	"github.com/zeromicro/go-zero/zrpc"
 	"tianji/app/course/rpc/client/courseservice"
@@ -13,6 +15,7 @@ import (
 
 type ServiceContext struct {
 	Config           config.Config
+	DB               *sql.DB
 	OrderModel       model.OrderModel
 	OrderDetailModel model.OrderDetailModel
 	CartModel        model.CartModel
@@ -25,9 +28,14 @@ type ServiceContext struct {
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	conn := sqlx.NewMysql(c.Mysql.DataSource)
+	rawDB, err := conn.RawDB()
+	if err != nil {
+		panic("trade api: get raw db failed: " + err.Error())
+	}
 
 	return &ServiceContext{
 		Config:           c,
+		DB:               rawDB,
 		OrderModel:       model.NewOrderModel(conn, c.Cache),
 		OrderDetailModel: model.NewOrderDetailModel(conn, c.Cache),
 		CartModel:        model.NewCartModel(conn, c.Cache),

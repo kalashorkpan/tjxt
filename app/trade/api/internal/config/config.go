@@ -1,6 +1,8 @@
 package config
 
 import (
+	"tianji/pkg/dtmx"
+
 	"github.com/zeromicro/go-zero/core/stores/cache"
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/zrpc"
@@ -19,6 +21,7 @@ type Config struct {
 	JwtAuth      JwtAuthConf
 	Snowflake    SnowflakeConf
 	Trade        TradeConf
+	Dtm          dtmx.Conf
 }
 
 type JwtAuthConf struct {

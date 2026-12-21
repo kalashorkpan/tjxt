@@ -44,3 +44,7 @@ Trade:
   RefundJobIntervalSeconds: 30
   RefundJobBatchSize: 2
   MaxCourseAmount: 10
+
+Dtm:
+  Server: http://127.0.0.1:36789/api/dtmsvr
+  CallbackBaseUrl: http://127.0.0.1:8088

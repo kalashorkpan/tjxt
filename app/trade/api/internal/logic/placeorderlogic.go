@@ -127,33 +127,67 @@ func (l *PlaceOrderLogic) PlaceOrder(req *types.PlaceOrderDTO) (resp *types.Plac
 		details = append(details, detail)
 	}
 
-	// 5.写入订单 + 明细（明细批量插入）
-	if _, err := l.svcCtx.OrderModel.Insert(l.ctx, order); err != nil {
-		return nil, errcode.New("下单失败")
+	// 5.组装 SAGA payload（订单 + 明细 + 优惠券）
+	payload := &OrderSagaPayload{
+		OrderId:     req.OrderId,
+		UserId:      userId,
+		CourseIds:   req.CourseIds,
+		CouponIds:   req.CouponIds,
+		TotalAmount: totalAmount,
+		RealAmount:  realAmount,
+		DiscountAmt: discountAmount,
+		Details:     make([]DetailPayload, 0, len(details)),
 	}
-	if err := l.svcCtx.OrderDetailModel.InsertBatch(l.ctx, details); err != nil {
-		return nil, errcode.New("下单失败")
+	for _, d := range details {
+		payload.Details = append(payload.Details, DetailPayload{
+			Id:             d.Id,
+			CourseId:       d.CourseId,
+			Price:          d.Price,
+			ValidDuration:  nullInt64ToInt64(d.ValidDuration),
+			DiscountAmount: d.DiscountAmount,
+			RealPayAmount:  d.RealPayAmount,
+			Name:           d.Name,
+			CoverUrl:       d.CoverUrl,
+		})
 	}
 
-	// 6.删除购物车
-	_ = l.svcCtx.CartModel.DeleteByUserAndCourseIds(l.ctx, userId, req.CourseIds)
-
-	// 7.核销优惠券（对齐 Java writeOffCoupon；失败不阻断下单，记日志降级）
-	if len(req.CouponIds) > 0 {
-		if _, err := l.svcCtx.PromotionRpc.WriteOffCoupon(l.ctx, &promotionservice.WriteOffCouponReq{
-			CouponIds: req.CouponIds,
-		}); err != nil {
-			l.Errorf("核销优惠券失败，couponIds=%v err=%v", req.CouponIds, err)
+	// 6.提交 DTM SAGA：订单创建（含明细/购物车）+ 优惠券核销，失败自动补偿
+	if err := SubmitOrderSaga(l.ctx, l.svcCtx, payload); err != nil {
+		l.Errorf("提交下单 SAGA 失败 orderId=%d err=%v", req.OrderId, err)
+		// SAGA 提交失败（DTM 不可用）时降级为本地直写，保证下单主链路可用
+		if localErr := l.fallbackLocalPlaceOrder(order, details, userId, req.CourseIds); localErr != nil {
+			return nil, errcode.New("下单失败")
 		}
 	}
 
-	// 8.构建下单结果
+	// 7.构建下单结果
 	return &types.PlaceOrderResultVO{
 		OrderId:    req.OrderId,
 		PayAmount:  realAmount,
 		PayOutTime: nowUnix() + int64(l.svcCtx.Config.Trade.PayOrderTTLMinutes)*60,
 		Status:     OrderStatusNoPay,
 	}, nil
+}
+
+// fallbackLocalPlaceOrder DTM 不可用时的降级：本地事务直写订单 + 明细 + 删购物车 + 核销券。
+func (l *PlaceOrderLogic) fallbackLocalPlaceOrder(order *model.Order, details []*model.OrderDetail, userId int64, courseIds []int64) error {
+	if _, err := l.svcCtx.OrderModel.Insert(l.ctx, order); err != nil {
+		return err
+	}
+	if err := l.svcCtx.OrderDetailModel.InsertBatch(l.ctx, details); err != nil {
+		return err
+	}
+	_ = l.svcCtx.CartModel.DeleteByUserAndCourseIds(l.ctx, userId, courseIds)
+	if len(order.CouponIds.String) > 0 {
+		// 解析 couponIds 走 RPC 核销（降级路径，失败不阻断）
+		var couponIds []int64
+		if json.Unmarshal([]byte(order.CouponIds.String), &couponIds) == nil && len(couponIds) > 0 {
+			if _, err := l.svcCtx.PromotionRpc.WriteOffCoupon(l.ctx, &promotionservice.WriteOffCouponReq{CouponIds: couponIds}); err != nil {
+				l.Errorf("降级核销优惠券失败 err=%v", err)
+			}
+		}
+	}
+	return nil
 }
 
 // toNullInt64 将 int64 转为 sql.NullInt64（0 视为无效，对齐 Java 中 validDuration 可空）。

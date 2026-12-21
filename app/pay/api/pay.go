@@ -48,6 +48,9 @@ func main() {
 		"/notify/aliPay",
 		"/notify/wxPay",
 		"/notify/refund/wxPay",
+		// DTM MSG 分支回调，DTM server 直调无 JWT
+		"/dtm/pay/notify-trade",
+		"/dtm/pay/query-prepared",
 	)
 
 	server := rest.MustNewServer(c.RestConf,
@@ -59,6 +62,8 @@ func main() {
 	defer server.Stop()
 
 	handler.RegisterHandlers(server, ctx)
+	// 注册 DTM MSG 分支回调端点
+	handler.RegisterDtmHandlers(server, ctx)
 
 	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)
 	server.Start()

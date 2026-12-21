@@ -47,7 +47,13 @@ func main() {
 	if err != nil {
 		panic("load jwt public key failed: " + err.Error())
 	}
-	auth := middleware.NewAuthMiddleware(publicKey)
+	// DTM 分支回调由 DTM server 直接调用，不携带 JWT，加入白名单
+	auth := middleware.NewAuthMiddleware(publicKey,
+		"/dtm/order/create",
+		"/dtm/order/compensate",
+		"/dtm/coupon/writeoff",
+		"/dtm/coupon/refund",
+	)
 
 	server := rest.MustNewServer(c.RestConf,
 		rest.WithChain(chain.New(
@@ -58,6 +64,8 @@ func main() {
 	defer server.Stop()
 
 	handler.RegisterHandlers(server, ctx)
+	// 注册 DTM SAGA 分支回调端点（独立注册，不改 goctl 生成的 routes.go）
+	handler.RegisterDtmHandlers(server, ctx)
 
 	// 启动退款定时任务（轮询「同意退款」申请，调用 pay 退款）
 	startRefundJob(c, ctx)
