@@ -101,12 +101,20 @@ func handleRefundResult(ctx context.Context, svcCtx *svc.ServiceContext, apply *
 }
 
 // notifyLearningDeleteLesson 通知 learning 删除课表（退款成功，取消报名课程）。
+// 优先发 RabbitMQ；MQ 不可用时降级为 zRPC 同步调用。
 func notifyLearningDeleteLesson(ctx context.Context, svcCtx *svc.ServiceContext, apply *model.RefundApply) error {
 	// 查询订单明细，获取课程 id
 	detail, err := svcCtx.OrderDetailModel.FindOne(ctx, apply.OrderDetailId)
 	if err != nil {
 		return err
 	}
+	// 1.优先发 MQ
+	if pubErr := publishLessonDelete(ctx, svcCtx, apply.UserId, detail.CourseId); pubErr == nil {
+		return nil
+	} else {
+		logx.WithContext(ctx).Errorf("退款退课事件投递 MQ 失败，降级 RPC: %v", pubErr)
+	}
+	// 2.降级：zRPC 同步调用
 	_, err = svcCtx.LearningRpc.DeleteCourseFromLesson(ctx, &learningservice.DeleteCourseFromLessonReq{
 		UserId:   apply.UserId,
 		CourseId: detail.CourseId,

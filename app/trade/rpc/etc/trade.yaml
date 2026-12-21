@@ -17,3 +17,6 @@ LearningRpc:
     Hosts:
       - 127.0.0.1:2379
     Key: learning.rpc
+
+RabbitMQ:
+  URL: amqp://guest:guest@127.0.0.1:5672/

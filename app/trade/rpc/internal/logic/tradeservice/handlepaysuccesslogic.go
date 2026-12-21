@@ -2,12 +2,14 @@ package tradeservicelogic
 
 import (
 	"context"
+	"encoding/json"
 	"time"
 
 	"tianji/app/learning/rpc/client/learningservice"
 	"tianji/app/trade/model"
 	"tianji/app/trade/rpc/internal/svc"
 	"tianji/app/trade/rpc/trade"
+	"tianji/pkg/mqx"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -65,7 +67,8 @@ func (l *HandlePaySuccessLogic) HandlePaySuccess(in *trade.HandlePaySuccessReq) 
 	return &trade.HandlePaySuccessResp{Success: true}, nil
 }
 
-// notifyLearning 通知 learning 服务生成学习课表（异步解耦，失败降级）。
+// notifyLearning 通知 learning 服务生成学习课表。
+// 优先发 RabbitMQ 异步解耦；MQ 不可用/发布失败时降级为 zRPC 同步调用，保证报名不丢。
 func (l *HandlePaySuccessLogic) notifyLearning(order *model.Order) error {
 	courseIds, err := l.svcCtx.OrderDetailModel.ListCourseIdsByOrderId(l.ctx, order.Id)
 	if err != nil {
@@ -76,6 +79,23 @@ func (l *HandlePaySuccessLogic) notifyLearning(order *model.Order) error {
 		return nil
 	}
 
+	// 1.优先发 MQ
+	if l.svcCtx.MqPublisher != nil {
+		body, mErr := json.Marshal(map[string]interface{}{
+			"userId":    order.UserId,
+			"courseIds": courseIds,
+		})
+		if mErr == nil {
+			if pErr := l.svcCtx.MqPublisher.Publish(l.ctx, mqx.RoutingLessonEnroll, body); pErr == nil {
+				l.Logger.Infof("订单 %d 报名事件已投递 MQ", order.Id)
+				return nil
+			} else {
+				l.Logger.Errorf("订单 %d 报名事件投递 MQ 失败，降级 RPC: %v", order.Id, pErr)
+			}
+		}
+	}
+
+	// 2.降级：zRPC 同步调用
 	_, err = l.svcCtx.LearningRpc.AddUserLessons(l.ctx, &learningservice.AddUserLessonsReq{
 		UserId:    order.UserId,
 		CourseIds: courseIds,

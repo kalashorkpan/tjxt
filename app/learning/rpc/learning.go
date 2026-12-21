@@ -5,8 +5,11 @@ import (
 	"fmt"
 
 	"tianji/app/learning/rpc/internal/config"
+	"tianji/app/learning/rpc/internal/mqconsumer"
 	learningserviceServer "tianji/app/learning/rpc/internal/server/learningservice"
 	"tianji/app/learning/rpc/internal/svc"
+
+	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/learning/rpc/learning"
 
 	"github.com/zeromicro/go-zero/core/conf"
@@ -33,6 +36,13 @@ func main() {
 		}
 	})
 	defer s.Stop()
+
+	// 启动 RabbitMQ 课表事件消费者（报名/退课异步解耦，失败由 MQ 重试）
+	go func() {
+		if err := mqconsumer.Start(ctx); err != nil {
+			logx.Errorf("learning mq consumer 停止: %v", err)
+		}
+	}()
 
 	fmt.Printf("Starting rpc server at %s...\n", c.ListenOn)
 	s.Start()

@@ -136,4 +136,5 @@ make gen-model DDL=app/user/model/user.sql DIR=app/user/model
 - [x] logic 层业务实现（13 服务 174 个 logic，空壳清零，全量编译通过）
 - [x] DTM 事务接入（trade 下单 SAGA / pay 回调 MSG，barrier 防悬挂）
 - [x] Asynq 定时任务（退款轮询 + 订单超时关闭，替换手写 ticker）
+- [x] RabbitMQ 异步消息（报名/退课事件，MQ 主 + RPC 兜底）
 - [ ] 部署编排

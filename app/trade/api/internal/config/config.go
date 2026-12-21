@@ -3,6 +3,7 @@ package config
 import (
 	"tianji/pkg/asynqx"
 	"tianji/pkg/dtmx"
+	"tianji/pkg/mqx"
 
 	"github.com/zeromicro/go-zero/core/stores/cache"
 	"github.com/zeromicro/go-zero/rest"
@@ -24,6 +25,7 @@ type Config struct {
 	Trade        TradeConf
 	Dtm          dtmx.Conf
 	Asynq        asynqx.Conf
+	RabbitMQ     mqx.Conf
 }
 
 type JwtAuthConf struct {
