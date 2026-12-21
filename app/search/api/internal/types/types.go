@@ -15,17 +15,29 @@ type CoursePageDTO struct {
 }
 
 type CoursePageQuery struct {
-	PageNo   int    `form:"pageNo,default=1"`
-	PageSize int    `form:"pageSize,default=10"`
-	Keyword  string `form:"keyword,optional"`
-	Category int64  `form:"category,optional"`
+	PageNo        int    `form:"pageNo,default=1"`
+	PageSize      int    `form:"pageSize,default=10"`
+	Keyword       string `form:"keyword,optional"`
+	CategoryIdLv1 int64  `form:"categoryIdLv1,optional"`
+	CategoryIdLv2 int64  `form:"categoryIdLv2,optional"`
+	CategoryIdLv3 int64  `form:"categoryIdLv3,optional"`
+	Free          int64  `form:"free,optional"` // 0付费，1免费；-1表示不过滤
+	Status        int64  `form:"status,optional"`
+	Type          int64  `form:"type,optional"`
+	SortBy        string `form:"sortBy,optional"` // 排序字段
+	IsAsc         bool   `form:"isAsc,optional"`  // 是否升序
 }
 
 type CourseVO struct {
-	Id    int64   `json:"id"`
-	Name  string  `json:"name"`
-	Price float64 `json:"price"`
-	Cover string  `json:"cover"`
+	Id       int64  `json:"id"`
+	Name     string `json:"name"`
+	Price    int64  `json:"price"`    // 单位分
+	Teacher  string `json:"teacher"`  // 老师名字
+	Icon     string `json:"icon"`     // 老师头像
+	Duration int64  `json:"duration"` // 时长，单位秒
+	CoverUrl string `json:"coverUrl"` // 封面地址
+	Sections int64  `json:"sections"` // 章节数量
+	Sold     int64  `json:"sold"`     // 报名人数（销量）
 }
 
 type InterestsReq struct {

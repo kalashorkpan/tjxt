@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/search/api/internal/svc"
 	"tianji/app/search/api/internal/types"
+	"tianji/pkg/authctx"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,17 @@ func NewQueryBestTopNLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Que
 	}
 }
 
+// QueryBestTopN 精品好课，对齐 Java SearchServiceImpl.queryBestTopN：非免费 + 销量降序。
 func (l *QueryBestTopNLogic) QueryBestTopN() (resp []types.CourseVO, err error) {
-	// todo: add your logic here and delete this line
+	userId := authctx.UserID(l.ctx)
+	topNumber := l.svcCtx.Config.TopNumber
+	if topNumber <= 0 {
+		topNumber = 10
+	}
 
-	return
+	rows, err := queryTopNCourseOnMarketByFree(l.ctx, userId, l.svcCtx.InterestsModel, l.svcCtx.CourseQueryModel, false, "sold", topNumber)
+	if err != nil {
+		return nil, err
+	}
+	return buildCourseVOsFromRows(l.ctx, rows, l.svcCtx.SoldQueryModel, l.svcCtx.UserRpc, true, false, topNumber)
 }

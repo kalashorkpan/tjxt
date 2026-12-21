@@ -25,7 +25,15 @@ func NewQueryCoursesIdByNameLogic(ctx context.Context, svcCtx *svc.ServiceContex
 
 // 根据关键词查询课程id
 func (l *QueryCoursesIdByNameLogic) QueryCoursesIdByName(in *search.QueryCoursesIdByNameReq) (*search.QueryCoursesIdByNameResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &search.QueryCoursesIdByNameResp{}, nil
+	if in.GetKeyword() == "" {
+		return &search.QueryCoursesIdByNameResp{Ids: []int64{}}, nil
+	}
+	ids, err := l.svcCtx.CourseQueryModel.QueryIdsByName(l.ctx, in.GetKeyword())
+	if err != nil {
+		return nil, err
+	}
+	if ids == nil {
+		ids = []int64{}
+	}
+	return &search.QueryCoursesIdByNameResp{Ids: ids}, nil
 }

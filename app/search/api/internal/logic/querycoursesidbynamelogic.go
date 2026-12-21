@@ -24,8 +24,16 @@ func NewQueryCoursesIdByNameLogic(ctx context.Context, svcCtx *svc.ServiceContex
 	}
 }
 
-func (l *QueryCoursesIdByNameLogic) QueryCoursesIdByName() (resp []int64, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *QueryCoursesIdByNameLogic) QueryCoursesIdByName(keyword string) (resp []int64, err error) {
+	if keyword == "" {
+		return []int64{}, nil
+	}
+	ids, err := l.svcCtx.CourseQueryModel.QueryIdsByName(l.ctx, keyword)
+	if err != nil {
+		return nil, err
+	}
+	if ids == nil {
+		ids = []int64{}
+	}
+	return ids, nil
 }

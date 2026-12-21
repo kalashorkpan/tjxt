@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/search/api/internal/svc"
 	"tianji/app/search/api/internal/types"
+	"tianji/pkg/authctx"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,17 @@ func NewQueryNewTopNLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Quer
 	}
 }
 
+// QueryNewTopN 新课推荐，对齐 Java SearchServiceImpl.queryNewTopN：非免费 + 发布时间降序。
 func (l *QueryNewTopNLogic) QueryNewTopN() (resp []types.CourseVO, err error) {
-	// todo: add your logic here and delete this line
+	userId := authctx.UserID(l.ctx)
+	topNumber := l.svcCtx.Config.TopNumber
+	if topNumber <= 0 {
+		topNumber = 10
+	}
 
-	return
+	rows, err := queryTopNCourseOnMarketByFree(l.ctx, userId, l.svcCtx.InterestsModel, l.svcCtx.CourseQueryModel, false, "publish_time", topNumber)
+	if err != nil {
+		return nil, err
+	}
+	return buildCourseVOsFromRows(l.ctx, rows, l.svcCtx.SoldQueryModel, l.svcCtx.UserRpc, false, false, topNumber)
 }

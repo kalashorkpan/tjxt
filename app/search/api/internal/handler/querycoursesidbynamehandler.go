@@ -13,8 +13,9 @@ import (
 
 func queryCoursesIdByNameHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		keyword := r.URL.Query().Get("keyword")
 		l := logic.NewQueryCoursesIdByNameLogic(r.Context(), svcCtx)
-		resp, err := l.QueryCoursesIdByName()
+		resp, err := l.QueryCoursesIdByName(keyword)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {
