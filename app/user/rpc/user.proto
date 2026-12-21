@@ -40,6 +40,12 @@ message UserDTO {
   string cellPhone = 3;
   int32 status = 4;
   int32 type = 5;
+  string name = 6;      // 姓名（user_detail）
+  string icon = 7;      // 头像（user_detail）
+  string job = 8;       // 职位（user_detail）
+  string intro = 9;     // 个人介绍（user_detail）
+  string photo = 10;    // 形象照（user_detail）
+  int64 roleId = 11;    // 角色id（user_detail）
 }
 
 message QueryUserDetailResp {

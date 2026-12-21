@@ -192,6 +192,12 @@ type UserDTO struct {
 	CellPhone     string                 `protobuf:"bytes,3,opt,name=cellPhone,proto3" json:"cellPhone,omitempty"`
 	Status        int32                  `protobuf:"varint,4,opt,name=status,proto3" json:"status,omitempty"`
 	Type          int32                  `protobuf:"varint,5,opt,name=type,proto3" json:"type,omitempty"`
+	Name          string                 `protobuf:"bytes,6,opt,name=name,proto3" json:"name,omitempty"`       // 姓名（user_detail）
+	Icon          string                 `protobuf:"bytes,7,opt,name=icon,proto3" json:"icon,omitempty"`       // 头像（user_detail）
+	Job           string                 `protobuf:"bytes,8,opt,name=job,proto3" json:"job,omitempty"`         // 职位（user_detail）
+	Intro         string                 `protobuf:"bytes,9,opt,name=intro,proto3" json:"intro,omitempty"`     // 个人介绍（user_detail）
+	Photo         string                 `protobuf:"bytes,10,opt,name=photo,proto3" json:"photo,omitempty"`    // 形象照（user_detail）
+	RoleId        int64                  `protobuf:"varint,11,opt,name=roleId,proto3" json:"roleId,omitempty"` // 角色id（user_detail）
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -257,6 +263,48 @@ func (x *UserDTO) GetStatus() int32 {
 func (x *UserDTO) GetType() int32 {
 	if x != nil {
 		return x.Type
+	}
+	return 0
+}
+
+func (x *UserDTO) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *UserDTO) GetIcon() string {
+	if x != nil {
+		return x.Icon
+	}
+	return ""
+}
+
+func (x *UserDTO) GetJob() string {
+	if x != nil {
+		return x.Job
+	}
+	return ""
+}
+
+func (x *UserDTO) GetIntro() string {
+	if x != nil {
+		return x.Intro
+	}
+	return ""
+}
+
+func (x *UserDTO) GetPhoto() string {
+	if x != nil {
+		return x.Photo
+	}
+	return ""
+}
+
+func (x *UserDTO) GetRoleId() int64 {
+	if x != nil {
+		return x.RoleId
 	}
 	return 0
 }
@@ -608,13 +656,20 @@ const file_user_proto_rawDesc = "" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x18\n" +
 	"\aisStaff\x18\x03 \x01(\bR\aisStaff\x12\x1a\n" +
 	"\busername\x18\x04 \x01(\tR\busername\x12\x1c\n" +
-	"\tloginType\x18\x05 \x01(\x05R\tloginType\"\x7f\n" +
+	"\tloginType\x18\x05 \x01(\x05R\tloginType\"\xfd\x01\n" +
 	"\aUserDTO\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x1c\n" +
 	"\tcellPhone\x18\x03 \x01(\tR\tcellPhone\x12\x16\n" +
 	"\x06status\x18\x04 \x01(\x05R\x06status\x12\x12\n" +
-	"\x04type\x18\x05 \x01(\x05R\x04type\"u\n" +
+	"\x04type\x18\x05 \x01(\x05R\x04type\x12\x12\n" +
+	"\x04name\x18\x06 \x01(\tR\x04name\x12\x12\n" +
+	"\x04icon\x18\a \x01(\tR\x04icon\x12\x10\n" +
+	"\x03job\x18\b \x01(\tR\x03job\x12\x14\n" +
+	"\x05intro\x18\t \x01(\tR\x05intro\x12\x14\n" +
+	"\x05photo\x18\n" +
+	" \x01(\tR\x05photo\x12\x16\n" +
+	"\x06roleId\x18\v \x01(\x03R\x06roleId\"u\n" +
 	"\x13QueryUserDetailResp\x12\x16\n" +
 	"\x06userId\x18\x01 \x01(\x03R\x06userId\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x12\n" +

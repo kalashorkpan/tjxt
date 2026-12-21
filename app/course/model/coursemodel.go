@@ -1,6 +1,8 @@
 package model
 
 import (
+	"context"
+
 	"github.com/zeromicro/go-zero/core/stores/cache"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 )
@@ -12,6 +14,8 @@ type (
 	// and implement the added methods in customCourseModel.
 	CourseModel interface {
 		courseModel
+		// FindCategoryIdListWithCourse 查询所有存在课程的分类 id 列表（去重）
+		FindCategoryIdListWithCourse(ctx context.Context) ([]int64, error)
 	}
 
 	customCourseModel struct {
@@ -24,4 +28,19 @@ func NewCourseModel(conn sqlx.SqlConn, c cache.CacheConf, opts ...cache.Option) 
 	return &customCourseModel{
 		defaultCourseModel: newCourseModel(conn, c, opts...),
 	}
+}
+
+// FindCategoryIdListWithCourse 查询所有存在课程的分类 id 列表（去重，含一/二/三级分类）。
+// 对齐 Java CourseServiceImpl.getCategoryIdListWithCourse。
+func (m *customCourseModel) FindCategoryIdListWithCourse(ctx context.Context) ([]int64, error) {
+	query := "select distinct `first_cate_id` from " + m.table + " where `deleted` = 0 " +
+		"union select distinct `second_cate_id` from " + m.table + " where `deleted` = 0 " +
+		"union select distinct `third_cate_id` from " + m.table + " where `deleted` = 0"
+
+	var ids []int64
+	err := m.QueryRowsNoCacheCtx(ctx, &ids, query)
+	if err != nil {
+		return nil, err
+	}
+	return ids, nil
 }

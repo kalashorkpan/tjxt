@@ -19,6 +19,8 @@ type (
 		FindOneByCellPhone(ctx context.Context, cellPhone string) (*User, error)
 		// FindOneByUsername 根据用户名查询用户（不分类型）
 		FindOneByUsername(ctx context.Context, username string) (*User, error)
+		// FindByIds 批量查询用户
+		FindByIds(ctx context.Context, ids []int64) ([]*User, error)
 	}
 
 	customUserModel struct {
@@ -53,4 +55,27 @@ func (m *customUserModel) FindOneByUsername(ctx context.Context, username string
 		return nil, err
 	}
 	return &resp, nil
+}
+
+// FindByIds 批量查询用户。
+func (m *customUserModel) FindByIds(ctx context.Context, ids []int64) ([]*User, error) {
+	if len(ids) == 0 {
+		return []*User{}, nil
+	}
+	placeholders := ""
+	args := make([]any, 0, len(ids))
+	for i, id := range ids {
+		if i > 0 {
+			placeholders += ","
+		}
+		placeholders += "?"
+		args = append(args, id)
+	}
+	query := fmt.Sprintf("select %s from %s where `id` in (%s)", userRows, m.table, placeholders)
+	var resp []*User
+	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
 }

@@ -34,9 +34,17 @@ type CataSubjectListDTO struct {
 }
 
 type CataVO struct {
-	Id    int64  `json:"id"`
-	Name  string `json:"name"`
-	Order int    `json:"order"`
+	Id            int64    `json:"id"`
+	Index         int64    `json:"index"`
+	Name          string   `json:"name"`
+	MediaDuration int64    `json:"mediaDuration"`
+	Trailer       bool     `json:"trailer"`
+	MediaName     string   `json:"mediaName"`
+	MediaId       int64    `json:"mediaId"`
+	Type          int64    `json:"type"`
+	SubjectNum    int64    `json:"subjectNum"`
+	TotalScore    int64    `json:"totalScore"`
+	Sections      []CataVO `json:"sections"`
 }
 
 type CateNameMap struct {
@@ -48,6 +56,10 @@ type CategoryAddDTO struct {
 	Level    int    `json:"level"`
 	ParentId int64  `json:"parentId,optional"`
 	Order    int    `json:"order,optional"`
+}
+
+type CategoryAllQuery struct {
+	Admin bool `form:"admin,optional"`
 }
 
 type CategoryDisableOrEnableDTO struct {
@@ -94,10 +106,24 @@ type CourseBaseInfoSaveDTO struct {
 }
 
 type CourseBaseInfoVO struct {
-	Id       int64   `json:"id"`
-	Name     string  `json:"name"`
-	Price    float64 `json:"price"`
-	CoverUrl string  `json:"coverUrl"`
+	Id                int64  `json:"id"`
+	Name              string `json:"name"`
+	CoverUrl          string `json:"coverUrl"`
+	Price             int64  `json:"price"`
+	ValidDuration     int64  `json:"validDuration"`
+	Score             int64  `json:"score"`
+	CataTotalNum      int64  `json:"cataTotalNum"`
+	CateNames         string `json:"cateNames"`
+	Introduce         string `json:"introduce"`
+	UsePeople         string `json:"usePeople"`
+	Detail            string `json:"detail"`
+	Free              bool   `json:"free"`
+	FirstCateId       int64  `json:"firstCateId"`
+	SecondCateId      int64  `json:"secondCateId"`
+	ThirdCateId       int64  `json:"thirdCateId"`
+	Status            int64  `json:"status"`
+	PurchaseStartTime int64  `json:"purchaseStartTime"`
+	PurchaseEndTime   int64  `json:"purchaseEndTime"`
 }
 
 type CourseCataIdVO struct {
@@ -164,8 +190,13 @@ type CourseTeacherSaveDTO struct {
 }
 
 type CourseTeacherVO struct {
-	TeacherId int64 `json:"teacherId"`
-	IsLead    bool  `json:"isLead"`
+	Id        int64  `json:"id"`
+	Icon      string `json:"icon"`
+	Photo     string `json:"photo"`
+	Name      string `json:"name"`
+	Introduce string `json:"introduce"`
+	IsShow    bool   `json:"isShow"`
+	Job       string `json:"job"`
 }
 
 type IdsReq struct {
@@ -187,8 +218,11 @@ type SectionInfoDTO struct {
 }
 
 type SimpleCategoryVO struct {
-	Id   int64  `json:"id"`
-	Name string `json:"name"`
+	Id       int64              `json:"id"`
+	Name     string             `json:"name"`
+	Children []SimpleCategoryVO `json:"children"`
+	Level    int                `json:"level"`
+	ParentId int64              `json:"parentId"`
 }
 
 type SubNumAndCourseNumDTO struct {
