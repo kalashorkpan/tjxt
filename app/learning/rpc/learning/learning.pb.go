@@ -397,6 +397,102 @@ func (x *AddUserLessonsResp) GetSuccess() bool {
 	return false
 }
 
+type DeleteCourseFromLessonReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=userId,proto3" json:"userId,omitempty"`     // 学员 id
+	CourseId      int64                  `protobuf:"varint,2,opt,name=courseId,proto3" json:"courseId,omitempty"` // 课程 id
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteCourseFromLessonReq) Reset() {
+	*x = DeleteCourseFromLessonReq{}
+	mi := &file_learning_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteCourseFromLessonReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteCourseFromLessonReq) ProtoMessage() {}
+
+func (x *DeleteCourseFromLessonReq) ProtoReflect() protoreflect.Message {
+	mi := &file_learning_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteCourseFromLessonReq.ProtoReflect.Descriptor instead.
+func (*DeleteCourseFromLessonReq) Descriptor() ([]byte, []int) {
+	return file_learning_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *DeleteCourseFromLessonReq) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *DeleteCourseFromLessonReq) GetCourseId() int64 {
+	if x != nil {
+		return x.CourseId
+	}
+	return 0
+}
+
+type DeleteCourseFromLessonResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"` // 是否成功删除课表
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteCourseFromLessonResp) Reset() {
+	*x = DeleteCourseFromLessonResp{}
+	mi := &file_learning_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteCourseFromLessonResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteCourseFromLessonResp) ProtoMessage() {}
+
+func (x *DeleteCourseFromLessonResp) ProtoReflect() protoreflect.Message {
+	mi := &file_learning_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteCourseFromLessonResp.ProtoReflect.Descriptor instead.
+func (*DeleteCourseFromLessonResp) Descriptor() ([]byte, []int) {
+	return file_learning_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DeleteCourseFromLessonResp) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
 var File_learning_proto protoreflect.FileDescriptor
 
 const file_learning_proto_rawDesc = "" +
@@ -420,12 +516,18 @@ const file_learning_proto_rawDesc = "" +
 	"\x06userId\x18\x01 \x01(\x03R\x06userId\x12\x1c\n" +
 	"\tcourseIds\x18\x02 \x03(\x03R\tcourseIds\".\n" +
 	"\x12AddUserLessonsResp\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess2\x90\x03\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\"O\n" +
+	"\x19DeleteCourseFromLessonReq\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\x03R\x06userId\x12\x1a\n" +
+	"\bcourseId\x18\x02 \x01(\x03R\bcourseId\"6\n" +
+	"\x1aDeleteCourseFromLessonResp\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess2\xf5\x03\n" +
 	"\x0fLearningService\x12r\n" +
 	"\x1bCountLearningLessonByCourse\x12(.learning.CountLearningLessonByCourseReq\x1a).learning.CountLearningLessonByCourseResp\x12H\n" +
 	"\rIsLessonValid\x12\x1a.learning.IsLessonValidReq\x1a\x1b.learning.IsLessonValidResp\x12r\n" +
 	"\x1bQueryLearningRecordByCourse\x12(.learning.QueryLearningRecordByCourseReq\x1a).learning.QueryLearningRecordByCourseResp\x12K\n" +
-	"\x0eAddUserLessons\x12\x1b.learning.AddUserLessonsReq\x1a\x1c.learning.AddUserLessonsRespB\fZ\n" +
+	"\x0eAddUserLessons\x12\x1b.learning.AddUserLessonsReq\x1a\x1c.learning.AddUserLessonsResp\x12c\n" +
+	"\x16DeleteCourseFromLesson\x12#.learning.DeleteCourseFromLessonReq\x1a$.learning.DeleteCourseFromLessonRespB\fZ\n" +
 	"./learningb\x06proto3"
 
 var (
@@ -440,7 +542,7 @@ func file_learning_proto_rawDescGZIP() []byte {
 	return file_learning_proto_rawDescData
 }
 
-var file_learning_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_learning_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_learning_proto_goTypes = []any{
 	(*CountLearningLessonByCourseReq)(nil),  // 0: learning.CountLearningLessonByCourseReq
 	(*CountLearningLessonByCourseResp)(nil), // 1: learning.CountLearningLessonByCourseResp
@@ -450,18 +552,22 @@ var file_learning_proto_goTypes = []any{
 	(*QueryLearningRecordByCourseResp)(nil), // 5: learning.QueryLearningRecordByCourseResp
 	(*AddUserLessonsReq)(nil),               // 6: learning.AddUserLessonsReq
 	(*AddUserLessonsResp)(nil),              // 7: learning.AddUserLessonsResp
+	(*DeleteCourseFromLessonReq)(nil),       // 8: learning.DeleteCourseFromLessonReq
+	(*DeleteCourseFromLessonResp)(nil),      // 9: learning.DeleteCourseFromLessonResp
 }
 var file_learning_proto_depIdxs = []int32{
 	0, // 0: learning.LearningService.CountLearningLessonByCourse:input_type -> learning.CountLearningLessonByCourseReq
 	2, // 1: learning.LearningService.IsLessonValid:input_type -> learning.IsLessonValidReq
 	4, // 2: learning.LearningService.QueryLearningRecordByCourse:input_type -> learning.QueryLearningRecordByCourseReq
 	6, // 3: learning.LearningService.AddUserLessons:input_type -> learning.AddUserLessonsReq
-	1, // 4: learning.LearningService.CountLearningLessonByCourse:output_type -> learning.CountLearningLessonByCourseResp
-	3, // 5: learning.LearningService.IsLessonValid:output_type -> learning.IsLessonValidResp
-	5, // 6: learning.LearningService.QueryLearningRecordByCourse:output_type -> learning.QueryLearningRecordByCourseResp
-	7, // 7: learning.LearningService.AddUserLessons:output_type -> learning.AddUserLessonsResp
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	8, // 4: learning.LearningService.DeleteCourseFromLesson:input_type -> learning.DeleteCourseFromLessonReq
+	1, // 5: learning.LearningService.CountLearningLessonByCourse:output_type -> learning.CountLearningLessonByCourseResp
+	3, // 6: learning.LearningService.IsLessonValid:output_type -> learning.IsLessonValidResp
+	5, // 7: learning.LearningService.QueryLearningRecordByCourse:output_type -> learning.QueryLearningRecordByCourseResp
+	7, // 8: learning.LearningService.AddUserLessons:output_type -> learning.AddUserLessonsResp
+	9, // 9: learning.LearningService.DeleteCourseFromLesson:output_type -> learning.DeleteCourseFromLessonResp
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -478,7 +584,7 @@ func file_learning_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_learning_proto_rawDesc), len(file_learning_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

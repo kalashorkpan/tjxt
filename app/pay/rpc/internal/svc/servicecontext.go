@@ -7,17 +7,19 @@ import (
 )
 
 type ServiceContext struct {
-	Config          config.Config
-	PayOrderModel   model.PayOrderModel
-	PayChannelModel model.PayChannelModel
+	Config           config.Config
+	PayOrderModel    model.PayOrderModel
+	PayChannelModel  model.PayChannelModel
+	RefundOrderModel model.RefundOrderModel
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	conn := sqlx.NewMysql(c.Mysql.DataSource)
 
 	return &ServiceContext{
-		Config:          c,
-		PayOrderModel:   model.NewPayOrderModel(conn, c.Cache),
-		PayChannelModel: model.NewPayChannelModel(conn, c.Cache),
+		Config:           c,
+		PayOrderModel:    model.NewPayOrderModel(conn, c.Cache),
+		PayChannelModel:  model.NewPayChannelModel(conn, c.Cache),
+		RefundOrderModel: model.NewRefundOrderModel(conn, c.Cache),
 	}
 }

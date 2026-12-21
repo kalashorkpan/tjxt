@@ -16,6 +16,8 @@ import (
 type (
 	AddUserLessonsReq               = learning.AddUserLessonsReq
 	AddUserLessonsResp              = learning.AddUserLessonsResp
+	DeleteCourseFromLessonReq       = learning.DeleteCourseFromLessonReq
+	DeleteCourseFromLessonResp      = learning.DeleteCourseFromLessonResp
 	CountLearningLessonByCourseReq  = learning.CountLearningLessonByCourseReq
 	CountLearningLessonByCourseResp = learning.CountLearningLessonByCourseResp
 	IsLessonValidReq                = learning.IsLessonValidReq
@@ -32,6 +34,8 @@ type (
 		QueryLearningRecordByCourse(ctx context.Context, in *QueryLearningRecordByCourseReq, opts ...grpc.CallOption) (*QueryLearningRecordByCourseResp, error)
 		// 报名成功生成学习课表（trade 支付成功回调，替代 Java 的 MQ 通知）
 		AddUserLessons(ctx context.Context, in *AddUserLessonsReq, opts ...grpc.CallOption) (*AddUserLessonsResp, error)
+		// 退款成功后删除学习课表（trade 退款成功回调，替代 Java 的 MQ 通知）
+		DeleteCourseFromLesson(ctx context.Context, in *DeleteCourseFromLessonReq, opts ...grpc.CallOption) (*DeleteCourseFromLessonResp, error)
 	}
 
 	defaultLearningService struct {
@@ -67,4 +71,10 @@ func (m *defaultLearningService) QueryLearningRecordByCourse(ctx context.Context
 func (m *defaultLearningService) AddUserLessons(ctx context.Context, in *AddUserLessonsReq, opts ...grpc.CallOption) (*AddUserLessonsResp, error) {
 	client := learning.NewLearningServiceClient(m.cli.Conn())
 	return client.AddUserLessons(ctx, in, opts...)
+}
+
+// 退款成功后删除学习课表（trade 退款成功回调，替代 Java 的 MQ 通知）
+func (m *defaultLearningService) DeleteCourseFromLesson(ctx context.Context, in *DeleteCourseFromLessonReq, opts ...grpc.CallOption) (*DeleteCourseFromLessonResp, error) {
+	client := learning.NewLearningServiceClient(m.cli.Conn())
+	return client.DeleteCourseFromLesson(ctx, in, opts...)
 }

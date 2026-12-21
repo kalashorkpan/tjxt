@@ -11,12 +11,13 @@ type Config struct {
 	Mysql struct {
 		DataSource string
 	}
-	Cache     cache.CacheConf
-	CourseRpc zrpc.RpcClientConf
-	PayRpc    zrpc.RpcClientConf
-	JwtAuth   JwtAuthConf
-	Snowflake SnowflakeConf
-	Trade     TradeConf
+	Cache       cache.CacheConf
+	CourseRpc   zrpc.RpcClientConf
+	PayRpc      zrpc.RpcClientConf
+	LearningRpc zrpc.RpcClientConf
+	JwtAuth     JwtAuthConf
+	Snowflake   SnowflakeConf
+	Trade       TradeConf
 }
 
 type JwtAuthConf struct {
@@ -31,4 +32,8 @@ type SnowflakeConf struct {
 type TradeConf struct {
 	// PayOrderTTLMinutes 支付订单超时时间（分钟）
 	PayOrderTTLMinutes int
+	// RefundJobIntervalSeconds 退款定时任务轮询间隔（秒），默认 30
+	RefundJobIntervalSeconds int
+	// RefundJobBatchSize 每轮退款处理的最大条数，默认 2
+	RefundJobBatchSize int
 }

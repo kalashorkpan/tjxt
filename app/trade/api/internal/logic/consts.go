@@ -47,6 +47,36 @@ const (
 	CourseStatusFinished  = 4 // 已完结
 )
 
+// 退款状态（对齐 Java RefundStatus）
+const (
+	RefundStatusUnApprove = 1 // 待审批
+	RefundStatusCancel    = 2 // 学员取消退款
+	RefundStatusAgree     = 3 // 同意退款
+	RefundStatusReject    = 4 // 拒绝退款
+	RefundStatusSuccess   = 5 // 退款成功
+	RefundStatusFailed    = 6 // 退款失败
+)
+
+// refundStatusDesc 退款状态描述
+var refundStatusDesc = map[int64]string{
+	RefundStatusUnApprove: "待审批",
+	RefundStatusCancel:    "学员取消退款",
+	RefundStatusAgree:     "同意退款",
+	RefundStatusReject:    "拒绝退款",
+	RefundStatusSuccess:   "退款成功",
+	RefundStatusFailed:    "退款失败",
+}
+
+// refundStatusProgress 退款状态进度名
+var refundStatusProgress = map[int64]string{
+	RefundStatusUnApprove: "提交退款申请",
+	RefundStatusCancel:    "学员取消退款",
+	RefundStatusAgree:     "退款审批",
+	RefundStatusReject:    "退款审批",
+	RefundStatusSuccess:   "退款成功",
+	RefundStatusFailed:    "退款失败",
+}
+
 // orderStatusDesc 订单状态描述
 var orderStatusDesc = map[int64]string{
 	OrderStatusNoPay:    "待支付",

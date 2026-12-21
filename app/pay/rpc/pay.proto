@@ -12,6 +12,10 @@ service PayService {
   rpc QueryPayResult(QueryPayResultReq) returns (QueryPayResultResp);
   // 查询所有使用中的支付渠道
   rpc ListPayChannels(ListPayChannelsReq) returns (ListPayChannelsResp);
+  // 申请退款（trade 审批通过后调用，替代 Java 的 PayClient.applyRefund）
+  rpc ApplyRefund(ApplyRefundReq) returns (ApplyRefundResp);
+  // 查询退款结果
+  rpc QueryRefundResult(QueryRefundResultReq) returns (QueryRefundResultResp);
 }
 
 message ApplyPayOrderReq {
@@ -52,4 +56,32 @@ message PayChannel {
 
 message ListPayChannelsResp {
   repeated PayChannel list = 1;
+}
+
+message ApplyRefundReq {
+  int64 bizOrderNo = 1;        // 业务订单号（trade order.id）
+  int64 bizRefundOrderNo = 2;  // 业务退款单号（refund_apply.id）
+  int64 refundAmount = 3;      // 退款金额（分）
+}
+
+message ApplyRefundResp {
+  int64 status = 1;        // 1退款中 2退款失败 3退款成功
+  string msg = 2;          // 失败原因
+  int64 bizOrderId = 3;    // 业务订单号
+  int64 bizRefundOrderId = 4; // 业务退款单号
+  int64 refundOrderNo = 5; // 流水退款单号
+  string refundChannel = 6; // 退款渠道
+}
+
+message QueryRefundResultReq {
+  int64 bizRefundOrderNo = 1; // 业务退款单号
+}
+
+message QueryRefundResultResp {
+  int64 status = 1;        // 1退款中 2退款失败 3退款成功
+  string msg = 2;          // 失败原因
+  int64 bizOrderId = 3;    // 业务订单号
+  int64 bizRefundOrderId = 4; // 业务退款单号
+  int64 refundOrderNo = 5; // 流水退款单号
+  string refundChannel = 6; // 退款渠道
 }

@@ -14,13 +14,17 @@ import (
 )
 
 type (
-	ApplyPayOrderReq    = pay.ApplyPayOrderReq
-	ApplyPayOrderResp   = pay.ApplyPayOrderResp
-	QueryPayResultReq   = pay.QueryPayResultReq
-	QueryPayResultResp  = pay.QueryPayResultResp
-	ListPayChannelsReq  = pay.ListPayChannelsReq
-	ListPayChannelsResp = pay.ListPayChannelsResp
-	PayChannel          = pay.PayChannel
+	ApplyPayOrderReq      = pay.ApplyPayOrderReq
+	ApplyPayOrderResp     = pay.ApplyPayOrderResp
+	QueryPayResultReq     = pay.QueryPayResultReq
+	QueryPayResultResp    = pay.QueryPayResultResp
+	ListPayChannelsReq    = pay.ListPayChannelsReq
+	ListPayChannelsResp   = pay.ListPayChannelsResp
+	PayChannel            = pay.PayChannel
+	ApplyRefundReq        = pay.ApplyRefundReq
+	ApplyRefundResp       = pay.ApplyRefundResp
+	QueryRefundResultReq  = pay.QueryRefundResultReq
+	QueryRefundResultResp = pay.QueryRefundResultResp
 
 	PayService interface {
 		// 申请支付单，返回支付二维码 url
@@ -29,6 +33,10 @@ type (
 		QueryPayResult(ctx context.Context, in *QueryPayResultReq, opts ...grpc.CallOption) (*QueryPayResultResp, error)
 		// 查询所有使用中的支付渠道
 		ListPayChannels(ctx context.Context, in *ListPayChannelsReq, opts ...grpc.CallOption) (*ListPayChannelsResp, error)
+		// 申请退款
+		ApplyRefund(ctx context.Context, in *ApplyRefundReq, opts ...grpc.CallOption) (*ApplyRefundResp, error)
+		// 查询退款结果
+		QueryRefundResult(ctx context.Context, in *QueryRefundResultReq, opts ...grpc.CallOption) (*QueryRefundResultResp, error)
 	}
 
 	defaultPayService struct {
@@ -58,4 +66,16 @@ func (m *defaultPayService) QueryPayResult(ctx context.Context, in *QueryPayResu
 func (m *defaultPayService) ListPayChannels(ctx context.Context, in *ListPayChannelsReq, opts ...grpc.CallOption) (*ListPayChannelsResp, error) {
 	client := pay.NewPayServiceClient(m.cli.Conn())
 	return client.ListPayChannels(ctx, in, opts...)
+}
+
+// 申请退款
+func (m *defaultPayService) ApplyRefund(ctx context.Context, in *ApplyRefundReq, opts ...grpc.CallOption) (*ApplyRefundResp, error) {
+	client := pay.NewPayServiceClient(m.cli.Conn())
+	return client.ApplyRefund(ctx, in, opts...)
+}
+
+// 查询退款结果
+func (m *defaultPayService) QueryRefundResult(ctx context.Context, in *QueryRefundResultReq, opts ...grpc.CallOption) (*QueryRefundResultResp, error) {
+	client := pay.NewPayServiceClient(m.cli.Conn())
+	return client.QueryRefundResult(ctx, in, opts...)
 }

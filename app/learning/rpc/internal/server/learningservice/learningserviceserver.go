@@ -46,3 +46,9 @@ func (s *LearningServiceServer) AddUserLessons(ctx context.Context, in *learning
 	l := learningservicelogic.NewAddUserLessonsLogic(ctx, s.svcCtx)
 	return l.AddUserLessons(in)
 }
+
+// 退款成功后删除学习课表（trade 退款成功回调，替代 Java 的 MQ 通知）
+func (s *LearningServiceServer) DeleteCourseFromLesson(ctx context.Context, in *learning.DeleteCourseFromLessonReq) (*learning.DeleteCourseFromLessonResp, error) {
+	l := learningservicelogic.NewDeleteCourseFromLessonLogic(ctx, s.svcCtx)
+	return l.DeleteCourseFromLesson(in)
+}

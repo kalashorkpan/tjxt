@@ -14,6 +14,21 @@ const (
 	PayStatusTradeSuccess = 3 // 支付成功
 )
 
+// 退款单状态（对齐 Java RefundStatus）
+const (
+	RefundStatusNotCommit = 0 // 未提交
+	RefundStatusRunning   = 1 // 退款中
+	RefundStatusFailed    = 2 // 退款失败
+	RefundStatusSuccess   = 3 // 退款成功
+)
+
+// 退款结果状态（对齐 Java RefundResultDTO）
+const (
+	RefundResultRunning = 1 // 退款中
+	RefundResultFailed  = 2 // 退款失败
+	RefundResultSuccess = 3 // 退款成功
+)
+
 // errcodeNew 创建业务错误。
 func errcodeNew(msg string) error {
 	return errcode.New(msg)

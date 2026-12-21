@@ -26,8 +26,39 @@ func NewQueryRefundApplyByPageLogic(ctx context.Context, svcCtx *svc.ServiceCont
 	}
 }
 
+// QueryRefundApplyByPage 分页查询退款申请，对齐 Java RefundApplyServiceImpl.queryRefundApplyByPage。
 func (l *QueryRefundApplyByPageLogic) QueryRefundApplyByPage(req *types.RefundApplyPageQuery) (resp *types.RefundApplyPageDTO, err error) {
-	// todo: add your logic here and delete this line
+	pageNo := req.PageNo
+	if pageNo <= 0 {
+		pageNo = 1
+	}
+	pageSize := req.PageSize
+	if pageSize <= 0 {
+		pageSize = 10
+	}
+	offset := int64((pageNo - 1) * pageSize)
 
-	return
+	list, total, err := l.svcCtx.RefundApplyModel.FindByPage(l.ctx, int64(req.Status), offset, int64(pageSize))
+	if err != nil {
+		return nil, err
+	}
+
+	vos := make([]types.RefundApplyPageVO, 0, len(list))
+	for _, a := range list {
+		vos = append(vos, types.RefundApplyPageVO{
+			Id:     a.Id,
+			Status: int(a.Status),
+		})
+	}
+
+	pages := int64(0)
+	if pageSize > 0 {
+		pages = (total + int64(pageSize) - 1) / int64(pageSize)
+	}
+
+	return &types.RefundApplyPageDTO{
+		Total: total,
+		Pages: pages,
+		List:  vos,
+	}, nil
 }

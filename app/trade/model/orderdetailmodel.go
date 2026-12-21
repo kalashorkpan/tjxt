@@ -27,6 +27,8 @@ type (
 		ListCourseIdsByOrderId(ctx context.Context, orderId int64) ([]int64, error)
 		// InsertBatch 批量插入明细
 		InsertBatch(ctx context.Context, details []*OrderDetail) error
+		// UpdateRefundStatusById 按明细 id 更新退款状态
+		UpdateRefundStatusById(ctx context.Context, id, refundStatus int64) error
 	}
 
 	customOrderDetailModel struct {
@@ -121,4 +123,11 @@ func placeholders(n int) string {
 		b = append(b, '?')
 	}
 	return string(b)
+}
+
+// UpdateRefundStatusById 按明细 id 更新退款状态。
+func (m *customOrderDetailModel) UpdateRefundStatusById(ctx context.Context, id, refundStatus int64) error {
+	query := fmt.Sprintf("update %s set `refund_status` = ? where `id` = ?", m.table)
+	_, err := m.ExecNoCacheCtx(ctx, query, refundStatus, id)
+	return err
 }

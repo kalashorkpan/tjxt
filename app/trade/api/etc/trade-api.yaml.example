@@ -21,6 +21,12 @@ PayRpc:
       - 127.0.0.1:2379
     Key: pay.rpc
 
+LearningRpc:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: learning.rpc
+
 JwtAuth:
   PublicKeyPath: keys/public_key.pem
 
@@ -29,3 +35,5 @@ Snowflake:
 
 Trade:
   PayOrderTTLMinutes: 30
+  RefundJobIntervalSeconds: 30
+  RefundJobBatchSize: 2

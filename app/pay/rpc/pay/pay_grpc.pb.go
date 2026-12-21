@@ -19,9 +19,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PayService_ApplyPayOrder_FullMethodName   = "/pay.PayService/ApplyPayOrder"
-	PayService_QueryPayResult_FullMethodName  = "/pay.PayService/QueryPayResult"
-	PayService_ListPayChannels_FullMethodName = "/pay.PayService/ListPayChannels"
+	PayService_ApplyPayOrder_FullMethodName     = "/pay.PayService/ApplyPayOrder"
+	PayService_QueryPayResult_FullMethodName    = "/pay.PayService/QueryPayResult"
+	PayService_ListPayChannels_FullMethodName   = "/pay.PayService/ListPayChannels"
+	PayService_ApplyRefund_FullMethodName       = "/pay.PayService/ApplyRefund"
+	PayService_QueryRefundResult_FullMethodName = "/pay.PayService/QueryRefundResult"
 )
 
 // PayServiceClient is the client API for PayService service.
@@ -36,6 +38,10 @@ type PayServiceClient interface {
 	QueryPayResult(ctx context.Context, in *QueryPayResultReq, opts ...grpc.CallOption) (*QueryPayResultResp, error)
 	// 查询所有使用中的支付渠道
 	ListPayChannels(ctx context.Context, in *ListPayChannelsReq, opts ...grpc.CallOption) (*ListPayChannelsResp, error)
+	// 申请退款（trade 审批通过后调用，替代 Java 的 PayClient.applyRefund）
+	ApplyRefund(ctx context.Context, in *ApplyRefundReq, opts ...grpc.CallOption) (*ApplyRefundResp, error)
+	// 查询退款结果
+	QueryRefundResult(ctx context.Context, in *QueryRefundResultReq, opts ...grpc.CallOption) (*QueryRefundResultResp, error)
 }
 
 type payServiceClient struct {
@@ -76,6 +82,26 @@ func (c *payServiceClient) ListPayChannels(ctx context.Context, in *ListPayChann
 	return out, nil
 }
 
+func (c *payServiceClient) ApplyRefund(ctx context.Context, in *ApplyRefundReq, opts ...grpc.CallOption) (*ApplyRefundResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApplyRefundResp)
+	err := c.cc.Invoke(ctx, PayService_ApplyRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *payServiceClient) QueryRefundResult(ctx context.Context, in *QueryRefundResultReq, opts ...grpc.CallOption) (*QueryRefundResultResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(QueryRefundResultResp)
+	err := c.cc.Invoke(ctx, PayService_QueryRefundResult_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PayServiceServer is the server API for PayService service.
 // All implementations must embed UnimplementedPayServiceServer
 // for forward compatibility.
@@ -88,6 +114,10 @@ type PayServiceServer interface {
 	QueryPayResult(context.Context, *QueryPayResultReq) (*QueryPayResultResp, error)
 	// 查询所有使用中的支付渠道
 	ListPayChannels(context.Context, *ListPayChannelsReq) (*ListPayChannelsResp, error)
+	// 申请退款（trade 审批通过后调用，替代 Java 的 PayClient.applyRefund）
+	ApplyRefund(context.Context, *ApplyRefundReq) (*ApplyRefundResp, error)
+	// 查询退款结果
+	QueryRefundResult(context.Context, *QueryRefundResultReq) (*QueryRefundResultResp, error)
 	mustEmbedUnimplementedPayServiceServer()
 }
 
@@ -106,6 +136,12 @@ func (UnimplementedPayServiceServer) QueryPayResult(context.Context, *QueryPayRe
 }
 func (UnimplementedPayServiceServer) ListPayChannels(context.Context, *ListPayChannelsReq) (*ListPayChannelsResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPayChannels not implemented")
+}
+func (UnimplementedPayServiceServer) ApplyRefund(context.Context, *ApplyRefundReq) (*ApplyRefundResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApplyRefund not implemented")
+}
+func (UnimplementedPayServiceServer) QueryRefundResult(context.Context, *QueryRefundResultReq) (*QueryRefundResultResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryRefundResult not implemented")
 }
 func (UnimplementedPayServiceServer) mustEmbedUnimplementedPayServiceServer() {}
 func (UnimplementedPayServiceServer) testEmbeddedByValue()                    {}
@@ -182,6 +218,42 @@ func _PayService_ListPayChannels_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PayService_ApplyRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApplyRefundReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PayServiceServer).ApplyRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PayService_ApplyRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PayServiceServer).ApplyRefund(ctx, req.(*ApplyRefundReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PayService_QueryRefundResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryRefundResultReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PayServiceServer).QueryRefundResult(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PayService_QueryRefundResult_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PayServiceServer).QueryRefundResult(ctx, req.(*QueryRefundResultReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PayService_ServiceDesc is the grpc.ServiceDesc for PayService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -200,6 +272,14 @@ var PayService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListPayChannels",
 			Handler:    _PayService_ListPayChannels_Handler,
+		},
+		{
+			MethodName: "ApplyRefund",
+			Handler:    _PayService_ApplyRefund_Handler,
+		},
+		{
+			MethodName: "QueryRefundResult",
+			Handler:    _PayService_QueryRefundResult_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

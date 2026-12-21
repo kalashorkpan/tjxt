@@ -40,3 +40,15 @@ func (s *PayServiceServer) ListPayChannels(ctx context.Context, in *pay.ListPayC
 	l := payservicelogic.NewListPayChannelsLogic(ctx, s.svcCtx)
 	return l.ListPayChannels(in)
 }
+
+// 申请退款
+func (s *PayServiceServer) ApplyRefund(ctx context.Context, in *pay.ApplyRefundReq) (*pay.ApplyRefundResp, error) {
+	l := payservicelogic.NewApplyRefundLogic(ctx, s.svcCtx)
+	return l.ApplyRefund(in)
+}
+
+// 查询退款结果
+func (s *PayServiceServer) QueryRefundResult(ctx context.Context, in *pay.QueryRefundResultReq) (*pay.QueryRefundResultResp, error) {
+	l := payservicelogic.NewQueryRefundResultLogic(ctx, s.svcCtx)
+	return l.QueryRefundResult(in)
+}

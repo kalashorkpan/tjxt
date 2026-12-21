@@ -433,6 +433,278 @@ func (x *ListPayChannelsResp) GetList() []*PayChannel {
 	return nil
 }
 
+type ApplyRefundReq struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	BizOrderNo       int64                  `protobuf:"varint,1,opt,name=bizOrderNo,proto3" json:"bizOrderNo,omitempty"`             // 业务订单号（trade order.id）
+	BizRefundOrderNo int64                  `protobuf:"varint,2,opt,name=bizRefundOrderNo,proto3" json:"bizRefundOrderNo,omitempty"` // 业务退款单号（refund_apply.id）
+	RefundAmount     int64                  `protobuf:"varint,3,opt,name=refundAmount,proto3" json:"refundAmount,omitempty"`         // 退款金额（分）
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ApplyRefundReq) Reset() {
+	*x = ApplyRefundReq{}
+	mi := &file_pay_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyRefundReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyRefundReq) ProtoMessage() {}
+
+func (x *ApplyRefundReq) ProtoReflect() protoreflect.Message {
+	mi := &file_pay_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyRefundReq.ProtoReflect.Descriptor instead.
+func (*ApplyRefundReq) Descriptor() ([]byte, []int) {
+	return file_pay_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ApplyRefundReq) GetBizOrderNo() int64 {
+	if x != nil {
+		return x.BizOrderNo
+	}
+	return 0
+}
+
+func (x *ApplyRefundReq) GetBizRefundOrderNo() int64 {
+	if x != nil {
+		return x.BizRefundOrderNo
+	}
+	return 0
+}
+
+func (x *ApplyRefundReq) GetRefundAmount() int64 {
+	if x != nil {
+		return x.RefundAmount
+	}
+	return 0
+}
+
+type ApplyRefundResp struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Status           int64                  `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`                     // 1退款中 2退款失败 3退款成功
+	Msg              string                 `protobuf:"bytes,2,opt,name=msg,proto3" json:"msg,omitempty"`                            // 失败原因
+	BizOrderId       int64                  `protobuf:"varint,3,opt,name=bizOrderId,proto3" json:"bizOrderId,omitempty"`             // 业务订单号
+	BizRefundOrderId int64                  `protobuf:"varint,4,opt,name=bizRefundOrderId,proto3" json:"bizRefundOrderId,omitempty"` // 业务退款单号
+	RefundOrderNo    int64                  `protobuf:"varint,5,opt,name=refundOrderNo,proto3" json:"refundOrderNo,omitempty"`       // 流水退款单号
+	RefundChannel    string                 `protobuf:"bytes,6,opt,name=refundChannel,proto3" json:"refundChannel,omitempty"`        // 退款渠道
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ApplyRefundResp) Reset() {
+	*x = ApplyRefundResp{}
+	mi := &file_pay_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyRefundResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyRefundResp) ProtoMessage() {}
+
+func (x *ApplyRefundResp) ProtoReflect() protoreflect.Message {
+	mi := &file_pay_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyRefundResp.ProtoReflect.Descriptor instead.
+func (*ApplyRefundResp) Descriptor() ([]byte, []int) {
+	return file_pay_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ApplyRefundResp) GetStatus() int64 {
+	if x != nil {
+		return x.Status
+	}
+	return 0
+}
+
+func (x *ApplyRefundResp) GetMsg() string {
+	if x != nil {
+		return x.Msg
+	}
+	return ""
+}
+
+func (x *ApplyRefundResp) GetBizOrderId() int64 {
+	if x != nil {
+		return x.BizOrderId
+	}
+	return 0
+}
+
+func (x *ApplyRefundResp) GetBizRefundOrderId() int64 {
+	if x != nil {
+		return x.BizRefundOrderId
+	}
+	return 0
+}
+
+func (x *ApplyRefundResp) GetRefundOrderNo() int64 {
+	if x != nil {
+		return x.RefundOrderNo
+	}
+	return 0
+}
+
+func (x *ApplyRefundResp) GetRefundChannel() string {
+	if x != nil {
+		return x.RefundChannel
+	}
+	return ""
+}
+
+type QueryRefundResultReq struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	BizRefundOrderNo int64                  `protobuf:"varint,1,opt,name=bizRefundOrderNo,proto3" json:"bizRefundOrderNo,omitempty"` // 业务退款单号
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *QueryRefundResultReq) Reset() {
+	*x = QueryRefundResultReq{}
+	mi := &file_pay_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryRefundResultReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryRefundResultReq) ProtoMessage() {}
+
+func (x *QueryRefundResultReq) ProtoReflect() protoreflect.Message {
+	mi := &file_pay_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryRefundResultReq.ProtoReflect.Descriptor instead.
+func (*QueryRefundResultReq) Descriptor() ([]byte, []int) {
+	return file_pay_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *QueryRefundResultReq) GetBizRefundOrderNo() int64 {
+	if x != nil {
+		return x.BizRefundOrderNo
+	}
+	return 0
+}
+
+type QueryRefundResultResp struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Status           int64                  `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`                     // 1退款中 2退款失败 3退款成功
+	Msg              string                 `protobuf:"bytes,2,opt,name=msg,proto3" json:"msg,omitempty"`                            // 失败原因
+	BizOrderId       int64                  `protobuf:"varint,3,opt,name=bizOrderId,proto3" json:"bizOrderId,omitempty"`             // 业务订单号
+	BizRefundOrderId int64                  `protobuf:"varint,4,opt,name=bizRefundOrderId,proto3" json:"bizRefundOrderId,omitempty"` // 业务退款单号
+	RefundOrderNo    int64                  `protobuf:"varint,5,opt,name=refundOrderNo,proto3" json:"refundOrderNo,omitempty"`       // 流水退款单号
+	RefundChannel    string                 `protobuf:"bytes,6,opt,name=refundChannel,proto3" json:"refundChannel,omitempty"`        // 退款渠道
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *QueryRefundResultResp) Reset() {
+	*x = QueryRefundResultResp{}
+	mi := &file_pay_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryRefundResultResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryRefundResultResp) ProtoMessage() {}
+
+func (x *QueryRefundResultResp) ProtoReflect() protoreflect.Message {
+	mi := &file_pay_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryRefundResultResp.ProtoReflect.Descriptor instead.
+func (*QueryRefundResultResp) Descriptor() ([]byte, []int) {
+	return file_pay_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *QueryRefundResultResp) GetStatus() int64 {
+	if x != nil {
+		return x.Status
+	}
+	return 0
+}
+
+func (x *QueryRefundResultResp) GetMsg() string {
+	if x != nil {
+		return x.Msg
+	}
+	return ""
+}
+
+func (x *QueryRefundResultResp) GetBizOrderId() int64 {
+	if x != nil {
+		return x.BizOrderId
+	}
+	return 0
+}
+
+func (x *QueryRefundResultResp) GetBizRefundOrderId() int64 {
+	if x != nil {
+		return x.BizRefundOrderId
+	}
+	return 0
+}
+
+func (x *QueryRefundResultResp) GetRefundOrderNo() int64 {
+	if x != nil {
+		return x.RefundOrderNo
+	}
+	return 0
+}
+
+func (x *QueryRefundResultResp) GetRefundChannel() string {
+	if x != nil {
+		return x.RefundChannel
+	}
+	return ""
+}
+
 var File_pay_proto protoreflect.FileDescriptor
 
 const file_pay_proto_rawDesc = "" +
@@ -475,12 +747,40 @@ const file_pay_proto_rawDesc = "" +
 	"\x0fchannelPriority\x18\x04 \x01(\x03R\x0fchannelPriority\x12 \n" +
 	"\vchannelIcon\x18\x05 \x01(\tR\vchannelIcon\":\n" +
 	"\x13ListPayChannelsResp\x12#\n" +
-	"\x04list\x18\x01 \x03(\v2\x0f.pay.PayChannelR\x04list2\xd5\x01\n" +
+	"\x04list\x18\x01 \x03(\v2\x0f.pay.PayChannelR\x04list\"\x80\x01\n" +
+	"\x0eApplyRefundReq\x12\x1e\n" +
+	"\n" +
+	"bizOrderNo\x18\x01 \x01(\x03R\n" +
+	"bizOrderNo\x12*\n" +
+	"\x10bizRefundOrderNo\x18\x02 \x01(\x03R\x10bizRefundOrderNo\x12\"\n" +
+	"\frefundAmount\x18\x03 \x01(\x03R\frefundAmount\"\xd3\x01\n" +
+	"\x0fApplyRefundResp\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\x03R\x06status\x12\x10\n" +
+	"\x03msg\x18\x02 \x01(\tR\x03msg\x12\x1e\n" +
+	"\n" +
+	"bizOrderId\x18\x03 \x01(\x03R\n" +
+	"bizOrderId\x12*\n" +
+	"\x10bizRefundOrderId\x18\x04 \x01(\x03R\x10bizRefundOrderId\x12$\n" +
+	"\rrefundOrderNo\x18\x05 \x01(\x03R\rrefundOrderNo\x12$\n" +
+	"\rrefundChannel\x18\x06 \x01(\tR\rrefundChannel\"B\n" +
+	"\x14QueryRefundResultReq\x12*\n" +
+	"\x10bizRefundOrderNo\x18\x01 \x01(\x03R\x10bizRefundOrderNo\"\xd9\x01\n" +
+	"\x15QueryRefundResultResp\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\x03R\x06status\x12\x10\n" +
+	"\x03msg\x18\x02 \x01(\tR\x03msg\x12\x1e\n" +
+	"\n" +
+	"bizOrderId\x18\x03 \x01(\x03R\n" +
+	"bizOrderId\x12*\n" +
+	"\x10bizRefundOrderId\x18\x04 \x01(\x03R\x10bizRefundOrderId\x12$\n" +
+	"\rrefundOrderNo\x18\x05 \x01(\x03R\rrefundOrderNo\x12$\n" +
+	"\rrefundChannel\x18\x06 \x01(\tR\rrefundChannel2\xdb\x02\n" +
 	"\n" +
 	"PayService\x12>\n" +
 	"\rApplyPayOrder\x12\x15.pay.ApplyPayOrderReq\x1a\x16.pay.ApplyPayOrderResp\x12A\n" +
 	"\x0eQueryPayResult\x12\x16.pay.QueryPayResultReq\x1a\x17.pay.QueryPayResultResp\x12D\n" +
-	"\x0fListPayChannels\x12\x17.pay.ListPayChannelsReq\x1a\x18.pay.ListPayChannelsRespB\aZ\x05./payb\x06proto3"
+	"\x0fListPayChannels\x12\x17.pay.ListPayChannelsReq\x1a\x18.pay.ListPayChannelsResp\x128\n" +
+	"\vApplyRefund\x12\x13.pay.ApplyRefundReq\x1a\x14.pay.ApplyRefundResp\x12J\n" +
+	"\x11QueryRefundResult\x12\x19.pay.QueryRefundResultReq\x1a\x1a.pay.QueryRefundResultRespB\aZ\x05./payb\x06proto3"
 
 var (
 	file_pay_proto_rawDescOnce sync.Once
@@ -494,29 +794,37 @@ func file_pay_proto_rawDescGZIP() []byte {
 	return file_pay_proto_rawDescData
 }
 
-var file_pay_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_pay_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_pay_proto_goTypes = []any{
-	(*ApplyPayOrderReq)(nil),    // 0: pay.ApplyPayOrderReq
-	(*ApplyPayOrderResp)(nil),   // 1: pay.ApplyPayOrderResp
-	(*QueryPayResultReq)(nil),   // 2: pay.QueryPayResultReq
-	(*QueryPayResultResp)(nil),  // 3: pay.QueryPayResultResp
-	(*ListPayChannelsReq)(nil),  // 4: pay.ListPayChannelsReq
-	(*PayChannel)(nil),          // 5: pay.PayChannel
-	(*ListPayChannelsResp)(nil), // 6: pay.ListPayChannelsResp
+	(*ApplyPayOrderReq)(nil),      // 0: pay.ApplyPayOrderReq
+	(*ApplyPayOrderResp)(nil),     // 1: pay.ApplyPayOrderResp
+	(*QueryPayResultReq)(nil),     // 2: pay.QueryPayResultReq
+	(*QueryPayResultResp)(nil),    // 3: pay.QueryPayResultResp
+	(*ListPayChannelsReq)(nil),    // 4: pay.ListPayChannelsReq
+	(*PayChannel)(nil),            // 5: pay.PayChannel
+	(*ListPayChannelsResp)(nil),   // 6: pay.ListPayChannelsResp
+	(*ApplyRefundReq)(nil),        // 7: pay.ApplyRefundReq
+	(*ApplyRefundResp)(nil),       // 8: pay.ApplyRefundResp
+	(*QueryRefundResultReq)(nil),  // 9: pay.QueryRefundResultReq
+	(*QueryRefundResultResp)(nil), // 10: pay.QueryRefundResultResp
 }
 var file_pay_proto_depIdxs = []int32{
-	5, // 0: pay.ListPayChannelsResp.list:type_name -> pay.PayChannel
-	0, // 1: pay.PayService.ApplyPayOrder:input_type -> pay.ApplyPayOrderReq
-	2, // 2: pay.PayService.QueryPayResult:input_type -> pay.QueryPayResultReq
-	4, // 3: pay.PayService.ListPayChannels:input_type -> pay.ListPayChannelsReq
-	1, // 4: pay.PayService.ApplyPayOrder:output_type -> pay.ApplyPayOrderResp
-	3, // 5: pay.PayService.QueryPayResult:output_type -> pay.QueryPayResultResp
-	6, // 6: pay.PayService.ListPayChannels:output_type -> pay.ListPayChannelsResp
-	4, // [4:7] is the sub-list for method output_type
-	1, // [1:4] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	5,  // 0: pay.ListPayChannelsResp.list:type_name -> pay.PayChannel
+	0,  // 1: pay.PayService.ApplyPayOrder:input_type -> pay.ApplyPayOrderReq
+	2,  // 2: pay.PayService.QueryPayResult:input_type -> pay.QueryPayResultReq
+	4,  // 3: pay.PayService.ListPayChannels:input_type -> pay.ListPayChannelsReq
+	7,  // 4: pay.PayService.ApplyRefund:input_type -> pay.ApplyRefundReq
+	9,  // 5: pay.PayService.QueryRefundResult:input_type -> pay.QueryRefundResultReq
+	1,  // 6: pay.PayService.ApplyPayOrder:output_type -> pay.ApplyPayOrderResp
+	3,  // 7: pay.PayService.QueryPayResult:output_type -> pay.QueryPayResultResp
+	6,  // 8: pay.PayService.ListPayChannels:output_type -> pay.ListPayChannelsResp
+	8,  // 9: pay.PayService.ApplyRefund:output_type -> pay.ApplyRefundResp
+	10, // 10: pay.PayService.QueryRefundResult:output_type -> pay.QueryRefundResultResp
+	6,  // [6:11] is the sub-list for method output_type
+	1,  // [1:6] is the sub-list for method input_type
+	1,  // [1:1] is the sub-list for extension type_name
+	1,  // [1:1] is the sub-list for extension extendee
+	0,  // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_pay_proto_init() }
@@ -530,7 +838,7 @@ func file_pay_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pay_proto_rawDesc), len(file_pay_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
