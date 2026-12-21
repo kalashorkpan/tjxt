@@ -134,6 +134,6 @@ make gen-model DDL=app/user/model/user.sql DIR=app/user/model
 - [x] Nginx 网关（前缀路由 + StripPrefix，端口分配）
 - [x] model 生成（13 服务 DDL + 自定义查询方法）
 - [x] logic 层业务实现（13 服务 174 个 logic，空壳清零，全量编译通过）
-- [ ] DTM 事务接入（trade/pay）
+- [x] DTM 事务接入（trade 下单 SAGA / pay 回调 MSG，barrier 防悬挂）
 - [ ] Asynq 定时任务
 - [ ] 部署编排
