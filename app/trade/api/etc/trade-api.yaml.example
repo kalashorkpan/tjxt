@@ -37,3 +37,4 @@ Trade:
   PayOrderTTLMinutes: 30
   RefundJobIntervalSeconds: 30
   RefundJobBatchSize: 2
+  MaxCourseAmount: 10

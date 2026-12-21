@@ -36,4 +36,6 @@ type TradeConf struct {
 	RefundJobIntervalSeconds int
 	// RefundJobBatchSize 每轮退款处理的最大条数，默认 2
 	RefundJobBatchSize int
+	// MaxCourseAmount 购物车最大课程数量，默认 10
+	MaxCourseAmount int
 }

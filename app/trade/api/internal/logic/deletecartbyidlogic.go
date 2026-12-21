@@ -5,9 +5,13 @@ package logic
 
 import (
 	"context"
+	"strconv"
+
+	"tianji/app/trade/api/internal/svc"
+	"tianji/pkg/authctx"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
-	"tianji/app/trade/api/internal/svc"
 )
 
 type DeleteCartByIdLogic struct {
@@ -24,8 +28,14 @@ func NewDeleteCartByIdLogic(ctx context.Context, svcCtx *svc.ServiceContext) *De
 	}
 }
 
-func (l *DeleteCartByIdLogic) DeleteCartById() error {
-	// todo: add your logic here and delete this line
+// DeleteCartById 删除指定的购物车条目（对齐 Java CartServiceImpl.deleteCartById）。
+func (l *DeleteCartByIdLogic) DeleteCartById(idStr string) error {
+	userId := authctx.UserID(l.ctx)
 
-	return nil
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		return errcode.ErrParamIllegal
+	}
+
+	return l.svcCtx.CartModel.DeleteByIds(l.ctx, userId, []int64{id})
 }

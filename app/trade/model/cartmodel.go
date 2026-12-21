@@ -21,6 +21,10 @@ type (
 		DeleteByUserAndCourseIds(ctx context.Context, userId int64, courseIds []int64) error
 		// FindByUserAndCourseId 查用户某课程是否已在购物车
 		FindByUserAndCourseId(ctx context.Context, userId, courseId int64) (*Cart, error)
+		// CountByUserId 统计用户购物车条目数
+		CountByUserId(ctx context.Context, userId int64) (int64, error)
+		// DeleteByIds 按购物车条目 id + 用户删除（批量）
+		DeleteByIds(ctx context.Context, userId int64, ids []int64) error
 	}
 
 	customCartModel struct {
@@ -73,4 +77,30 @@ func (m *customCartModel) FindByUserAndCourseId(ctx context.Context, userId, cou
 		return nil, err
 	}
 	return &resp, nil
+}
+
+// CountByUserId 统计用户购物车条目数。
+func (m *customCartModel) CountByUserId(ctx context.Context, userId int64) (int64, error) {
+	query := fmt.Sprintf("select count(*) from %s where `user_id` = ?", m.table)
+	var count int64
+	err := m.QueryRowNoCacheCtx(ctx, &count, query, userId)
+	if err != nil {
+		return 0, err
+	}
+	return count, nil
+}
+
+// DeleteByIds 按购物车条目 id + 用户删除（批量）。
+func (m *customCartModel) DeleteByIds(ctx context.Context, userId int64, ids []int64) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	query := fmt.Sprintf("delete from %s where `user_id` = ? and `id` in (%s)", m.table, placeholders(len(ids)))
+	args := make([]interface{}, 0, len(ids)+1)
+	args = append(args, userId)
+	for _, id := range ids {
+		args = append(args, id)
+	}
+	_, err := m.ExecNoCacheCtx(ctx, query, args...)
+	return err
 }

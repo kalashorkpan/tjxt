@@ -8,6 +8,8 @@ import (
 
 	"tianji/app/trade/api/internal/svc"
 	"tianji/app/trade/api/internal/types"
+	"tianji/pkg/authctx"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +28,13 @@ func NewDeleteCartByIdsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *D
 	}
 }
 
+// DeleteCartByIds 批量删除购物车条目（对齐 Java CartServiceImpl.deleteCartByIds）。
 func (l *DeleteCartByIdsLogic) DeleteCartByIds(req *types.CartsDeleteDTO) error {
-	// todo: add your logic here and delete this line
+	userId := authctx.UserID(l.ctx)
 
-	return nil
+	if len(req.Ids) == 0 {
+		return errcode.ErrParamIllegal
+	}
+
+	return l.svcCtx.CartModel.DeleteByIds(l.ctx, userId, req.Ids)
 }
