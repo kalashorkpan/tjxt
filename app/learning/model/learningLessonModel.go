@@ -55,7 +55,7 @@ func (m *customLearningLessonModel) FindByUserAndCourseId(ctx context.Context, u
 	query := "select " + learningLessonRows + " from " + m.table +
 		" where `user_id` = ? and `course_id` = ? limit 1"
 	var resp LearningLesson
-	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, userId, courseId)
+	err := m.QueryRowNoCacheCtx(ctx, &resp, query, userId, courseId)
 	if err == sqlx.ErrNotFound {
 		return nil, ErrNotFound
 	}
@@ -69,7 +69,7 @@ func (m *customLearningLessonModel) FindByUserAndCourseId(ctx context.Context, u
 func (m *customLearningLessonModel) FindMyLessonsPage(ctx context.Context, userId int64, pageNo, pageSize int) ([]*LearningLesson, int64, error) {
 	countQuery := "select count(*) from " + m.table + " where `user_id` = ?"
 	var total int64
-	if err := m.QueryRowsNoCacheCtx(ctx, &total, countQuery, userId); err != nil {
+	if err := m.QueryRowNoCacheCtx(ctx, &total, countQuery, userId); err != nil {
 		return nil, 0, err
 	}
 	if total == 0 {
@@ -91,7 +91,7 @@ func (m *customLearningLessonModel) FindMyCurrentLesson(ctx context.Context, use
 	query := "select " + learningLessonRows + " from " + m.table +
 		" where `user_id` = ? and `status` = 1 order by `latest_learn_time` desc limit 1"
 	var resp LearningLesson
-	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, userId)
+	err := m.QueryRowNoCacheCtx(ctx, &resp, query, userId)
 	if err == sqlx.ErrNotFound {
 		return nil, ErrNotFound
 	}
@@ -105,7 +105,7 @@ func (m *customLearningLessonModel) FindMyCurrentLesson(ctx context.Context, use
 func (m *customLearningLessonModel) CountByUserId(ctx context.Context, userId int64) (int64, error) {
 	query := "select count(*) from " + m.table + " where `user_id` = ?"
 	var total int64
-	if err := m.QueryRowsNoCacheCtx(ctx, &total, query, userId); err != nil {
+	if err := m.QueryRowNoCacheCtx(ctx, &total, query, userId); err != nil {
 		return 0, err
 	}
 	return total, nil
@@ -115,7 +115,7 @@ func (m *customLearningLessonModel) CountByUserId(ctx context.Context, userId in
 func (m *customLearningLessonModel) CountByCourseId(ctx context.Context, courseId int64) (int64, error) {
 	query := "select count(*) from " + m.table + " where `course_id` = ? and `status` in (0, 1, 2)"
 	var total int64
-	if err := m.QueryRowsNoCacheCtx(ctx, &total, query, courseId); err != nil {
+	if err := m.QueryRowNoCacheCtx(ctx, &total, query, courseId); err != nil {
 		return 0, err
 	}
 	return total, nil
@@ -126,7 +126,7 @@ func (m *customLearningLessonModel) FindMyPlansPage(ctx context.Context, userId 
 	countQuery := "select count(*) from " + m.table +
 		" where `user_id` = ? and `plan_status` = 1 and `status` in (0, 1)"
 	var total int64
-	if err := m.QueryRowsNoCacheCtx(ctx, &total, countQuery, userId); err != nil {
+	if err := m.QueryRowNoCacheCtx(ctx, &total, countQuery, userId); err != nil {
 		return nil, 0, err
 	}
 	if total == 0 {
@@ -180,7 +180,7 @@ func (m *customLearningLessonModel) QueryTotalPlan(ctx context.Context, userId i
 	query := "select coalesce(sum(`week_freq`), 0) from " + m.table +
 		" where `user_id` = ? and `plan_status` = 1"
 	var total int64
-	if err := m.QueryRowsNoCacheCtx(ctx, &total, query, userId); err != nil {
+	if err := m.QueryRowNoCacheCtx(ctx, &total, query, userId); err != nil {
 		return 0, err
 	}
 	return total, nil

@@ -96,11 +96,15 @@ func (perPriceDiscount) CalculateDiscount(totalAmount int64, coupon *model.UserC
 	var discount int64
 	threshold := coupon.ThresholdAmount
 	value := coupon.DiscountValue
+	if threshold <= 0 {
+		return 0
+	}
 	for totalAmount >= threshold {
 		discount += value
 		totalAmount -= threshold
 	}
-	if discount > coupon.MaxDiscountAmount {
+	// MaxDiscountAmount <= 0 表示无上限
+	if coupon.MaxDiscountAmount > 0 && discount > coupon.MaxDiscountAmount {
 		return coupon.MaxDiscountAmount
 	}
 	return discount
@@ -124,7 +128,8 @@ func (rateDiscount) CanUse(totalAmount int64, coupon *model.UserCouponView) bool
 func (rateDiscount) CalculateDiscount(totalAmount int64, coupon *model.UserCouponView) int64 {
 	// 计算折扣，扩大 100 倍计算，向下取整，单位分
 	discount := totalAmount * (100 - coupon.DiscountValue) / 100
-	if discount > coupon.MaxDiscountAmount {
+	// MaxDiscountAmount <= 0 表示无上限
+	if coupon.MaxDiscountAmount > 0 && discount > coupon.MaxDiscountAmount {
 		return coupon.MaxDiscountAmount
 	}
 	return discount

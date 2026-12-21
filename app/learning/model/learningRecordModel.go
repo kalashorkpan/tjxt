@@ -43,7 +43,7 @@ func (m *customLearningRecordModel) FindByLessonAndSection(ctx context.Context, 
 	query := "select " + learningRecordRows + " from " + m.table +
 		" where `lesson_id` = ? and `section_id` = ? limit 1"
 	var resp LearningRecord
-	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, lessonId, sectionId)
+	err := m.QueryRowNoCacheCtx(ctx, &resp, query, lessonId, sectionId)
 	if err == sqlx.ErrNotFound {
 		return nil, ErrNotFound
 	}
@@ -76,7 +76,7 @@ func (m *customLearningRecordModel) CountFinishedByWeek(ctx context.Context, use
 	query := "select count(*) from " + m.table +
 		" where `user_id` = ? and `finished` = 1 and `finish_time` > ? and `finish_time` < ?"
 	var total int64
-	if err := m.QueryRowsNoCacheCtx(ctx, &total, query, userId, begin, end); err != nil {
+	if err := m.QueryRowNoCacheCtx(ctx, &total, query, userId, begin, end); err != nil {
 		return 0, err
 	}
 	return total, nil

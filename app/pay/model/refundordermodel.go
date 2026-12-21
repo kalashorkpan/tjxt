@@ -39,7 +39,7 @@ func NewRefundOrderModel(conn sqlx.SqlConn, c cache.CacheConf, opts ...cache.Opt
 func (m *customRefundOrderModel) FindByBizRefundOrderNo(ctx context.Context, bizRefundOrderNo int64) (*RefundOrder, error) {
 	query := fmt.Sprintf("select %s from %s where `biz_refund_order_no` = ? limit 1", refundOrderRows, m.table)
 	var resp RefundOrder
-	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, bizRefundOrderNo)
+	err := m.QueryRowNoCacheCtx(ctx, &resp, query, bizRefundOrderNo)
 	if err == sqlx.ErrNotFound {
 		return nil, ErrNotFound
 	}

@@ -2,6 +2,7 @@ package model
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 
 	"github.com/zeromicro/go-zero/core/stores/cache"
@@ -76,8 +77,11 @@ func (m *customOrderModel) CountByUserId(ctx context.Context, userId, status int
 
 // UpdateStatus 更新订单状态（乐观锁，仅当当前状态为 oldStatus 时更新）。
 func (m *customOrderModel) UpdateStatus(ctx context.Context, id, newStatus, oldStatus int64, message string) (bool, error) {
+	orderIdKey := fmt.Sprintf("%s%v", cacheOrderIdPrefix, id)
 	query := fmt.Sprintf("update %s set `status` = ?, `message` = ? where `id` = ? and `status` = ? and `deleted` = 0", m.table)
-	res, err := m.ExecNoCacheCtx(ctx, query, newStatus, message, id, oldStatus)
+	res, err := m.ExecCtx(ctx, func(ctx context.Context, conn sqlx.SqlConn) (sql.Result, error) {
+		return conn.ExecCtx(ctx, query, newStatus, message, id, oldStatus)
+	}, orderIdKey)
 	if err != nil {
 		return false, err
 	}
@@ -90,7 +94,10 @@ func (m *customOrderModel) UpdateStatus(ctx context.Context, id, newStatus, oldS
 
 // MarkPaySuccess 支付成功更新订单状态（乐观锁：仅当状态为待支付=1 时更新）。
 func (m *customOrderModel) MarkPaySuccess(ctx context.Context, id int64, payChannel string, payOrderNo int64, payTime interface{}) error {
+	orderIdKey := fmt.Sprintf("%s%v", cacheOrderIdPrefix, id)
 	query := fmt.Sprintf("update %s set `status` = 2, `pay_channel` = ?, `pay_order_no` = ?, `pay_time` = ?, `message` = '用户支付成功' where `id` = ? and `status` = 1", m.table)
-	_, err := m.ExecNoCacheCtx(ctx, query, payChannel, payOrderNo, payTime, id)
+	_, err := m.ExecCtx(ctx, func(ctx context.Context, conn sqlx.SqlConn) (sql.Result, error) {
+		return conn.ExecCtx(ctx, query, payChannel, payOrderNo, payTime, id)
+	}, orderIdKey)
 	return err
 }

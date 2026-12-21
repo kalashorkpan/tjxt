@@ -66,7 +66,7 @@ func (m *customRefundApplyModel) FindByPage(ctx context.Context, status int64, o
 	}
 
 	var total int64
-	if err := m.QueryRowsNoCacheCtx(ctx, &total, countQuery, args...); err != nil {
+	if err := m.QueryRowNoCacheCtx(ctx, &total, countQuery, args...); err != nil {
 		return nil, 0, err
 	}
 	if total == 0 {
@@ -86,7 +86,7 @@ func (m *customRefundApplyModel) FindByPage(ctx context.Context, status int64, o
 func (m *customRefundApplyModel) NextToApprove(ctx context.Context) (*RefundApply, error) {
 	query := fmt.Sprintf("select %s from %s where `status` = 1 order by `create_time` asc limit 1", refundApplyRows, m.table)
 	var resp RefundApply
-	err := m.QueryRowsNoCacheCtx(ctx, &resp, query)
+	err := m.QueryRowNoCacheCtx(ctx, &resp, query)
 	if err == sqlx.ErrNotFound {
 		return nil, ErrNotFound
 	}

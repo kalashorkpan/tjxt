@@ -46,7 +46,7 @@ CREATE TABLE `order_detail` (
   `discount_amount` int NOT NULL DEFAULT '0' COMMENT '折扣金额',
   `real_pay_amount` int NOT NULL COMMENT '实付金额',
   `status` tinyint NOT NULL COMMENT '订单详情状态，1：待支付，2：已支付，3：已关闭，4：已完成，5：已报名',
-  `refund_status` tinyint DEFAULT NULL COMMENT '1：待审批，2：取消退款，3：同意退款，4：拒绝退款，5：退款成功，6：退款失败''',
+  `refund_status` tinyint DEFAULT NULL COMMENT '1：待审批，2：取消退款，3：同意退款，4：拒绝退款，5：退款成功，6：退款失败',
   `pay_channel` varchar(50) NOT NULL DEFAULT '' COMMENT '支付渠道名称',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
