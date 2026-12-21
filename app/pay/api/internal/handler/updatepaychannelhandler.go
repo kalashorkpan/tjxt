@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest/pathvar"
 	"tianji/app/pay/api/internal/logic"
 	"tianji/app/pay/api/internal/svc"
 	"tianji/app/pay/api/internal/types"
@@ -19,9 +20,10 @@ func updatePayChannelHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
+		id := pathvar.Vars(r)["id"]
 
 		l := logic.NewUpdatePayChannelLogic(r.Context(), svcCtx)
-		err := l.UpdatePayChannel(&req)
+		err := l.UpdatePayChannel(id, &req)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

@@ -23,9 +23,15 @@ func NewGetAllOfOneLevelLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 	}
 }
 
-// 查询所有一级分类
+// 查询所有一级分类（对齐 Java CategoryServiceImpl.allOfOneLevel）。
 func (l *GetAllOfOneLevelLogic) GetAllOfOneLevel(in *course.EmptyReq) (*course.GetAllOfOneLevelResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &course.GetAllOfOneLevelResp{}, nil
+	categories, err := l.svcCtx.CategoryModel.ListByLevel(l.ctx, 1)
+	if err != nil {
+		return nil, err
+	}
+	list := make([]*course.CategoryBasic, 0, len(categories))
+	for _, c := range categories {
+		list = append(list, &course.CategoryBasic{Id: c.Id, Name: c.Name})
+	}
+	return &course.GetAllOfOneLevelResp{List: list}, nil
 }

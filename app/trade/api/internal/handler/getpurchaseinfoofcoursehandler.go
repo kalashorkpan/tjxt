@@ -13,8 +13,9 @@ import (
 
 func getPurchaseInfoOfCourseHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		courseId := r.URL.Query().Get("courseId")
 		l := logic.NewGetPurchaseInfoOfCourseLogic(r.Context(), svcCtx)
-		resp, err := l.GetPurchaseInfoOfCourse()
+		resp, err := l.GetPurchaseInfoOfCourse(courseId)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

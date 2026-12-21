@@ -8,6 +8,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/learning/api/internal/svc"
+	"tianji/pkg/errcode"
 )
 
 type HiddenNoteLogic struct {
@@ -24,8 +25,10 @@ func NewHiddenNoteLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Hidden
 	}
 }
 
-func (l *HiddenNoteLogic) HiddenNote() error {
-	// todo: add your logic here and delete this line
-
+// HiddenNote 设置笔记隐藏状态。
+func (l *HiddenNoteLogic) HiddenNote(id int64, hidden bool) error {
+	if err := l.svcCtx.NoteModel.UpdateHidden(l.ctx, id, hidden); err != nil {
+		return errcode.ErrDbUpdate
+	}
 	return nil
 }

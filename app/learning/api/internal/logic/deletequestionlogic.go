@@ -8,6 +8,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/learning/api/internal/svc"
+	"tianji/pkg/errcode"
 )
 
 type DeleteQuestionLogic struct {
@@ -24,8 +25,9 @@ func NewDeleteQuestionLogic(ctx context.Context, svcCtx *svc.ServiceContext) *De
 	}
 }
 
-func (l *DeleteQuestionLogic) DeleteQuestion() error {
-	// todo: add your logic here and delete this line
-
+func (l *DeleteQuestionLogic) DeleteQuestion(id int64) error {
+	if err := l.svcCtx.InteractionQuestionModel.Delete(l.ctx, id); err != nil {
+		return errcode.ErrDbDelete
+	}
 	return nil
 }

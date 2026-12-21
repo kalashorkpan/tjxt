@@ -3,6 +3,7 @@ package courseservicelogic
 import (
 	"context"
 
+	"tianji/app/course/model"
 	"tianji/app/course/rpc/course"
 	"tianji/app/course/rpc/internal/svc"
 
@@ -23,9 +24,14 @@ func NewGetSearchInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Get
 	}
 }
 
-// 查询课程搜索信息
+// 查询课程搜索信息（对齐 Java CourseInfoController.getSearchInfo）。
 func (l *GetSearchInfoLogic) GetSearchInfo(in *course.GetSearchInfoReq) (*course.GetSearchInfoResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &course.GetSearchInfoResp{}, nil
+	c, err := l.svcCtx.CourseModel.FindOne(l.ctx, in.GetId())
+	if err != nil {
+		if err == model.ErrNotFound {
+			return &course.GetSearchInfoResp{}, nil
+		}
+		return nil, err
+	}
+	return &course.GetSearchInfoResp{Id: c.Id, Name: c.Name}, nil
 }

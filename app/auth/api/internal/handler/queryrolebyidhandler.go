@@ -13,8 +13,9 @@ import (
 
 func queryRoleByIdHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewQueryRoleByIdLogic(r.Context(), svcCtx)
-		resp, err := l.QueryRoleById()
+		resp, err := l.QueryRoleById(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

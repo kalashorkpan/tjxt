@@ -13,8 +13,9 @@ import (
 
 func getMenuByIdHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewGetMenuByIdLogic(r.Context(), svcCtx)
-		resp, err := l.GetMenuById()
+		resp, err := l.GetMenuById(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

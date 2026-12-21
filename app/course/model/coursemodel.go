@@ -2,6 +2,7 @@ package model
 
 import (
 	"context"
+	"fmt"
 	"strings"
 
 	"github.com/zeromicro/go-zero/core/stores/cache"
@@ -19,6 +20,12 @@ type (
 		FindCategoryIdListWithCourse(ctx context.Context) ([]int64, error)
 		// FindByIds 按 id 列表查询课程
 		FindByIds(ctx context.Context, ids []int64) ([]*Course, error)
+		// FindByPage 分页查询课程（可选 name/category/status 过滤）
+		FindByPage(ctx context.Context, pageNo, pageSize int, name string, category int64, status int) ([]*Course, error)
+		// CountByCondition 按条件统计课程数
+		CountByCondition(ctx context.Context, name string, category int64, status int) (int64, error)
+		// FindIdsByName 按课程名称模糊查询 id 列表
+		FindIdsByName(ctx context.Context, name string) ([]int64, error)
 	}
 
 	customCourseModel struct {
@@ -67,4 +74,69 @@ func (m *customCourseModel) FindByIds(ctx context.Context, ids []int64) ([]*Cour
 		return nil, err
 	}
 	return resp, nil
+}
+
+// buildCourseCondition 构造课程查询的 where 条件与参数。
+func buildCourseCondition(name string, category int64, status int) (string, []any) {
+	where := " where `deleted` = 0"
+	args := make([]any, 0, 3)
+	if name != "" {
+		where += " and `name` like ?"
+		args = append(args, "%"+name+"%")
+	}
+	if category > 0 {
+		where += " and `first_cate_id` = ?"
+		args = append(args, category)
+	}
+	if status > 0 {
+		where += " and `status` = ?"
+		args = append(args, status)
+	}
+	return where, args
+}
+
+// FindByPage 分页查询课程。
+func (m *customCourseModel) FindByPage(ctx context.Context, pageNo, pageSize int, name string, category int64, status int) ([]*Course, error) {
+	if pageNo < 1 {
+		pageNo = 1
+	}
+	if pageSize < 1 {
+		pageSize = 10
+	}
+	where, args := buildCourseCondition(name, category, status)
+	query := fmt.Sprintf("select %s from %s%s order by `id` desc limit ?,?", courseRows, m.table, where)
+	args = append(args, (pageNo-1)*pageSize, pageSize)
+	var resp []*Course
+	if err := m.QueryRowsNoCacheCtx(ctx, &resp, query, args...); err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+// CountByCondition 按条件统计课程数。
+func (m *customCourseModel) CountByCondition(ctx context.Context, name string, category int64, status int) (int64, error) {
+	where, args := buildCourseCondition(name, category, status)
+	query := fmt.Sprintf("select count(*) from %s%s", m.table, where)
+	var total int64
+	if err := m.QueryRowNoCacheCtx(ctx, &total, query, args...); err != nil {
+		return 0, err
+	}
+	return total, nil
+}
+
+// FindIdsByName 按课程名称模糊查询 id 列表。
+func (m *customCourseModel) FindIdsByName(ctx context.Context, name string) ([]int64, error) {
+	var ids []int64
+	var err error
+	if name == "" {
+		query := fmt.Sprintf("select `id` from %s where `deleted` = 0 order by `id` desc", m.table)
+		err = m.QueryRowsNoCacheCtx(ctx, &ids, query)
+	} else {
+		query := fmt.Sprintf("select `id` from %s where `deleted` = 0 and `name` like ? order by `id` desc", m.table)
+		err = m.QueryRowsNoCacheCtx(ctx, &ids, query, "%"+name+"%")
+	}
+	if err != nil {
+		return nil, err
+	}
+	return ids, nil
 }

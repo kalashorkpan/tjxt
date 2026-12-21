@@ -13,6 +13,7 @@ type ServiceContext struct {
 	CategoryModel        model.CategoryModel
 	CourseCatalogueModel model.CourseCatalogueModel
 	CourseTeacherModel   model.CourseTeacherModel
+	CourseSubjectModel   model.CourseSubjectModel
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -23,5 +24,6 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		CategoryModel:        model.NewCategoryModel(conn, c.Cache),
 		CourseCatalogueModel: model.NewCourseCatalogueModel(conn, c.Cache),
 		CourseTeacherModel:   model.NewCourseTeacherModel(conn, c.Cache),
+		CourseSubjectModel:   model.NewCourseSubjectModel(conn, c.Cache),
 	}
 }

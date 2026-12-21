@@ -8,6 +8,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/learning/api/internal/svc"
+	"tianji/pkg/errcode"
 )
 
 type HiddenQuestionLogic struct {
@@ -24,8 +25,10 @@ func NewHiddenQuestionLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Hi
 	}
 }
 
-func (l *HiddenQuestionLogic) HiddenQuestion() error {
-	// todo: add your logic here and delete this line
-
+// HiddenQuestion 设置问题隐藏状态。
+func (l *HiddenQuestionLogic) HiddenQuestion(id int64, hidden bool) error {
+	if err := l.svcCtx.InteractionQuestionModel.UpdateHidden(l.ctx, id, hidden); err != nil {
+		return errcode.ErrDbUpdate
+	}
 	return nil
 }

@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/auth/api/internal/svc"
 	"tianji/app/auth/api/internal/types"
+	"tianji/app/auth/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,14 @@ func NewQueryRoleByIdLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Que
 	}
 }
 
-func (l *QueryRoleByIdLogic) QueryRoleById() (resp *types.RoleDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *QueryRoleByIdLogic) QueryRoleById(id int64) (resp *types.RoleDTO, err error) {
+	role, err := l.svcCtx.RoleModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, notFoundErr()
+		}
+		return nil, err
+	}
+	dto := roleToDTO(role)
+	return &dto, nil
 }

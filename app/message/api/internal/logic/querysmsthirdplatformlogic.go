@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/message/api/internal/svc"
 	"tianji/app/message/api/internal/types"
+	"tianji/app/message/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,13 @@ func NewQuerySmsThirdPlatformLogic(ctx context.Context, svcCtx *svc.ServiceConte
 	}
 }
 
-func (l *QuerySmsThirdPlatformLogic) QuerySmsThirdPlatform() (resp *types.SmsThirdPlatformDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *QuerySmsThirdPlatformLogic) QuerySmsThirdPlatform(id int64) (resp *types.SmsThirdPlatformDTO, err error) {
+	p, err := l.svcCtx.SmsThirdPlatformModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, notFoundErr()
+		}
+		return nil, err
+	}
+	return &types.SmsThirdPlatformDTO{Id: p.Id, Name: p.Name}, nil
 }

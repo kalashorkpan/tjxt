@@ -13,8 +13,9 @@ import (
 
 func getSubjectHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		courseId := pathInt64(r, "id")
 		l := logic.NewGetSubjectLogic(r.Context(), svcCtx)
-		resp, err := l.GetSubject()
+		resp, err := l.GetSubject(courseId)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

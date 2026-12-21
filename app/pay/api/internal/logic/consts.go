@@ -21,6 +21,30 @@ const (
 	PayResultSuccess = 3 // 支付成功
 )
 
+// 退款单状态（对齐 Java RefundStatus）
+const (
+	RefundStatusNotCommit = 0 // 未提交
+	RefundStatusRunning   = 1 // 退款中
+	RefundStatusFailed    = 2 // 退款失败
+	RefundStatusSuccess   = 3 // 退款成功
+)
+
+// byteOf bool 转 byte（对齐 is_split bit 字段）。
+func byteOf(b bool) byte {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+// mockRefundChannel 根据支付渠道返回 Mock 退款渠道（原路退回）。
+func mockRefundChannel(payChannelCode string) string {
+	if payChannelCode == "aliPay" {
+		return "ALIPAYACCOUNT"
+	}
+	return "ORIGINAL"
+}
+
 // errcodeNew 创建业务错误。
 func errcodeNew(msg string) error {
 	return errcode.New(msg)

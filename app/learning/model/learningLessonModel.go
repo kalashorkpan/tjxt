@@ -16,6 +16,8 @@ type (
 		learningLessonModel
 		// FindByUserAndCourseId 按用户 id + 课程 id 查询课表
 		FindByUserAndCourseId(ctx context.Context, userId, courseId int64) (*LearningLesson, error)
+		// FindByCourseId 按课程 id 查询课表（取第一条）
+		FindByCourseId(ctx context.Context, courseId int64) (*LearningLesson, error)
 		// FindMyLessonsPage 分页查询我的课表，按 latest_learn_time 降序
 		FindMyLessonsPage(ctx context.Context, userId int64, pageNo, pageSize int) ([]*LearningLesson, int64, error)
 		// FindMyCurrentLesson 查询正在学习的课程（status=1），按 latest_learn_time 降序取第一条
@@ -56,6 +58,21 @@ func (m *customLearningLessonModel) FindByUserAndCourseId(ctx context.Context, u
 		" where `user_id` = ? and `course_id` = ? limit 1"
 	var resp LearningLesson
 	err := m.QueryRowNoCacheCtx(ctx, &resp, query, userId, courseId)
+	if err == sqlx.ErrNotFound {
+		return nil, ErrNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
+// FindByCourseId 按课程 id 查询课表（取第一条）。
+func (m *customLearningLessonModel) FindByCourseId(ctx context.Context, courseId int64) (*LearningLesson, error) {
+	query := "select " + learningLessonRows + " from " + m.table +
+		" where `course_id` = ? limit 1"
+	var resp LearningLesson
+	err := m.QueryRowNoCacheCtx(ctx, &resp, query, courseId)
 	if err == sqlx.ErrNotFound {
 		return nil, ErrNotFound
 	}

@@ -8,6 +8,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/auth/api/internal/svc"
+	"tianji/pkg/errcode"
 )
 
 type DeleteRoleMenusLogic struct {
@@ -24,8 +25,9 @@ func NewDeleteRoleMenusLogic(ctx context.Context, svcCtx *svc.ServiceContext) *D
 	}
 }
 
-func (l *DeleteRoleMenusLogic) DeleteRoleMenus() error {
-	// todo: add your logic here and delete this line
-
+func (l *DeleteRoleMenusLogic) DeleteRoleMenus(roleId int64) error {
+	if err := l.svcCtx.RoleMenuModel.DeleteByRole(l.ctx, roleId); err != nil {
+		return errcode.ErrDbDelete
+	}
 	return nil
 }

@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/course/api/internal/svc"
 	"tianji/app/course/api/internal/types"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,10 @@ func NewQueryCourseAndCatalogByIdLogic(ctx context.Context, svcCtx *svc.ServiceC
 	}
 }
 
-func (l *QueryCourseAndCatalogByIdLogic) QueryCourseAndCatalogById() (resp *types.CourseAndSectionVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *QueryCourseAndCatalogByIdLogic) QueryCourseAndCatalogById(id int64) (resp *types.CourseAndSectionVO, err error) {
+	course, err := l.svcCtx.CourseModel.FindOne(l.ctx, id)
+	if err != nil {
+		return nil, errcode.New("课程不存在")
+	}
+	return &types.CourseAndSectionVO{CourseId: course.Id, Name: course.Name}, nil
 }

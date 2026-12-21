@@ -13,8 +13,9 @@ import (
 
 func querySectionInfoByIdHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewQuerySectionInfoByIdLogic(r.Context(), svcCtx)
-		resp, err := l.QuerySectionInfoById()
+		resp, err := l.QuerySectionInfoById(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

@@ -7,14 +7,16 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest/pathvar"
 	"tianji/app/user/api/internal/logic"
 	"tianji/app/user/api/internal/svc"
 )
 
 func resetPasswordHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathvar.Vars(r)["id"]
 		l := logic.NewResetPasswordLogic(r.Context(), svcCtx)
-		err := l.ResetPassword()
+		err := l.ResetPassword(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

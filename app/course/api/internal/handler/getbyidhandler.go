@@ -13,8 +13,9 @@ import (
 
 func getByIdHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewGetByIdLogic(r.Context(), svcCtx)
-		resp, err := l.GetById()
+		resp, err := l.GetById(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

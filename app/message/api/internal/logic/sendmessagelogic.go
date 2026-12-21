@@ -26,8 +26,9 @@ func NewSendMessageLogic(ctx context.Context, svcCtx *svc.ServiceContext) *SendM
 	}
 }
 
+// SendMessage 发送短信。
+// 真实实现需调用第三方短信平台（阿里/腾讯云）发送接口；此处记录日志并返回成功。
 func (l *SendMessageLogic) SendMessage(req *types.SmsInfoDTO) error {
-	// todo: add your logic here and delete this line
-
+	l.Infof("send sms to %s: %s", req.Phone, req.Content)
 	return nil
 }

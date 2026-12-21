@@ -5,16 +5,19 @@ package handler
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest/pathvar"
 	"tianji/app/learning/api/internal/logic"
 	"tianji/app/learning/api/internal/svc"
 )
 
 func deleteQuestionHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id, _ := strconv.ParseInt(pathvar.Vars(r)["id"], 10, 64)
 		l := logic.NewDeleteQuestionLogic(r.Context(), svcCtx)
-		err := l.DeleteQuestion()
+		err := l.DeleteQuestion(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

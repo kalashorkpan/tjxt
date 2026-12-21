@@ -26,8 +26,23 @@ func NewGetSubjectLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetSub
 	}
 }
 
-func (l *GetSubjectLogic) GetSubject() (resp []types.CataSimpleSubjectVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *GetSubjectLogic) GetSubject(courseId int64) (resp []types.CataSimpleSubjectVO, err error) {
+	// 先取课程的所有小节 id
+	catas, err := l.svcCtx.CourseCatalogueDraftModel.ListByCourseId(l.ctx, courseId)
+	if err != nil {
+		return nil, err
+	}
+	cataIds := make([]int64, 0, len(catas))
+	for _, c := range catas {
+		cataIds = append(cataIds, c.Id)
+	}
+	rels, err := l.svcCtx.CourseCataSubjectDraftModel.ListByCataIds(l.ctx, cataIds)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.CataSimpleSubjectVO, 0, len(rels))
+	for _, r := range rels {
+		resp = append(resp, types.CataSimpleSubjectVO{CataId: r.CataId, SubjectId: r.SubjectId})
+	}
+	return resp, nil
 }

@@ -8,6 +8,8 @@ import (
 
 	"tianji/app/promotion/api/internal/svc"
 	"tianji/app/promotion/api/internal/types"
+	"tianji/app/promotion/model"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +28,18 @@ func NewBeginIssueLogic(ctx context.Context, svcCtx *svc.ServiceContext) *BeginI
 	}
 }
 
+// BeginIssue 开始发放优惠券。
 func (l *BeginIssueLogic) BeginIssue(req *types.CouponIssueFormDTO) error {
-	// todo: add your logic here and delete this line
-
+	coupon, err := l.svcCtx.CouponModel.FindOne(l.ctx, req.Id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return errcode.New("优惠券不存在")
+		}
+		return err
+	}
+	coupon.Status = CouponStatusIssued
+	if err := l.svcCtx.CouponModel.Update(l.ctx, coupon); err != nil {
+		return errcode.ErrDbUpdate
+	}
 	return nil
 }

@@ -8,6 +8,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/learning/api/internal/svc"
+	"tianji/pkg/errcode"
 )
 
 type RemoveMyNoteLogic struct {
@@ -24,8 +25,10 @@ func NewRemoveMyNoteLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Remo
 	}
 }
 
-func (l *RemoveMyNoteLogic) RemoveMyNote() error {
-	// todo: add your logic here and delete this line
-
+// RemoveMyNote 删除我的笔记。
+func (l *RemoveMyNoteLogic) RemoveMyNote(id int64) error {
+	if err := l.svcCtx.NoteModel.Delete(l.ctx, id); err != nil {
+		return errcode.ErrDbDelete
+	}
 	return nil
 }

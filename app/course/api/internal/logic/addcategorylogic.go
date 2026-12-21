@@ -5,9 +5,12 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"tianji/app/course/api/internal/svc"
 	"tianji/app/course/api/internal/types"
+	"tianji/app/course/model"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -27,7 +30,19 @@ func NewAddCategoryLogic(ctx context.Context, svcCtx *svc.ServiceContext) *AddCa
 }
 
 func (l *AddCategoryLogic) AddCategory(req *types.CategoryAddDTO) error {
-	// todo: add your logic here and delete this line
-
+	now := time.Now()
+	c := &model.Category{
+		Name:       req.Name,
+		ParentId:   req.ParentId,
+		Level:      int64(req.Level),
+		Priority:   int64(req.Order),
+		Status:     1,
+		CreateTime: now,
+		UpdateTime: now,
+		Deleted:    0,
+	}
+	if _, err := l.svcCtx.CategoryModel.Insert(l.ctx, c); err != nil {
+		return errcode.ErrDbSave
+	}
 	return nil
 }

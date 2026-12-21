@@ -5,16 +5,23 @@ package handler
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest/pathvar"
 	"tianji/app/media/api/internal/logic"
 	"tianji/app/media/api/internal/svc"
 )
 
 func getFileInfoHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id, err := strconv.ParseInt(pathvar.Vars(r)["id"], 10, 64)
+		if err != nil {
+			httpx.ErrorCtx(r.Context(), w, err)
+			return
+		}
 		l := logic.NewGetFileInfoLogic(r.Context(), svcCtx)
-		resp, err := l.GetFileInfo()
+		resp, err := l.GetFileInfo(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

@@ -26,8 +26,10 @@ func NewGetByIdLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetByIdLo
 	}
 }
 
-func (l *GetByIdLogic) GetById() (resp *types.CourseFullInfoDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *GetByIdLogic) GetById(id int64) (resp *types.CourseFullInfoDTO, err error) {
+	course, err := l.svcCtx.CourseModel.FindOne(l.ctx, id)
+	if err != nil {
+		return nil, notFoundErr("课程不存在")
+	}
+	return &types.CourseFullInfoDTO{Id: course.Id, Name: course.Name}, nil
 }

@@ -13,8 +13,9 @@ import (
 
 func listAllPrivilegesOptionsByMenuIdHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		menuId := pathInt64(r, "menuId")
 		l := logic.NewListAllPrivilegesOptionsByMenuIdLogic(r.Context(), svcCtx)
-		resp, err := l.ListAllPrivilegesOptionsByMenuId()
+		resp, err := l.ListAllPrivilegesOptionsByMenuId(menuId)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

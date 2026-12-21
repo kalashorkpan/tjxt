@@ -13,8 +13,9 @@ import (
 
 func deleteCourseHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewDeleteCourseLogic(r.Context(), svcCtx)
-		err := l.DeleteCourse()
+		err := l.DeleteCourse(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

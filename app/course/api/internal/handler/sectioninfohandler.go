@@ -13,8 +13,9 @@ import (
 
 func sectionInfoHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewSectionInfoLogic(r.Context(), svcCtx)
-		resp, err := l.SectionInfo()
+		resp, err := l.SectionInfo(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

@@ -26,8 +26,18 @@ func NewQueryQuestionByIdsLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 	}
 }
 
+// QueryQuestionByIds 根据 id 集合查询题目。
 func (l *QueryQuestionByIdsLogic) QueryQuestionByIds(req *types.IdsReq) (resp []types.QuestionDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	questions, err := l.svcCtx.QuestionModel.FindByIds(l.ctx, req.Ids)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.QuestionDTO, 0, len(questions))
+	for _, q := range questions {
+		resp = append(resp, types.QuestionDTO{
+			Id:    q.Id,
+			Score: int(q.Score),
+		})
+	}
+	return resp, nil
 }

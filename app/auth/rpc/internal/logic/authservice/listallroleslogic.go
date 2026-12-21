@@ -23,9 +23,15 @@ func NewListAllRolesLogic(ctx context.Context, svcCtx *svc.ServiceContext) *List
 	}
 }
 
-// 查询所有角色
+// 查询所有角色（对齐 Java RoleServiceImpl.listAllRoles）。
 func (l *ListAllRolesLogic) ListAllRoles(in *auth.EmptyReq) (*auth.ListAllRolesResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &auth.ListAllRolesResp{}, nil
+	roles, err := l.svcCtx.RoleModel.ListAll(l.ctx)
+	if err != nil {
+		return nil, err
+	}
+	list := make([]*auth.RoleDTO, 0, len(roles))
+	for _, r := range roles {
+		list = append(list, &auth.RoleDTO{Id: r.Id, Name: r.Name, Code: r.Code})
+	}
+	return &auth.ListAllRolesResp{Roles: list}, nil
 }

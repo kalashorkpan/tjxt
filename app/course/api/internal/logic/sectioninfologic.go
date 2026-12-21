@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/course/api/internal/svc"
 	"tianji/app/course/api/internal/types"
+	"tianji/app/course/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,13 @@ func NewSectionInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Secti
 	}
 }
 
-func (l *SectionInfoLogic) SectionInfo() (resp *types.SectionInfoDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *SectionInfoLogic) SectionInfo(id int64) (resp *types.SectionInfoDTO, err error) {
+	c, err := l.svcCtx.CourseCatalogueModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, notFoundErr("目录不存在")
+		}
+		return nil, err
+	}
+	return &types.SectionInfoDTO{Id: c.Id, Name: c.Name}, nil
 }

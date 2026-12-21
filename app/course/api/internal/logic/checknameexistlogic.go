@@ -26,8 +26,10 @@ func NewCheckNameExistLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ch
 	}
 }
 
-func (l *CheckNameExistLogic) CheckNameExist() (resp *types.NameExistVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *CheckNameExistLogic) CheckNameExist(name string) (resp *types.NameExistVO, err error) {
+	ids, err := l.svcCtx.CourseModel.FindIdsByName(l.ctx, name)
+	if err != nil {
+		return nil, err
+	}
+	return &types.NameExistVO{Exist: len(ids) > 0}, nil
 }

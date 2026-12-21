@@ -7,14 +7,16 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest/pathvar"
 	"tianji/app/exam/api/internal/logic"
 	"tianji/app/exam/api/internal/svc"
 )
 
 func deleteQuestionByIdHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathvar.Vars(r)["id"]
 		l := logic.NewDeleteQuestionByIdLogic(r.Context(), svcCtx)
-		err := l.DeleteQuestionById()
+		err := l.DeleteQuestionById(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

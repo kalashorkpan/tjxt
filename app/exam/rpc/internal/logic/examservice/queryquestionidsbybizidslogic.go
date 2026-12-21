@@ -23,9 +23,22 @@ func NewQueryQuestionIdsByBizIdsLogic(ctx context.Context, svcCtx *svc.ServiceCo
 	}
 }
 
-// 根据业务id集合查询题目
+// 根据业务id集合查询题目（对齐 Java QuestionBizServiceImpl.queryQuestionIdsByBizIds）。
 func (l *QueryQuestionIdsByBizIdsLogic) QueryQuestionIdsByBizIds(in *exam.QueryQuestionIdsByBizIdsReq) (*exam.QueryQuestionIdsByBizIdsResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &exam.QueryQuestionIdsByBizIdsResp{}, nil
+	relations, err := l.svcCtx.QuestionBizModel.FindByBizIds(l.ctx, in.GetBizIds())
+	if err != nil {
+		return nil, err
+	}
+	list := make([]*exam.QuestionBiz, 0, len(relations))
+	for _, r := range relations {
+		item := &exam.QuestionBiz{}
+		if r.BizId.Valid {
+			item.BizId = r.BizId.Int64
+		}
+		if r.QuestionId.Valid {
+			item.QuestionId = r.QuestionId.Int64
+		}
+		list = append(list, item)
+	}
+	return &exam.QueryQuestionIdsByBizIdsResp{List: list}, nil
 }

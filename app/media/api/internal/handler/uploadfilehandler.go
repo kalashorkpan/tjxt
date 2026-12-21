@@ -14,7 +14,7 @@ import (
 func uploadFileHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		l := logic.NewUploadFileLogic(r.Context(), svcCtx)
-		resp, err := l.UploadFile()
+		resp, err := l.UploadFile(r)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

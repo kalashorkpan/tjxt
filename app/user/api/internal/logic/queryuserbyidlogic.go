@@ -5,9 +5,12 @@ package logic
 
 import (
 	"context"
+	"strconv"
 
 	"tianji/app/user/api/internal/svc"
 	"tianji/app/user/api/internal/types"
+	"tianji/app/user/model"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +29,24 @@ func NewQueryUserByIdLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Que
 	}
 }
 
-func (l *QueryUserByIdLogic) QueryUserById() (resp *types.UserDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+// QueryUserById 查询单个用户。
+func (l *QueryUserByIdLogic) QueryUserById(idStr string) (resp *types.UserDTO, err error) {
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		return nil, errcode.ErrParamIllegal
+	}
+	u, err := l.svcCtx.UserModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, errcode.ErrUserNotExists
+		}
+		return nil, err
+	}
+	return &types.UserDTO{
+		Id:        u.Id,
+		Username:  u.Username,
+		CellPhone: u.CellPhone,
+		Status:    int(u.Status),
+		Type:      int(u.Type),
+	}, nil
 }

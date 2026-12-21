@@ -13,8 +13,9 @@ import (
 
 func getCategoryHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewGetCategoryLogic(r.Context(), svcCtx)
-		resp, err := l.GetCategory()
+		resp, err := l.GetCategory(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

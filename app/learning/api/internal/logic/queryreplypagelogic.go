@@ -27,7 +27,27 @@ func NewQueryReplyPageLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Qu
 }
 
 func (l *QueryReplyPageLogic) QueryReplyPage(req *types.ReplyPageQuery) (resp *types.ReplyPageDTO, err error) {
-	// todo: add your logic here and delete this line
+	pageNo, pageSize := int64(req.PageNo), int64(req.PageSize)
+	if pageNo < 1 {
+		pageNo = 1
+	}
+	if pageSize < 1 {
+		pageSize = 10
+	}
+	offset := (pageNo - 1) * pageSize
 
-	return
+	total, err := l.svcCtx.InteractionReplyModel.CountByQuestion(l.ctx, req.QuestionId)
+	if err != nil {
+		return nil, err
+	}
+	list, err := l.svcCtx.InteractionReplyModel.FindByQuestionPage(l.ctx, req.QuestionId, offset, pageSize)
+	if err != nil {
+		return nil, err
+	}
+
+	vos := make([]types.ReplyVO, 0, len(list))
+	for _, r := range list {
+		vos = append(vos, types.ReplyVO{Id: r.Id, Content: r.Content, QuestionId: r.QuestionId, UserId: r.UserId})
+	}
+	return &types.ReplyPageDTO{Total: total, Pages: pages(total, pageSize), List: vos}, nil
 }

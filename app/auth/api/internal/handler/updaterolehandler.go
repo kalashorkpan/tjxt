@@ -20,6 +20,7 @@ func updateRoleHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 
+		req.Id = pathInt64(r, "id")
 		l := logic.NewUpdateRoleLogic(r.Context(), svcCtx)
 		err := l.UpdateRole(&req)
 		if err != nil {

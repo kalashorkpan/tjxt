@@ -5,9 +5,12 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/auth/api/internal/svc"
+	"tianji/app/auth/model"
+	"tianji/pkg/errcode"
 )
 
 type DeleteMenuLogic struct {
@@ -24,8 +27,18 @@ func NewDeleteMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Delete
 	}
 }
 
-func (l *DeleteMenuLogic) DeleteMenu() error {
-	// todo: add your logic here and delete this line
-
+func (l *DeleteMenuLogic) DeleteMenu(id int64) error {
+	menu, err := l.svcCtx.MenuModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil
+		}
+		return err
+	}
+	menu.Deleted = 1
+	menu.UpdateTime = time.Now()
+	if err := l.svcCtx.MenuModel.Update(l.ctx, menu); err != nil {
+		return errcode.ErrDbUpdate
+	}
 	return nil
 }

@@ -25,7 +25,7 @@ func NewLogoutLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LogoutLogi
 }
 
 func (l *LogoutLogic) Logout() error {
-	// todo: add your logic here and delete this line
-
+	// JWT 为无状态令牌，服务端不保存会话；退出登录由客户端删除本地 token 即可。
+	// 如需服务端强制失效，可在此将 token 加入 Redis 黑名单。
 	return nil
 }

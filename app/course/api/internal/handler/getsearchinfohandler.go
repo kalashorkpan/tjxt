@@ -13,8 +13,9 @@ import (
 
 func getSearchInfoHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewGetSearchInfoLogic(r.Context(), svcCtx)
-		resp, err := l.GetSearchInfo()
+		resp, err := l.GetSearchInfo(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

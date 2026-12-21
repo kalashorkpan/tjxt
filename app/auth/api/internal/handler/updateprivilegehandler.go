@@ -20,6 +20,7 @@ func updatePrivilegeHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 
+		req.Id = pathInt64(r, "id")
 		l := logic.NewUpdatePrivilegeLogic(r.Context(), svcCtx)
 		resp, err := l.UpdatePrivilege(&req)
 		if err != nil {

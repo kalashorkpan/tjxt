@@ -26,8 +26,15 @@ func NewCountSubjectNumOfTeacherLogic(ctx context.Context, svcCtx *svc.ServiceCo
 	}
 }
 
+// CountSubjectNumOfTeacher 统计各教师题目数。
 func (l *CountSubjectNumOfTeacherLogic) CountSubjectNumOfTeacher() (resp *types.ScoreMap, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	cntMap, err := l.svcCtx.QuestionModel.CountByCreaters(l.ctx)
+	if err != nil {
+		return nil, err
+	}
+	m := make(map[int64]int, len(cntMap))
+	for k, v := range cntMap {
+		m[k] = int(v)
+	}
+	return &types.ScoreMap{Map: m}, nil
 }

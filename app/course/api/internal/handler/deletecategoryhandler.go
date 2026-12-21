@@ -13,8 +13,9 @@ import (
 
 func deleteCategoryHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewDeleteCategoryLogic(r.Context(), svcCtx)
-		err := l.DeleteCategory()
+		err := l.DeleteCategory(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

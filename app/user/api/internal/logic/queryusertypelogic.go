@@ -5,9 +5,13 @@ package logic
 
 import (
 	"context"
+	"strconv"
+
+	"tianji/app/user/api/internal/svc"
+	"tianji/app/user/model"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
-	"tianji/app/user/api/internal/svc"
 )
 
 type QueryUserTypeLogic struct {
@@ -24,8 +28,18 @@ func NewQueryUserTypeLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Que
 	}
 }
 
-func (l *QueryUserTypeLogic) QueryUserType() (resp int, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+// QueryUserType 查询用户类型。
+func (l *QueryUserTypeLogic) QueryUserType(idStr string) (resp int, err error) {
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		return 0, errcode.ErrParamIllegal
+	}
+	u, err := l.svcCtx.UserModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return 0, errcode.ErrUserNotExists
+		}
+		return 0, err
+	}
+	return int(u.Type), nil
 }

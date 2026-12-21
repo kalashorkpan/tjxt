@@ -6,8 +6,10 @@ package logic
 import (
 	"context"
 
-	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/exam/api/internal/svc"
+	"tianji/app/exam/model"
+
+	"github.com/zeromicro/go-zero/core/logx"
 )
 
 type CheckNameValidLogic struct {
@@ -24,8 +26,14 @@ func NewCheckNameValidLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ch
 	}
 }
 
-func (l *CheckNameValidLogic) CheckNameValid() (resp bool, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+// CheckNameValid 校验题干名称是否可用（不存在则为可用 true）。
+func (l *CheckNameValidLogic) CheckNameValid(name string) (resp bool, err error) {
+	_, err = l.svcCtx.QuestionModel.FindByName(l.ctx, name)
+	if err == model.ErrNotFound {
+		return true, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return false, nil
 }

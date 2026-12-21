@@ -23,9 +23,15 @@ func NewQueryQuestionScoresLogic(ctx context.Context, svcCtx *svc.ServiceContext
 	}
 }
 
-// 查询题目分数
+// 查询题目分数（对齐 Java QuestionServiceImpl.queryQuestionScores）。
 func (l *QueryQuestionScoresLogic) QueryQuestionScores(in *exam.QueryQuestionScoresReq) (*exam.QueryQuestionScoresResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &exam.QueryQuestionScoresResp{}, nil
+	scores, err := l.svcCtx.QuestionModel.FindScoresByIds(l.ctx, in.GetIds())
+	if err != nil {
+		return nil, err
+	}
+	resp := make(map[int64]int32, len(scores))
+	for id, s := range scores {
+		resp[id] = int32(s)
+	}
+	return &exam.QueryQuestionScoresResp{Scores: resp}, nil
 }

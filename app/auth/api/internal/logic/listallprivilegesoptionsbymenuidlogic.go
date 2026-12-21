@@ -26,8 +26,10 @@ func NewListAllPrivilegesOptionsByMenuIdLogic(ctx context.Context, svcCtx *svc.S
 	}
 }
 
-func (l *ListAllPrivilegesOptionsByMenuIdLogic) ListAllPrivilegesOptionsByMenuId() (resp []types.PrivilegeOptionVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *ListAllPrivilegesOptionsByMenuIdLogic) ListAllPrivilegesOptionsByMenuId(menuId int64) (resp []types.PrivilegeOptionVO, err error) {
+	list, err := l.svcCtx.PrivilegeModel.FindByMenuId(l.ctx, menuId)
+	if err != nil {
+		return nil, err
+	}
+	return privilegeToVOs(list), nil
 }

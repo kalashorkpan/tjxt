@@ -5,9 +5,13 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"tianji/app/auth/api/internal/svc"
 	"tianji/app/auth/api/internal/types"
+	"tianji/app/auth/model"
+	"tianji/pkg/errcode"
+	"tianji/pkg/snowflake"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -27,7 +31,19 @@ func NewSaveMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *SaveMenu
 }
 
 func (l *SaveMenuLogic) SaveMenu(req *types.MenuDTO) error {
-	// todo: add your logic here and delete this line
-
+	now := time.Now()
+	menu := &model.Menu{
+		Id:          snowflake.Next(),
+		ParentId:    req.ParentId,
+		HasChildren: int64(req.Type),
+		Label:       req.Name,
+		Priority:    int64(req.Order),
+		CreateTime:  now,
+		UpdateTime:  now,
+		Deleted:     0,
+	}
+	if _, err := l.svcCtx.MenuModel.Insert(l.ctx, menu); err != nil {
+		return errcode.ErrDbSave
+	}
 	return nil
 }

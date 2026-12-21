@@ -3,6 +3,7 @@ package userservicelogic
 import (
 	"context"
 
+	"tianji/app/user/model"
 	"tianji/app/user/rpc/internal/svc"
 	"tianji/app/user/rpc/user"
 
@@ -23,9 +24,14 @@ func NewExchangeUserIdWithPhoneLogic(ctx context.Context, svcCtx *svc.ServiceCon
 	}
 }
 
-// 根据手机号查询用户id
+// 根据手机号查询用户id（对齐 Java UserServiceImpl.exchangeUserIdWithPhone）。
 func (l *ExchangeUserIdWithPhoneLogic) ExchangeUserIdWithPhone(in *user.ExchangeUserIdWithPhoneReq) (*user.ExchangeUserIdWithPhoneResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &user.ExchangeUserIdWithPhoneResp{}, nil
+	u, err := l.svcCtx.UserModel.FindOneByCellPhone(l.ctx, in.GetPhone())
+	if err != nil {
+		if err == model.ErrNotFound {
+			return &user.ExchangeUserIdWithPhoneResp{}, nil
+		}
+		return nil, err
+	}
+	return &user.ExchangeUserIdWithPhoneResp{Id: u.Id}, nil
 }

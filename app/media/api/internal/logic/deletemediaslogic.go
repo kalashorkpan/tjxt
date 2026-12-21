@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/media/api/internal/svc"
 	"tianji/app/media/api/internal/types"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,13 @@ func NewDeleteMediasLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Dele
 	}
 }
 
+// DeleteMedias 批量删除媒体（逻辑删除）。
 func (l *DeleteMediasLogic) DeleteMedias(req *types.MediaIdsDTO) error {
-	// todo: add your logic here and delete this line
-
+	if len(req.MediaIds) == 0 {
+		return errcode.ErrParamIllegal
+	}
+	if err := l.svcCtx.MediaModel.DeleteByIds(l.ctx, req.MediaIds); err != nil {
+		return errcode.ErrDbDelete
+	}
 	return nil
 }

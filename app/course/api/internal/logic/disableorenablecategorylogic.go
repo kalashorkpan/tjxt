@@ -5,9 +5,11 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"tianji/app/course/api/internal/svc"
 	"tianji/app/course/api/internal/types"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -27,7 +29,14 @@ func NewDisableOrEnableCategoryLogic(ctx context.Context, svcCtx *svc.ServiceCon
 }
 
 func (l *DisableOrEnableCategoryLogic) DisableOrEnableCategory(req *types.CategoryDisableOrEnableDTO) error {
-	// todo: add your logic here and delete this line
-
+	c, err := l.svcCtx.CategoryModel.FindOne(l.ctx, req.Id)
+	if err != nil {
+		return err
+	}
+	c.Status = int64(req.Status)
+	c.UpdateTime = time.Now()
+	if err := l.svcCtx.CategoryModel.Update(l.ctx, c); err != nil {
+		return errcode.ErrDbUpdate
+	}
 	return nil
 }

@@ -8,6 +8,8 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/learning/api/internal/svc"
+	"tianji/pkg/authctx"
+	"tianji/pkg/errcode"
 )
 
 type RemoveGatherNoteLogic struct {
@@ -24,8 +26,10 @@ func NewRemoveGatherNoteLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 	}
 }
 
-func (l *RemoveGatherNoteLogic) RemoveGatherNote() error {
-	// todo: add your logic here and delete this line
-
+// RemoveGatherNote 取消采集笔记。
+func (l *RemoveGatherNoteLogic) RemoveGatherNote(noteId int64) error {
+	if err := l.svcCtx.NoteUserModel.DeleteByNoteAndUser(l.ctx, noteId, authctx.UserID(l.ctx)); err != nil {
+		return errcode.ErrDbDelete
+	}
 	return nil
 }

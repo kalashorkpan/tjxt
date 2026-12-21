@@ -13,8 +13,10 @@ import (
 
 func bindRoleMenusHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		roleId := pathInt64(r, "roleId")
+		menuIds := parseIdList(r)
 		l := logic.NewBindRoleMenusLogic(r.Context(), svcCtx)
-		err := l.BindRoleMenus()
+		err := l.BindRoleMenus(roleId, menuIds)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

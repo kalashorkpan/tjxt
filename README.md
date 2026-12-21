@@ -132,8 +132,8 @@ make gen-model DDL=app/user/model/user.sql DIR=app/user/model
 - [x] 9 个服务 zRPC proto + 生成（Feign 契约转换）
 - [x] 阶段1 P0 主链路（注册登录/课程查询/搜索推荐/学习进度）
 - [x] Nginx 网关（前缀路由 + StripPrefix，端口分配）
-- [ ] model 生成（待 DDL 上传）
-- [ ] logic 层业务实现（按模块推进）
+- [x] model 生成（13 服务 DDL + 自定义查询方法）
+- [x] logic 层业务实现（13 服务 174 个 logic，空壳清零，全量编译通过）
 - [ ] DTM 事务接入（trade/pay）
 - [ ] Asynq 定时任务
 - [ ] 部署编排

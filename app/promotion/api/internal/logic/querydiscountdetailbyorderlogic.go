@@ -26,8 +26,28 @@ func NewQueryDiscountDetailByOrderLogic(ctx context.Context, svcCtx *svc.Service
 	}
 }
 
+// QueryDiscountDetailByOrder 查询订单指定优惠券的优惠明细（简化：返回总优惠）。
 func (l *QueryDiscountDetailByOrderLogic) QueryDiscountDetailByOrder(req *types.OrderCouponDTO) (resp *types.CouponDiscountDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	if len(req.CouponIds) == 0 {
+		return &types.CouponDiscountDTO{}, nil
+	}
+	coupons, err := l.svcCtx.UserCouponModel.QueryCouponByUserCouponIds(l.ctx, req.CouponIds, UserCouponStatusUsed)
+	if err != nil {
+		return nil, err
+	}
+	var total int64
+	for _, c := range coupons {
+		d := getDiscount(c.DiscountType)
+		if d != nil {
+			total += d.CalculateDiscount(c.ThresholdAmount+c.DiscountValue, c)
+		}
+	}
+	firstId := int64(0)
+	if len(coupons) > 0 {
+		firstId = coupons[0].UserCouponId
+	}
+	return &types.CouponDiscountDTO{
+		UserCouponId:   firstId,
+		DiscountAmount: int(total),
+	}, nil
 }

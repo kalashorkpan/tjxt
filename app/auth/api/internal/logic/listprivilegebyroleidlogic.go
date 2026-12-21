@@ -26,8 +26,17 @@ func NewListPrivilegeByRoleIdLogic(ctx context.Context, svcCtx *svc.ServiceConte
 	}
 }
 
-func (l *ListPrivilegeByRoleIdLogic) ListPrivilegeByRoleId() (resp []types.PrivilegeOptionVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *ListPrivilegeByRoleIdLogic) ListPrivilegeByRoleId(roleId, menuId int64) (resp []types.PrivilegeOptionVO, err error) {
+	// 查询角色绑定的权限，再按 menuId 过滤
+	list, err := l.svcCtx.PrivilegeModel.FindByRoleId(l.ctx, roleId)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.PrivilegeOptionVO, 0, len(list))
+	for _, p := range list {
+		if p.MenuId.Int64 == menuId {
+			resp = append(resp, privilegeToVO(p))
+		}
+	}
+	return resp, nil
 }

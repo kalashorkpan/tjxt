@@ -8,6 +8,10 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/learning/api/internal/svc"
+	"tianji/app/learning/model"
+	"tianji/pkg/authctx"
+	"tianji/pkg/errcode"
+	"tianji/pkg/snowflake"
 )
 
 type GatherNoteLogic struct {
@@ -24,8 +28,21 @@ func NewGatherNoteLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Gather
 	}
 }
 
-func (l *GatherNoteLogic) GatherNote() error {
-	// todo: add your logic here and delete this line
-
+// GatherNote 采集他人笔记（在 note_user 建立引用关系）。
+func (l *GatherNoteLogic) GatherNote(noteId int64) error {
+	userId := authctx.UserID(l.ctx)
+	// 判断是否已采集
+	if _, err := l.svcCtx.NoteUserModel.FindByNoteAndUser(l.ctx, noteId, userId); err == nil {
+		return errcode.New("笔记已采集")
+	}
+	nu := &model.NoteUser{
+		Id:         snowflake.Next(),
+		NoteId:     noteId,
+		UserId:     userId,
+		IsGathered: 1,
+	}
+	if _, err := l.svcCtx.NoteUserModel.Insert(l.ctx, nu); err != nil {
+		return errcode.ErrDbSave
+	}
 	return nil
 }

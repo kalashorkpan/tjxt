@@ -27,7 +27,9 @@ func NewAllOfOneLevelLogic(ctx context.Context, svcCtx *svc.ServiceContext) *All
 }
 
 func (l *AllOfOneLevelLogic) AllOfOneLevel() (resp []types.CategoryVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	list, err := l.svcCtx.CategoryModel.ListByLevel(l.ctx, 1)
+	if err != nil {
+		return nil, err
+	}
+	return categoryToVOs(list), nil
 }

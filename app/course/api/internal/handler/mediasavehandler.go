@@ -20,8 +20,9 @@ func mediaSaveHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 
+		courseId := pathInt64(r, "id")
 		l := logic.NewMediaSaveLogic(r.Context(), svcCtx)
-		err := l.MediaSave(&req)
+		err := l.MediaSave(courseId, &req)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

@@ -26,8 +26,10 @@ func NewListMenusByParentLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 	}
 }
 
-func (l *ListMenusByParentLogic) ListMenusByParent() (resp []types.MenuOptionVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *ListMenusByParentLogic) ListMenusByParent(pid int64) (resp []types.MenuOptionVO, err error) {
+	menus, err := l.svcCtx.MenuModel.FindByParent(l.ctx, pid)
+	if err != nil {
+		return nil, err
+	}
+	return menuToVOs(menus), nil
 }

@@ -13,8 +13,9 @@ import (
 
 func checkNameExistHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		name := r.URL.Query().Get("name")
 		l := logic.NewCheckNameExistLogic(r.Context(), svcCtx)
-		resp, err := l.CheckNameExist()
+		resp, err := l.CheckNameExist(name)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

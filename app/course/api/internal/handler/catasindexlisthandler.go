@@ -13,8 +13,9 @@ import (
 
 func catasIndexListHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		courseId := pathInt64(r, "id")
 		l := logic.NewCatasIndexListLogic(r.Context(), svcCtx)
-		resp, err := l.CatasIndexList()
+		resp, err := l.CatasIndexList(courseId)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

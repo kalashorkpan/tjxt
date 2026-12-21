@@ -26,8 +26,14 @@ func NewCatasIndexListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ca
 	}
 }
 
-func (l *CatasIndexListLogic) CatasIndexList() (resp []types.CataSimpleInfoVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *CatasIndexListLogic) CatasIndexList(courseId int64) (resp []types.CataSimpleInfoVO, err error) {
+	list, err := l.svcCtx.CourseCatalogueDraftModel.ListByCourseId(l.ctx, courseId)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.CataSimpleInfoVO, 0, len(list))
+	for _, c := range list {
+		resp = append(resp, types.CataSimpleInfoVO{Id: c.Id, Name: c.Name})
+	}
+	return resp, nil
 }

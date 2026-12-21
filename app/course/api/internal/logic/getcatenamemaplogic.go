@@ -27,7 +27,13 @@ func NewGetCateNameMapLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 }
 
 func (l *GetCateNameMapLogic) GetCateNameMap() (resp *types.CateNameMap, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	list, err := l.svcCtx.CategoryModel.ListAllByStatus(l.ctx, 0)
+	if err != nil {
+		return nil, err
+	}
+	m := make(map[int64]string, len(list))
+	for _, c := range list {
+		m[c.Id] = c.Name
+	}
+	return &types.CateNameMap{Map: m}, nil
 }

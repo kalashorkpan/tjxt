@@ -20,8 +20,10 @@ func catasSaveHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 
+		courseId := pathInt64(r, "id")
+		step := pathInt(r, "step")
 		l := logic.NewCatasSaveLogic(r.Context(), svcCtx)
-		err := l.CatasSave(&req)
+		err := l.CatasSave(courseId, step, &req)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/auth/api/internal/svc"
 	"tianji/app/auth/api/internal/types"
+	"tianji/app/auth/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,14 @@ func NewGetMenuByIdLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMe
 	}
 }
 
-func (l *GetMenuByIdLogic) GetMenuById() (resp *types.MenuOptionVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *GetMenuByIdLogic) GetMenuById(id int64) (resp *types.MenuOptionVO, err error) {
+	menu, err := l.svcCtx.MenuModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, notFoundErr()
+		}
+		return nil, err
+	}
+	vo := menuToVO(menu)
+	return &vo, nil
 }

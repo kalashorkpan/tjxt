@@ -5,6 +5,7 @@ package logic
 
 import (
 	"context"
+	"database/sql"
 
 	"tianji/app/exam/api/internal/svc"
 	"tianji/app/exam/api/internal/types"
@@ -26,8 +27,26 @@ func NewQueryQuestionIdsByBizIdsLogic(ctx context.Context, svcCtx *svc.ServiceCo
 	}
 }
 
+// QueryQuestionIdsByBizIds 根据业务 id 集合查询题目关联。
 func (l *QueryQuestionIdsByBizIdsLogic) QueryQuestionIdsByBizIds(req *types.IdsReq) (resp []types.QuestionBizDTO, err error) {
-	// todo: add your logic here and delete this line
+	records, err := l.svcCtx.QuestionBizModel.FindByBizIds(l.ctx, req.Ids)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.QuestionBizDTO, 0, len(records))
+	for _, r := range records {
+		resp = append(resp, types.QuestionBizDTO{
+			BizId:      nullInt64(r.BizId),
+			QuestionId: nullInt64(r.QuestionId),
+		})
+	}
+	return resp, nil
+}
 
-	return
+// nullInt64 将 sql.NullInt64 转为 int64（无效返回 0）。
+func nullInt64(v sql.NullInt64) int64 {
+	if v.Valid {
+		return v.Int64
+	}
+	return 0
 }

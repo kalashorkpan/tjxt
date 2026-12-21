@@ -13,8 +13,9 @@ import (
 
 func deleteRoleHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewDeleteRoleLogic(r.Context(), svcCtx)
-		err := l.DeleteRole()
+		err := l.DeleteRole(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

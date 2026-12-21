@@ -26,8 +26,17 @@ func NewMediaUserInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Med
 	}
 }
 
-func (l *MediaUserInfoLogic) MediaUserInfo() (resp []types.MediaQuoteDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *MediaUserInfoLogic) MediaUserInfo(mediaIds []int64) (resp []types.MediaQuoteDTO, err error) {
+	if len(mediaIds) == 0 {
+		return []types.MediaQuoteDTO{}, nil
+	}
+	counts, err := l.svcCtx.CourseCatalogueModel.CountByMediaIds(l.ctx, mediaIds)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.MediaQuoteDTO, 0, len(mediaIds))
+	for _, id := range mediaIds {
+		resp = append(resp, types.MediaQuoteDTO{MediaId: id, QuoteNum: int(counts[id])})
+	}
+	return resp, nil
 }

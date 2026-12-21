@@ -23,9 +23,15 @@ func NewCountEnrollNumOfCourseLogic(ctx context.Context, svcCtx *svc.ServiceCont
 	}
 }
 
-// 统计课程报名人数
+// 统计课程报名人数（对齐 Java OrderDetailServiceImpl.countEnrollNumOfCourse）。
 func (l *CountEnrollNumOfCourseLogic) CountEnrollNumOfCourse(in *trade.CountEnrollNumOfCourseReq) (*trade.CountEnrollNumOfCourseResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &trade.CountEnrollNumOfCourseResp{}, nil
+	nums, err := l.svcCtx.OrderDetailModel.CountEnrollByCourseIds(l.ctx, in.GetCourseIds())
+	if err != nil {
+		return nil, err
+	}
+	resp := make(map[int64]int32, len(nums))
+	for id, n := range nums {
+		resp[id] = int32(n)
+	}
+	return &trade.CountEnrollNumOfCourseResp{EnrollNums: resp}, nil
 }

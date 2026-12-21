@@ -13,8 +13,9 @@ import (
 
 func exchangeUserIdWithPhoneHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		phone := r.URL.Query().Get("phone")
 		l := logic.NewExchangeUserIdWithPhoneLogic(r.Context(), svcCtx)
-		resp, err := l.ExchangeUserIdWithPhone()
+		resp, err := l.ExchangeUserIdWithPhone(phone)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

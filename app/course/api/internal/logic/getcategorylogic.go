@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/course/api/internal/svc"
 	"tianji/app/course/api/internal/types"
+	"tianji/app/course/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,13 @@ func NewGetCategoryLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetCa
 	}
 }
 
-func (l *GetCategoryLogic) GetCategory() (resp *types.CategoryInfoVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *GetCategoryLogic) GetCategory(id int64) (resp *types.CategoryInfoVO, err error) {
+	c, err := l.svcCtx.CategoryModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, notFoundErr("分类不存在")
+		}
+		return nil, err
+	}
+	return &types.CategoryInfoVO{Id: c.Id, Name: c.Name, Level: int(c.Level)}, nil
 }

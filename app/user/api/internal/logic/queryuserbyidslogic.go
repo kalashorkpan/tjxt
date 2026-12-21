@@ -26,8 +26,21 @@ func NewQueryUserByIdsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Qu
 	}
 }
 
+// QueryUserByIds 批量查询用户。
 func (l *QueryUserByIdsLogic) QueryUserByIds(req *types.IdsReq) (resp []types.UserDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	users, err := l.svcCtx.UserModel.FindByIds(l.ctx, req.Ids)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.UserDTO, 0, len(users))
+	for _, u := range users {
+		resp = append(resp, types.UserDTO{
+			Id:        u.Id,
+			Username:  u.Username,
+			CellPhone: u.CellPhone,
+			Status:    int(u.Status),
+			Type:      int(u.Type),
+		})
+	}
+	return resp, nil
 }

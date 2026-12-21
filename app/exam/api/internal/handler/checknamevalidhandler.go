@@ -13,8 +13,9 @@ import (
 
 func checkNameValidHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		name := r.URL.Query().Get("name")
 		l := logic.NewCheckNameValidLogic(r.Context(), svcCtx)
-		resp, err := l.CheckNameValid()
+		resp, err := l.CheckNameValid(name)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

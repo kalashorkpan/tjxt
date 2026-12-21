@@ -27,7 +27,13 @@ func NewQueryPointsBoardSeasonsLogic(ctx context.Context, svcCtx *svc.ServiceCon
 }
 
 func (l *QueryPointsBoardSeasonsLogic) QueryPointsBoardSeasons() (resp []types.PointsBoardSeasonVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	list, err := l.svcCtx.PointsBoardSeasonModel.ListAll(l.ctx)
+	if err != nil {
+		return nil, err
+	}
+	vos := make([]types.PointsBoardSeasonVO, 0, len(list))
+	for _, s := range list {
+		vos = append(vos, types.PointsBoardSeasonVO{Season: int(s.Id), Name: s.Name})
+	}
+	return vos, nil
 }

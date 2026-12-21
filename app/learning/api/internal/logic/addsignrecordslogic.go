@@ -5,9 +5,13 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"tianji/app/learning/api/internal/svc"
 	"tianji/app/learning/api/internal/types"
+	"tianji/app/learning/model"
+	"tianji/pkg/authctx"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +30,28 @@ func NewAddSignRecordsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ad
 	}
 }
 
+// AddSignRecords 每日签到（重复签到返回已有积分）。
 func (l *AddSignRecordsLogic) AddSignRecords() (resp *types.SignResultVO, err error) {
-	// todo: add your logic here and delete this line
+	userId := authctx.UserID(l.ctx)
+	begin := time.Now().Truncate(24 * time.Hour)
 
-	return
+	// 今日已签到则直接返回
+	cnt, err := l.svcCtx.PointsRecordModel.CountByUserAndTypeSince(l.ctx, userId, PointsTypeSign, begin)
+	if err != nil {
+		return nil, err
+	}
+	if cnt > 0 {
+		return &types.SignResultVO{Points: PointsSignReward}, nil
+	}
+
+	// 写入签到积分记录
+	r := &model.PointsRecord{
+		UserId: userId,
+		Type:   PointsTypeSign,
+		Points: PointsSignReward,
+	}
+	if _, err := l.svcCtx.PointsRecordModel.Insert(l.ctx, r); err != nil {
+		return nil, errcode.ErrDbSave
+	}
+	return &types.SignResultVO{Points: PointsSignReward}, nil
 }

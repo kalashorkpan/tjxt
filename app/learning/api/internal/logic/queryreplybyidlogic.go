@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/learning/api/internal/svc"
 	"tianji/app/learning/api/internal/types"
+	"tianji/app/learning/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,13 @@ func NewQueryReplyByIdLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Qu
 	}
 }
 
-func (l *QueryReplyByIdLogic) QueryReplyById() (resp *types.ReplyVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *QueryReplyByIdLogic) QueryReplyById(id int64) (resp *types.ReplyVO, err error) {
+	r, err := l.svcCtx.InteractionReplyModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, notFoundErr()
+		}
+		return nil, err
+	}
+	return &types.ReplyVO{Id: r.Id, Content: r.Content, QuestionId: r.QuestionId, UserId: r.UserId}, nil
 }

@@ -27,7 +27,9 @@ func NewListStaffRolesLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Li
 }
 
 func (l *ListStaffRolesLogic) ListStaffRoles() (resp []types.RoleDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	list, err := l.svcCtx.RoleModel.ListAll(l.ctx)
+	if err != nil {
+		return nil, err
+	}
+	return roleToDTOs(list), nil
 }

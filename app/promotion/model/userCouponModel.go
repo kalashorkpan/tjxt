@@ -23,6 +23,12 @@ type (
 		QueryMyCoupons(ctx context.Context, userId int64) ([]*UserCouponView, error)
 		// QueryCouponByUserCouponIds 按用户券id查询优惠券（join coupon，含状态过滤）
 		QueryCouponByUserCouponIds(ctx context.Context, userCouponIds []int64, status int64) ([]*UserCouponView, error)
+		// FindByUserPage 按用户分页查询用户券（status<=0 表示不过滤），按 id 倒序
+		FindByUserPage(ctx context.Context, userId, status int64, offset, limit int64) ([]*UserCoupon, error)
+		// CountByUser 按用户统计用户券数（status<=0 表示不过滤）
+		CountByUser(ctx context.Context, userId, status int64) (int64, error)
+		// FindByUserAndCouponId 查询用户是否已领取某优惠券
+		FindByUserAndCouponId(ctx context.Context, userId, couponId int64) ([]*UserCoupon, error)
 	}
 
 	customUserCouponModel struct {
@@ -122,6 +128,55 @@ func (m *customUserCouponModel) QueryCouponByUserCouponIds(ctx context.Context, 
 	args = append(args, status)
 	var resp []*UserCouponView
 	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+// FindByUserPage 按用户分页查询用户券（status<=0 表示不过滤），按 id 倒序。
+func (m *customUserCouponModel) FindByUserPage(ctx context.Context, userId, status int64, offset, limit int64) ([]*UserCoupon, error) {
+	var query string
+	var args []interface{}
+	if status > 0 {
+		query = fmt.Sprintf("select %s from %s where `user_id` = ? and `status` = ? and `deleted` = 0 order by `id` desc limit ?, ?", userCouponRows, m.table)
+		args = []interface{}{userId, status, offset, limit}
+	} else {
+		query = fmt.Sprintf("select %s from %s where `user_id` = ? and `deleted` = 0 order by `id` desc limit ?, ?", userCouponRows, m.table)
+		args = []interface{}{userId, offset, limit}
+	}
+	var resp []*UserCoupon
+	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+// CountByUser 按用户统计用户券数（status<=0 表示不过滤）。
+func (m *customUserCouponModel) CountByUser(ctx context.Context, userId, status int64) (int64, error) {
+	var query string
+	var args []interface{}
+	if status > 0 {
+		query = fmt.Sprintf("select count(*) from %s where `user_id` = ? and `status` = ? and `deleted` = 0", m.table)
+		args = []interface{}{userId, status}
+	} else {
+		query = fmt.Sprintf("select count(*) from %s where `user_id` = ? and `deleted` = 0", m.table)
+		args = []interface{}{userId}
+	}
+	var count int64
+	err := m.QueryRowNoCacheCtx(ctx, &count, query, args...)
+	if err != nil {
+		return 0, err
+	}
+	return count, nil
+}
+
+// FindByUserAndCouponId 查询用户是否已领取某优惠券。
+func (m *customUserCouponModel) FindByUserAndCouponId(ctx context.Context, userId, couponId int64) ([]*UserCoupon, error) {
+	query := fmt.Sprintf("select %s from %s where `user_id` = ? and `coupon_id` = ? and `deleted` = 0", userCouponRows, m.table)
+	var resp []*UserCoupon
+	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, userId, couponId)
 	if err != nil {
 		return nil, err
 	}

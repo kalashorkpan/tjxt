@@ -5,9 +5,11 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"tianji/app/auth/api/internal/svc"
 	"tianji/app/auth/api/internal/types"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -27,7 +29,20 @@ func NewUpdateMenuLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Update
 }
 
 func (l *UpdateMenuLogic) UpdateMenu(req *types.MenuDTO) error {
-	// todo: add your logic here and delete this line
-
+	if req.Id == 0 {
+		return errcode.ErrParamIllegal
+	}
+	old, err := l.svcCtx.MenuModel.FindOne(l.ctx, req.Id)
+	if err != nil {
+		return err
+	}
+	old.HasChildren = int64(req.Type)
+	old.Label = req.Name
+	old.ParentId = req.ParentId
+	old.Priority = int64(req.Order)
+	old.UpdateTime = time.Now()
+	if err := l.svcCtx.MenuModel.Update(l.ctx, old); err != nil {
+		return errcode.ErrDbUpdate
+	}
 	return nil
 }

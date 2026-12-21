@@ -13,8 +13,9 @@ import (
 
 func deleteMenuHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewDeleteMenuLogic(r.Context(), svcCtx)
-		err := l.DeleteMenu()
+		err := l.DeleteMenu(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

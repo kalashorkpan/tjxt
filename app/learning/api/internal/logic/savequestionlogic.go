@@ -5,9 +5,14 @@ package logic
 
 import (
 	"context"
+	"database/sql"
 
 	"tianji/app/learning/api/internal/svc"
 	"tianji/app/learning/api/internal/types"
+	"tianji/app/learning/model"
+	"tianji/pkg/authctx"
+	"tianji/pkg/errcode"
+	"tianji/pkg/snowflake"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +31,21 @@ func NewSaveQuestionLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Save
 	}
 }
 
+// SaveQuestion 新增互动问题。
 func (l *SaveQuestionLogic) SaveQuestion(req *types.QuestionFormDTO) error {
-	// todo: add your logic here and delete this line
-
+	q := &model.InteractionQuestion{
+		Id:          snowflake.Next(),
+		Title:       req.Title,
+		Description: sql.NullString{String: req.Content, Valid: req.Content != ""},
+		CourseId:    req.CourseId,
+		UserId:      authctx.UserID(l.ctx),
+		Anonymity:   boolToInt64(req.Anonymous),
+	}
+	if req.SectionId != 0 {
+		q.SectionId = sqlNullInt64(req.SectionId)
+	}
+	if _, err := l.svcCtx.InteractionQuestionModel.Insert(l.ctx, q); err != nil {
+		return errcode.ErrDbSave
+	}
 	return nil
 }

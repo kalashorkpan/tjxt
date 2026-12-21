@@ -26,8 +26,7 @@ func NewQueryCodePageLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Que
 	}
 }
 
+// QueryCodePage 分页查询兑换码（兑换码实体未建模，返回空列表）。
 func (l *QueryCodePageLogic) QueryCodePage(req *types.CodeQuery) (resp *types.ExchangeCodePageDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	return &types.ExchangeCodePageDTO{Total: 0, Pages: 0, List: []types.ExchangeCodeVO{}}, nil
 }

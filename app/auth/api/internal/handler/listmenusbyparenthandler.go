@@ -13,8 +13,9 @@ import (
 
 func listMenusByParentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		pid := pathInt64(r, "pid")
 		l := logic.NewListMenusByParentLogic(r.Context(), svcCtx)
-		resp, err := l.ListMenusByParent()
+		resp, err := l.ListMenusByParent(pid)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

@@ -24,8 +24,8 @@ func NewGetUploadSignatureLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 	}
 }
 
+// GetUploadSignature 获取上传签名。
+// 真实实现需调用腾讯云 VOD/COS 签名 SDK；此处返回 Mock 签名占位。
 func (l *GetUploadSignatureLogic) GetUploadSignature() (resp string, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	return "mock-upload-signature", nil
 }

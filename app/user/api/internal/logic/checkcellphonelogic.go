@@ -6,8 +6,10 @@ package logic
 import (
 	"context"
 
-	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/user/api/internal/svc"
+	"tianji/app/user/model"
+
+	"github.com/zeromicro/go-zero/core/logx"
 )
 
 type CheckCellphoneLogic struct {
@@ -24,8 +26,14 @@ func NewCheckCellphoneLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ch
 	}
 }
 
-func (l *CheckCellphoneLogic) CheckCellphone() (resp bool, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+// CheckCellphone 校验手机号是否可用（不存在则为可用 true）。
+func (l *CheckCellphoneLogic) CheckCellphone(cellPhone string) (resp bool, err error) {
+	_, err = l.svcCtx.UserModel.FindOneByCellPhone(l.ctx, cellPhone)
+	if err == model.ErrNotFound {
+		return true, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return false, nil
 }

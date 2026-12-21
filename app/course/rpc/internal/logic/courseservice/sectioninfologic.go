@@ -3,6 +3,7 @@ package courseservicelogic
 import (
 	"context"
 
+	"tianji/app/course/model"
 	"tianji/app/course/rpc/course"
 	"tianji/app/course/rpc/internal/svc"
 
@@ -23,9 +24,14 @@ func NewSectionInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Secti
 	}
 }
 
-// 查询小节信息
+// 查询小节信息（对齐 Java CatalogueServiceImpl.querySectionInfoById）。
 func (l *SectionInfoLogic) SectionInfo(in *course.SectionInfoReq) (*course.SectionInfoResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &course.SectionInfoResp{}, nil
+	cata, err := l.svcCtx.CourseCatalogueModel.FindOne(l.ctx, in.GetId())
+	if err != nil {
+		if err == model.ErrNotFound {
+			return &course.SectionInfoResp{}, nil
+		}
+		return nil, err
+	}
+	return &course.SectionInfoResp{Id: cata.Id, Name: cata.Name}, nil
 }

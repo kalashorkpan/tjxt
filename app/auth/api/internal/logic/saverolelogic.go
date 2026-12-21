@@ -5,9 +5,13 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"tianji/app/auth/api/internal/svc"
 	"tianji/app/auth/api/internal/types"
+	"tianji/app/auth/model"
+	"tianji/pkg/errcode"
+	"tianji/pkg/snowflake"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -27,7 +31,19 @@ func NewSaveRoleLogic(ctx context.Context, svcCtx *svc.ServiceContext) *SaveRole
 }
 
 func (l *SaveRoleLogic) SaveRole(req *types.RoleDTO) (resp *types.RoleDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	now := time.Now()
+	r := &model.Role{
+		Id:         snowflake.Next(),
+		Code:       req.Code,
+		Name:       req.Name,
+		Type:       1, // 自定义角色
+		CreateTime: now,
+		UpdateTime: now,
+		Deleted:    0,
+	}
+	if _, err := l.svcCtx.RoleModel.Insert(l.ctx, r); err != nil {
+		return nil, errcode.ErrDbSave
+	}
+	dto := roleToDTO(r)
+	return &dto, nil
 }

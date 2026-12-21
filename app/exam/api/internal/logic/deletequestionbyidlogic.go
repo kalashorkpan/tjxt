@@ -5,9 +5,12 @@ package logic
 
 import (
 	"context"
+	"strconv"
+
+	"tianji/app/exam/api/internal/svc"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
-	"tianji/app/exam/api/internal/svc"
 )
 
 type DeleteQuestionByIdLogic struct {
@@ -24,8 +27,18 @@ func NewDeleteQuestionByIdLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 	}
 }
 
-func (l *DeleteQuestionByIdLogic) DeleteQuestionById() error {
-	// todo: add your logic here and delete this line
-
+// DeleteQuestionById 删除题目。
+func (l *DeleteQuestionByIdLogic) DeleteQuestionById(idStr string) error {
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		return errcode.ErrParamIllegal
+	}
+	if err := l.svcCtx.QuestionModel.Delete(l.ctx, id); err != nil {
+		return errcode.ErrDbDelete
+	}
+	// 同步删除详情
+	if err := l.svcCtx.QuestionDetailModel.Delete(l.ctx, id); err != nil {
+		return errcode.ErrDbDelete
+	}
 	return nil
 }

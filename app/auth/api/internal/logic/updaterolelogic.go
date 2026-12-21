@@ -5,9 +5,11 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"tianji/app/auth/api/internal/svc"
 	"tianji/app/auth/api/internal/types"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -27,7 +29,18 @@ func NewUpdateRoleLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Update
 }
 
 func (l *UpdateRoleLogic) UpdateRole(req *types.RoleDTO) error {
-	// todo: add your logic here and delete this line
-
+	if req.Id == 0 {
+		return errcode.ErrParamIllegal
+	}
+	r, err := l.svcCtx.RoleModel.FindOne(l.ctx, req.Id)
+	if err != nil {
+		return err
+	}
+	r.Name = req.Name
+	r.Code = req.Code
+	r.UpdateTime = time.Now()
+	if err := l.svcCtx.RoleModel.Update(l.ctx, r); err != nil {
+		return errcode.ErrDbUpdate
+	}
 	return nil
 }

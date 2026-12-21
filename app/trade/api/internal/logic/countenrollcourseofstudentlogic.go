@@ -26,8 +26,19 @@ func NewCountEnrollCourseOfStudentLogic(ctx context.Context, svcCtx *svc.Service
 	}
 }
 
-func (l *CountEnrollCourseOfStudentLogic) CountEnrollCourseOfStudent() (resp *types.EnrollNumMap, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+// CountEnrollCourseOfStudent 统计各学员报名课程数。
+func (l *CountEnrollCourseOfStudentLogic) CountEnrollCourseOfStudent(studentIdsStr string) (resp *types.EnrollNumMap, err error) {
+	studentIds, err := parseIds(studentIdsStr)
+	if err != nil {
+		return nil, err
+	}
+	cntMap, err := l.svcCtx.OrderDetailModel.CountEnrollByUserIds(l.ctx, studentIds)
+	if err != nil {
+		return nil, err
+	}
+	m := make(map[int64]int, len(cntMap))
+	for k, v := range cntMap {
+		m[k] = int(v)
+	}
+	return &types.EnrollNumMap{Map: m}, nil
 }

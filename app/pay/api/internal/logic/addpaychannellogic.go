@@ -8,6 +8,8 @@ import (
 
 	"tianji/app/pay/api/internal/svc"
 	"tianji/app/pay/api/internal/types"
+	"tianji/app/pay/model"
+	"tianji/pkg/snowflake"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +28,16 @@ func NewAddPayChannelLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Add
 	}
 }
 
+// AddPayChannel 新增支付渠道。
 func (l *AddPayChannelLogic) AddPayChannel(req *types.PayChannelDTO) (resp int64, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	ch := &model.PayChannel{
+		Id:          snowflake.Next(),
+		Name:        req.Name,
+		ChannelCode: req.Code,
+		Status:      1, // 默认使用中
+	}
+	if _, err := l.svcCtx.PayChannelModel.Insert(l.ctx, ch); err != nil {
+		return 0, err
+	}
+	return ch.Id, nil
 }

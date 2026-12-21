@@ -5,9 +5,13 @@ package logic
 
 import (
 	"context"
+	"strconv"
+
+	"tianji/app/user/api/internal/svc"
+	"tianji/app/user/model"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
-	"tianji/app/user/api/internal/svc"
 )
 
 type UpdateUserStatusLogic struct {
@@ -24,8 +28,26 @@ func NewUpdateUserStatusLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 	}
 }
 
-func (l *UpdateUserStatusLogic) UpdateUserStatus() error {
-	// todo: add your logic here and delete this line
-
+// UpdateUserStatus 更新用户状态。
+func (l *UpdateUserStatusLogic) UpdateUserStatus(idStr, statusStr string) error {
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		return errcode.ErrParamIllegal
+	}
+	status, err := strconv.ParseInt(statusStr, 10, 64)
+	if err != nil {
+		return errcode.ErrParamIllegal
+	}
+	u, err := l.svcCtx.UserModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return errcode.ErrUserNotExists
+		}
+		return err
+	}
+	u.Status = status
+	if err := l.svcCtx.UserModel.Update(l.ctx, u); err != nil {
+		return errcode.ErrDbUpdate
+	}
 	return nil
 }

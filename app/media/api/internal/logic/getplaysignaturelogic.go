@@ -5,6 +5,7 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"tianji/app/media/api/internal/svc"
 	"tianji/app/media/api/internal/types"
@@ -26,8 +27,11 @@ func NewGetPlaySignatureLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 	}
 }
 
+// GetPlaySignature 获取播放签名。
+// 真实实现需调用腾讯云 VOD 播放签名 SDK；此处返回 Mock 结果占位。
 func (l *GetPlaySignatureLogic) GetPlaySignature() (resp *types.VideoPlayVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	return &types.VideoPlayVO{
+		Url:    "mock-play-url",
+		Expire: nowTime().Add(2 * time.Hour).Unix(),
+	}, nil
 }

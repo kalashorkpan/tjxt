@@ -5,12 +5,16 @@ package logic
 
 import (
 	"context"
+	"fmt"
+	"time"
 
 	"tianji/app/data/api/internal/svc"
 	"tianji/app/data/api/internal/types"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
+
+const boardDataKeyPrefix = "data:board:"
 
 type SetBoardDataLogic struct {
 	logx.Logger
@@ -26,8 +30,8 @@ func NewSetBoardDataLogic(ctx context.Context, svcCtx *svc.ServiceContext) *SetB
 	}
 }
 
+// SetBoardData 缓存看板数据（按类型）。
 func (l *SetBoardDataLogic) SetBoardData(req *types.BoardDataSetDTO) error {
-	// todo: add your logic here and delete this line
-
-	return nil
+	key := fmt.Sprintf("%s%d", boardDataKeyPrefix, req.Type)
+	return l.svcCtx.Redis.Set(l.ctx, key, req.Value, 24*time.Hour).Err()
 }

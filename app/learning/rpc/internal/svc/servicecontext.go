@@ -13,6 +13,7 @@ type ServiceContext struct {
 	Config config.Config
 	// 学习域 model
 	LearningLessonModel model.LearningLessonModel
+	LearningRecordModel model.LearningRecordModel
 	// CourseRpc course 服务 RPC 客户端（查课程信息，取课程有效期）
 	CourseRpc courseservice.CourseService
 }
@@ -27,6 +28,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	return &ServiceContext{
 		Config:              c,
 		LearningLessonModel: model.NewLearningLessonModel(conn, c.Cache),
+		LearningRecordModel: model.NewLearningRecordModel(conn, c.Cache),
 		CourseRpc:           courseservice.NewCourseService(zrpc.MustNewClient(c.CourseRpc)),
 	}
 }

@@ -26,8 +26,34 @@ func NewQueryCouponByPageLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 	}
 }
 
+// QueryCouponByPage 分页查询优惠券。
 func (l *QueryCouponByPageLogic) QueryCouponByPage(req *types.CouponQuery) (resp *types.CouponPageDTO, err error) {
-	// todo: add your logic here and delete this line
+	if req.PageNo < 1 {
+		req.PageNo = 1
+	}
+	if req.PageSize < 1 {
+		req.PageSize = 10
+	}
+	offset := int64((req.PageNo - 1) * req.PageSize)
+	limit := int64(req.PageSize)
 
-	return
+	coupons, err := l.svcCtx.CouponModel.FindByPage(l.ctx, int64(req.Status), offset, limit)
+	if err != nil {
+		return nil, err
+	}
+	total, err := l.svcCtx.CouponModel.CountByStatus(l.ctx, int64(req.Status))
+	if err != nil {
+		return nil, err
+	}
+
+	list := make([]types.CouponPageVO, 0, len(coupons))
+	for _, c := range coupons {
+		list = append(list, types.CouponPageVO{
+			Id:     c.Id,
+			Name:   c.Name,
+			Status: int(c.Status),
+		})
+	}
+	pages := (total + limit - 1) / limit
+	return &types.CouponPageDTO{Total: total, Pages: pages, List: list}, nil
 }

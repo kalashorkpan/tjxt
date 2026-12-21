@@ -3,6 +3,7 @@ package userservicelogic
 import (
 	"context"
 
+	"tianji/app/user/model"
 	"tianji/app/user/rpc/internal/svc"
 	"tianji/app/user/rpc/user"
 
@@ -23,9 +24,14 @@ func NewQueryUserTypeLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Que
 	}
 }
 
-// 查询用户类型
+// 查询用户类型（对齐 Java UserServiceImpl.queryUserType）。
 func (l *QueryUserTypeLogic) QueryUserType(in *user.QueryUserTypeReq) (*user.QueryUserTypeResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &user.QueryUserTypeResp{}, nil
+	u, err := l.svcCtx.UserModel.FindOne(l.ctx, in.GetId())
+	if err != nil {
+		if err == model.ErrNotFound {
+			return &user.QueryUserTypeResp{}, nil
+		}
+		return nil, err
+	}
+	return &user.QueryUserTypeResp{Type: int32(u.Type)}, nil
 }

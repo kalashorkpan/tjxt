@@ -13,8 +13,9 @@ import (
 
 func deleteRoleMenusHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		roleId := pathInt64(r, "roleId")
 		l := logic.NewDeleteRoleMenusLogic(r.Context(), svcCtx)
-		err := l.DeleteRoleMenus()
+		err := l.DeleteRoleMenus(roleId)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

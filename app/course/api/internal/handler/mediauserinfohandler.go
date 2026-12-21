@@ -13,8 +13,9 @@ import (
 
 func mediaUserInfoHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		mediaIds := queryInt64List(r, "mediaIds")
 		l := logic.NewMediaUserInfoLogic(r.Context(), svcCtx)
-		resp, err := l.MediaUserInfo()
+		resp, err := l.MediaUserInfo(mediaIds)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

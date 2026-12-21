@@ -27,7 +27,9 @@ func NewListMenuTreeLogic(ctx context.Context, svcCtx *svc.ServiceContext) *List
 }
 
 func (l *ListMenuTreeLogic) ListMenuTree() (resp []types.MenuOptionVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	menus, err := l.svcCtx.MenuModel.ListAll(l.ctx)
+	if err != nil {
+		return nil, err
+	}
+	return menuToVOs(menus), nil
 }

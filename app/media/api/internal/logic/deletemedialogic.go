@@ -8,6 +8,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/media/api/internal/svc"
+	"tianji/pkg/errcode"
 )
 
 type DeleteMediaLogic struct {
@@ -24,8 +25,9 @@ func NewDeleteMediaLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Delet
 	}
 }
 
-func (l *DeleteMediaLogic) DeleteMedia() error {
-	// todo: add your logic here and delete this line
-
+func (l *DeleteMediaLogic) DeleteMedia(mediaId int64) error {
+	if err := l.svcCtx.MediaModel.Delete(l.ctx, mediaId); err != nil {
+		return errcode.ErrDbDelete
+	}
 	return nil
 }

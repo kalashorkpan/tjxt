@@ -29,6 +29,16 @@ type (
 		InsertBatch(ctx context.Context, details []*OrderDetail) error
 		// UpdateRefundStatusById 按明细 id 更新退款状态
 		UpdateRefundStatusById(ctx context.Context, id, refundStatus int64) error
+		// CountEnrollByCourseIds 按课程 id 统计报名人数（status in 2,5），返回 course_id -> 数量
+		CountEnrollByCourseIds(ctx context.Context, courseIds []int64) (map[int64]int64, error)
+		// CountEnrollByUserIds 按用户 id 统计报名课程数（status in 2,5），返回 user_id -> 数量
+		CountEnrollByUserIds(ctx context.Context, userIds []int64) (map[int64]int64, error)
+		// FindByCourseId 按课程 id 查询一条已支付/已报名的明细
+		FindByCourseId(ctx context.Context, courseId int64) (*OrderDetail, error)
+		// ListByOrderIdPage 按订单 id 分页查询明细（可选按状态过滤）
+		ListByOrderIdPage(ctx context.Context, orderId, status int64, offset, limit int64) ([]*OrderDetail, error)
+		// CountByOrderId 按订单 id 统计明细数（可选按状态过滤）
+		CountByOrderId(ctx context.Context, orderId, status int64) (int64, error)
 	}
 
 	customOrderDetailModel struct {
@@ -70,6 +80,44 @@ func (m *customOrderDetailModel) ListByOrderIds(ctx context.Context, orderIds []
 		return nil, err
 	}
 	return resp, nil
+}
+
+// ListByOrderIdPage 按订单 id 分页查询明细（status<=0 表示不过滤），按 id 升序。
+func (m *customOrderDetailModel) ListByOrderIdPage(ctx context.Context, orderId, status, offset, limit int64) ([]*OrderDetail, error) {
+	var query string
+	var args []interface{}
+	if status > 0 {
+		query = fmt.Sprintf("select %s from %s where `order_id` = ? and `status` = ? order by `id` asc limit ?, ?", orderDetailRows, m.table)
+		args = []interface{}{orderId, status, offset, limit}
+	} else {
+		query = fmt.Sprintf("select %s from %s where `order_id` = ? order by `id` asc limit ?, ?", orderDetailRows, m.table)
+		args = []interface{}{orderId, offset, limit}
+	}
+	var resp []*OrderDetail
+	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+// CountByOrderId 按订单 id 统计明细数（status<=0 表示不过滤）。
+func (m *customOrderDetailModel) CountByOrderId(ctx context.Context, orderId, status int64) (int64, error) {
+	var query string
+	var args []interface{}
+	if status > 0 {
+		query = fmt.Sprintf("select count(*) from %s where `order_id` = ? and `status` = ?", m.table)
+		args = []interface{}{orderId, status}
+	} else {
+		query = fmt.Sprintf("select count(*) from %s where `order_id` = ?", m.table)
+		args = []interface{}{orderId}
+	}
+	var count int64
+	err := m.QueryRowNoCacheCtx(ctx, &count, query, args...)
+	if err != nil {
+		return 0, err
+	}
+	return count, nil
 }
 
 // UpdateStatusByOrderId 按订单 id 更新明细状态。
@@ -130,4 +178,66 @@ func (m *customOrderDetailModel) UpdateRefundStatusById(ctx context.Context, id,
 	query := fmt.Sprintf("update %s set `refund_status` = ? where `id` = ?", m.table)
 	_, err := m.ExecNoCacheCtx(ctx, query, refundStatus, id)
 	return err
+}
+
+// enrollCountRow 报名统计行（group by 结果）。
+type enrollCountRow struct {
+	Id  int64 `db:"id"`
+	Cnt int64 `db:"cnt"`
+}
+
+// CountEnrollByCourseIds 按课程 id 统计报名人数（已支付 status=2 或 已报名 status=5）。
+func (m *customOrderDetailModel) CountEnrollByCourseIds(ctx context.Context, courseIds []int64) (map[int64]int64, error) {
+	result := make(map[int64]int64, len(courseIds))
+	if len(courseIds) == 0 {
+		return result, nil
+	}
+	query := fmt.Sprintf("select `course_id` as `id`, count(*) as `cnt` from %s where `course_id` in (%s) and `status` in (2, 5) group by `course_id`", m.table, placeholders(len(courseIds)))
+	args := make([]interface{}, len(courseIds))
+	for i, id := range courseIds {
+		args[i] = id
+	}
+	var rows []*enrollCountRow
+	if err := m.QueryRowsNoCacheCtx(ctx, &rows, query, args...); err != nil {
+		return nil, err
+	}
+	for _, r := range rows {
+		result[r.Id] = r.Cnt
+	}
+	return result, nil
+}
+
+// CountEnrollByUserIds 按用户 id 统计报名课程数（已支付 status=2 或 已报名 status=5）。
+func (m *customOrderDetailModel) CountEnrollByUserIds(ctx context.Context, userIds []int64) (map[int64]int64, error) {
+	result := make(map[int64]int64, len(userIds))
+	if len(userIds) == 0 {
+		return result, nil
+	}
+	query := fmt.Sprintf("select `user_id` as `id`, count(*) as `cnt` from %s where `user_id` in (%s) and `status` in (2, 5) group by `user_id`", m.table, placeholders(len(userIds)))
+	args := make([]interface{}, len(userIds))
+	for i, id := range userIds {
+		args[i] = id
+	}
+	var rows []*enrollCountRow
+	if err := m.QueryRowsNoCacheCtx(ctx, &rows, query, args...); err != nil {
+		return nil, err
+	}
+	for _, r := range rows {
+		result[r.Id] = r.Cnt
+	}
+	return result, nil
+}
+
+// FindByCourseId 按课程 id 查询一条已支付/已报名的明细（用于判断购买/报名状态）。
+func (m *customOrderDetailModel) FindByCourseId(ctx context.Context, courseId int64) (*OrderDetail, error) {
+	query := fmt.Sprintf("select %s from %s where `course_id` = ? and `status` in (2, 5) order by `id` desc limit 1", orderDetailRows, m.table)
+	var resp OrderDetail
+	err := m.QueryRowNoCacheCtx(ctx, &resp, query, courseId)
+	if err != nil {
+		if err == sqlx.ErrNotFound {
+			return nil, ErrNotFound
+		}
+		return nil, err
+	}
+	return &resp, nil
 }

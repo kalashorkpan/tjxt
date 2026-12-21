@@ -13,8 +13,9 @@ import (
 
 func countEnrollNumOfCourseHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		courseIdList := r.URL.Query().Get("courseIdList")
 		l := logic.NewCountEnrollNumOfCourseLogic(r.Context(), svcCtx)
-		resp, err := l.CountEnrollNumOfCourse()
+		resp, err := l.CountEnrollNumOfCourse(courseIdList)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

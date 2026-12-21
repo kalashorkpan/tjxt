@@ -13,8 +13,9 @@ import (
 
 func queryQuestionByBizIdHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		bizId := r.URL.Query().Get("bizId")
 		l := logic.NewQueryQuestionByBizIdLogic(r.Context(), svcCtx)
-		resp, err := l.QueryQuestionByBizId()
+		resp, err := l.QueryQuestionByBizId(bizId)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

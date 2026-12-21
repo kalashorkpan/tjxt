@@ -5,8 +5,10 @@ package handler
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest/pathvar"
 	"tianji/app/learning/api/internal/logic"
 	"tianji/app/learning/api/internal/svc"
 	"tianji/app/learning/api/internal/types"
@@ -20,6 +22,7 @@ func updateNoteHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 
+		req.Id, _ = strconv.ParseInt(pathvar.Vars(r)["id"], 10, 64)
 		l := logic.NewUpdateNoteLogic(r.Context(), svcCtx)
 		err := l.UpdateNote(&req)
 		if err != nil {

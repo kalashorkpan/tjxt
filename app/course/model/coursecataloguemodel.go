@@ -20,6 +20,8 @@ type (
 		ListByCourseId(ctx context.Context, courseId int64) ([]*CourseCatalogue, error)
 		// FindByIds 按 id 列表查询目录
 		FindByIds(ctx context.Context, ids []int64) ([]*CourseCatalogue, error)
+		// CountByMediaIds 按媒资 id 统计引用次数，返回 media_id -> 数量
+		CountByMediaIds(ctx context.Context, mediaIds []int64) (map[int64]int64, error)
 	}
 
 	customCourseCatalogueModel struct {
@@ -64,4 +66,32 @@ func (m *customCourseCatalogueModel) FindByIds(ctx context.Context, ids []int64)
 		return nil, err
 	}
 	return resp, nil
+}
+
+// mediaCountRow 媒资引用统计行。
+type mediaCountRow struct {
+	MediaId int64 `db:"media_id"`
+	Cnt     int64 `db:"cnt"`
+}
+
+// CountByMediaIds 按媒资 id 统计引用次数（未删除的目录）。
+func (m *customCourseCatalogueModel) CountByMediaIds(ctx context.Context, mediaIds []int64) (map[int64]int64, error) {
+	result := make(map[int64]int64, len(mediaIds))
+	if len(mediaIds) == 0 {
+		return result, nil
+	}
+	query := "select `media_id`, count(*) as `cnt` from " + m.table +
+		" where `deleted` = 0 and `media_id` in (" + strings.TrimSuffix(strings.Repeat("?,", len(mediaIds)), ",") + ") group by `media_id`"
+	args := make([]any, len(mediaIds))
+	for i, id := range mediaIds {
+		args[i] = id
+	}
+	var rows []*mediaCountRow
+	if err := m.QueryRowsNoCacheCtx(ctx, &rows, query, args...); err != nil {
+		return nil, err
+	}
+	for _, r := range rows {
+		result[r.MediaId] = r.Cnt
+	}
+	return result, nil
 }

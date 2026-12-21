@@ -13,8 +13,9 @@ import (
 
 func queryCourseAndCatalogByIdHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathInt64(r, "id")
 		l := logic.NewQueryCourseAndCatalogByIdLogic(r.Context(), svcCtx)
-		resp, err := l.QueryCourseAndCatalogById()
+		resp, err := l.QueryCourseAndCatalogById(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

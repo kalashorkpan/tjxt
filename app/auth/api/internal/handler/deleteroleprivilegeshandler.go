@@ -13,8 +13,9 @@ import (
 
 func deleteRolePrivilegesHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		roleId := pathInt64(r, "roleId")
 		l := logic.NewDeleteRolePrivilegesLogic(r.Context(), svcCtx)
-		err := l.DeleteRolePrivileges()
+		err := l.DeleteRolePrivileges(roleId)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

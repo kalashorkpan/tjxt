@@ -27,7 +27,13 @@ func NewGetSimpleInfoListLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 }
 
 func (l *GetSimpleInfoListLogic) GetSimpleInfoList(req *types.CourseSimpleInfoListDTO) (resp []types.CourseSimpleInfoDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	list, err := l.svcCtx.CourseModel.FindByIds(l.ctx, req.Ids)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.CourseSimpleInfoDTO, 0, len(list))
+	for _, c := range list {
+		resp = append(resp, types.CourseSimpleInfoDTO{Id: c.Id, Name: c.Name})
+	}
+	return resp, nil
 }

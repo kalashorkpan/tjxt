@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/message/api/internal/svc"
 	"tianji/app/message/api/internal/types"
+	"tianji/app/message/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,13 @@ func NewQueryMessageTemplateLogic(ctx context.Context, svcCtx *svc.ServiceContex
 	}
 }
 
-func (l *QueryMessageTemplateLogic) QueryMessageTemplate() (resp *types.MessageTemplateDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+func (l *QueryMessageTemplateLogic) QueryMessageTemplate(id int64) (resp *types.MessageTemplateDTO, err error) {
+	t, err := l.svcCtx.MessageTemplateModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, notFoundErr()
+		}
+		return nil, err
+	}
+	return &types.MessageTemplateDTO{Id: t.Id, Title: t.Name, Content: t.Content}, nil
 }

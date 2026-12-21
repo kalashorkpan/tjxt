@@ -7,14 +7,16 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest/pathvar"
 	"tianji/app/trade/api/internal/logic"
 	"tianji/app/trade/api/internal/svc"
 )
 
 func queryOrdersDetailProgressHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		id := pathvar.Vars(r)["id"]
 		l := logic.NewQueryOrdersDetailProgressLogic(r.Context(), svcCtx)
-		resp, err := l.QueryOrdersDetailProgress()
+		resp, err := l.QueryOrdersDetailProgress(id)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

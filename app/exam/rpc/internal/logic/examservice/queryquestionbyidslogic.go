@@ -23,9 +23,15 @@ func NewQueryQuestionByIdsLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 	}
 }
 
-// 根据id集合查询题目
+// 根据id集合查询题目（对齐 Java QuestionServiceImpl.queryQuestionByIds）。
 func (l *QueryQuestionByIdsLogic) QueryQuestionByIds(in *exam.QueryQuestionByIdsReq) (*exam.QueryQuestionByIdsResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &exam.QueryQuestionByIdsResp{}, nil
+	questions, err := l.svcCtx.QuestionModel.FindByIds(l.ctx, in.GetIds())
+	if err != nil {
+		return nil, err
+	}
+	list := make([]*exam.QuestionDTO, 0, len(questions))
+	for _, q := range questions {
+		list = append(list, &exam.QuestionDTO{Id: q.Id, Score: int32(q.Score)})
+	}
+	return &exam.QueryQuestionByIdsResp{List: list}, nil
 }

@@ -13,8 +13,9 @@ import (
 
 func infoByTeacherIdsHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		teacherIds := queryInt64List(r, "teacherIds")
 		l := logic.NewInfoByTeacherIdsLogic(r.Context(), svcCtx)
-		resp, err := l.InfoByTeacherIds()
+		resp, err := l.InfoByTeacherIds(teacherIds)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

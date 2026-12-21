@@ -5,9 +5,12 @@ package logic
 
 import (
 	"context"
+	"strconv"
 
 	"tianji/app/promotion/api/internal/svc"
 	"tianji/app/promotion/api/internal/types"
+	"tianji/app/promotion/model"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +29,23 @@ func NewQueryCouponByIdLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Q
 	}
 }
 
-func (l *QueryCouponByIdLogic) QueryCouponById() (resp *types.CouponDetailVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+// QueryCouponById 查询优惠券详情。
+func (l *QueryCouponByIdLogic) QueryCouponById(idStr string) (resp *types.CouponDetailVO, err error) {
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		return nil, errcode.ErrParamIllegal
+	}
+	c, err := l.svcCtx.CouponModel.FindOne(l.ctx, id)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, errcode.New("优惠券不存在")
+		}
+		return nil, err
+	}
+	return &types.CouponDetailVO{
+		Id:       c.Id,
+		Name:     c.Name,
+		Type:     int(c.DiscountType),
+		Discount: int(c.DiscountValue),
+	}, nil
 }

@@ -6,8 +6,11 @@ package logic
 import (
 	"context"
 
-	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/user/api/internal/svc"
+	"tianji/app/user/model"
+	"tianji/pkg/errcode"
+
+	"github.com/zeromicro/go-zero/core/logx"
 )
 
 type ExchangeUserIdWithPhoneLogic struct {
@@ -24,8 +27,14 @@ func NewExchangeUserIdWithPhoneLogic(ctx context.Context, svcCtx *svc.ServiceCon
 	}
 }
 
-func (l *ExchangeUserIdWithPhoneLogic) ExchangeUserIdWithPhone() (resp int64, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+// ExchangeUserIdWithPhone 根据手机号查询用户 id。
+func (l *ExchangeUserIdWithPhoneLogic) ExchangeUserIdWithPhone(phone string) (resp int64, err error) {
+	u, err := l.svcCtx.UserModel.FindOneByCellPhone(l.ctx, phone)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return 0, errcode.ErrPhoneNotExists
+		}
+		return 0, err
+	}
+	return u.Id, nil
 }

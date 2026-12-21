@@ -3,6 +3,7 @@ package learningservicelogic
 import (
 	"context"
 
+	"tianji/app/learning/model"
 	"tianji/app/learning/rpc/internal/svc"
 	"tianji/app/learning/rpc/learning"
 
@@ -23,9 +24,19 @@ func NewQueryLearningRecordByCourseLogic(ctx context.Context, svcCtx *svc.Servic
 	}
 }
 
-// 查询课程学习记录
+// 查询课程学习记录（对齐 Java LearningRecordServiceImpl.queryLearningRecordByCourse）。
+// 返回课程对应的课表信息（lessonId/courseId/status）。
 func (l *QueryLearningRecordByCourseLogic) QueryLearningRecordByCourse(in *learning.QueryLearningRecordByCourseReq) (*learning.QueryLearningRecordByCourseResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &learning.QueryLearningRecordByCourseResp{}, nil
+	lesson, err := l.svcCtx.LearningLessonModel.FindByCourseId(l.ctx, in.GetCourseId())
+	if err != nil {
+		if err == model.ErrNotFound {
+			return &learning.QueryLearningRecordByCourseResp{}, nil
+		}
+		return nil, err
+	}
+	return &learning.QueryLearningRecordByCourseResp{
+		LessonId: lesson.Id,
+		CourseId: lesson.CourseId,
+		Status:   int32(lesson.Status),
+	}, nil
 }

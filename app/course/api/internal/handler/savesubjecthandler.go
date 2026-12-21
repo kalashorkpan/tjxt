@@ -20,8 +20,9 @@ func saveSubjectHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 
+		courseId := pathInt64(r, "id")
 		l := logic.NewSaveSubjectLogic(r.Context(), svcCtx)
-		err := l.SaveSubject(&req)
+		err := l.SaveSubject(courseId, &req)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

@@ -20,6 +20,7 @@ func updateMenuHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 
+		req.Id = pathInt64(r, "id")
 		l := logic.NewUpdateMenuLogic(r.Context(), svcCtx)
 		err := l.UpdateMenu(&req)
 		if err != nil {

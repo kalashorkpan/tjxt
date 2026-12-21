@@ -23,9 +23,16 @@ func NewCountSubjectNumOfTeacherLogic(ctx context.Context, svcCtx *svc.ServiceCo
 	}
 }
 
-// 统计教师题目数
+// 统计教师题目数（对齐 Java QuestionServiceImpl.countSubjectNumOfTeacher）。
+// 按题目创建者（教师）分组统计。
 func (l *CountSubjectNumOfTeacherLogic) CountSubjectNumOfTeacher(in *exam.EmptyReq) (*exam.CountSubjectNumOfTeacherResp, error) {
-	// todo: add your logic here and delete this line
-
-	return &exam.CountSubjectNumOfTeacherResp{}, nil
+	nums, err := l.svcCtx.QuestionModel.CountByCreaters(l.ctx)
+	if err != nil {
+		return nil, err
+	}
+	resp := make(map[int64]int32, len(nums))
+	for id, n := range nums {
+		resp[id] = int32(n)
+	}
+	return &exam.CountSubjectNumOfTeacherResp{Nums: resp}, nil
 }

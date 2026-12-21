@@ -13,8 +13,9 @@ import (
 
 func checkCellphoneHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		cellPhone := r.URL.Query().Get("cellPhone")
 		l := logic.NewCheckCellphoneLogic(r.Context(), svcCtx)
-		resp, err := l.CheckCellphone()
+		resp, err := l.CheckCellphone(cellPhone)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

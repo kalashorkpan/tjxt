@@ -26,8 +26,29 @@ func NewQueryQuestionPageAdminLogic(ctx context.Context, svcCtx *svc.ServiceCont
 	}
 }
 
+// QueryQuestionPageAdmin 管理端分页查询问题（包含隐藏）。
 func (l *QueryQuestionPageAdminLogic) QueryQuestionPageAdmin(req *types.QuestionPageQuery) (resp *types.QuestionAdminPageDTO, err error) {
-	// todo: add your logic here and delete this line
+	pageNo, pageSize := int64(req.PageNo), int64(req.PageSize)
+	if pageNo < 1 {
+		pageNo = 1
+	}
+	if pageSize < 1 {
+		pageSize = 10
+	}
+	offset := (pageNo - 1) * pageSize
 
-	return
+	total, err := l.svcCtx.InteractionQuestionModel.CountByCondition(l.ctx, req.Keyword, 0, false, req.CourseId)
+	if err != nil {
+		return nil, err
+	}
+	list, err := l.svcCtx.InteractionQuestionModel.FindByPage(l.ctx, req.Keyword, 0, false, req.CourseId, offset, pageSize)
+	if err != nil {
+		return nil, err
+	}
+
+	vos := make([]types.QuestionAdminVO, 0, len(list))
+	for _, q := range list {
+		vos = append(vos, types.QuestionAdminVO{Id: q.Id, Title: q.Title, Hidden: q.Hidden == 1})
+	}
+	return &types.QuestionAdminPageDTO{Total: total, Pages: pages(total, pageSize), List: vos}, nil
 }

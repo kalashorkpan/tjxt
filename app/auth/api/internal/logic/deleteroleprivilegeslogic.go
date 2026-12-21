@@ -8,6 +8,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/auth/api/internal/svc"
+	"tianji/pkg/errcode"
 )
 
 type DeleteRolePrivilegesLogic struct {
@@ -24,8 +25,9 @@ func NewDeleteRolePrivilegesLogic(ctx context.Context, svcCtx *svc.ServiceContex
 	}
 }
 
-func (l *DeleteRolePrivilegesLogic) DeleteRolePrivileges() error {
-	// todo: add your logic here and delete this line
-
+func (l *DeleteRolePrivilegesLogic) DeleteRolePrivileges(roleId int64) error {
+	if err := l.svcCtx.RolePrivilegeModel.DeleteByRole(l.ctx, roleId); err != nil {
+		return errcode.ErrDbDelete
+	}
 	return nil
 }

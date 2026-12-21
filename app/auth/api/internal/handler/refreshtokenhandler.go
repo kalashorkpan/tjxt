@@ -13,8 +13,9 @@ import (
 
 func refreshTokenHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		token := r.Header.Get("authorization")
 		l := logic.NewRefreshTokenLogic(r.Context(), svcCtx)
-		resp, err := l.RefreshToken()
+		resp, err := l.RefreshToken(token)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

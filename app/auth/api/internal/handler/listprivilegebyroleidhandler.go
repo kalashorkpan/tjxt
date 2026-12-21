@@ -13,8 +13,10 @@ import (
 
 func listPrivilegeByRoleIdHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		roleId := pathInt64(r, "roleId")
+		menuId := pathInt64(r, "menuId")
 		l := logic.NewListPrivilegeByRoleIdLogic(r.Context(), svcCtx)
-		resp, err := l.ListPrivilegeByRoleId()
+		resp, err := l.ListPrivilegeByRoleId(roleId, menuId)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

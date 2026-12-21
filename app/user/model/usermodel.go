@@ -21,6 +21,10 @@ type (
 		FindOneByUsername(ctx context.Context, username string) (*User, error)
 		// FindByIds 批量查询用户
 		FindByIds(ctx context.Context, ids []int64) ([]*User, error)
+		// FindByPage 按类型分页查询用户（可选关键字过滤），按 id 倒序
+		FindByPage(ctx context.Context, userType int64, keyword string, offset, limit int64) ([]*User, error)
+		// CountByCondition 按类型统计用户数
+		CountByCondition(ctx context.Context, userType int64, keyword string) (int64, error)
 	}
 
 	customUserModel struct {
@@ -78,4 +82,36 @@ func (m *customUserModel) FindByIds(ctx context.Context, ids []int64) ([]*User, 
 		return nil, err
 	}
 	return resp, nil
+}
+
+// FindByPage 按类型分页查询用户（可选关键字过滤），按 id 倒序。
+func (m *customUserModel) FindByPage(ctx context.Context, userType int64, keyword string, offset, limit int64) ([]*User, error) {
+	query := fmt.Sprintf("select %s from %s where `type` = ?", userRows, m.table)
+	args := []interface{}{userType}
+	if keyword != "" {
+		query += " and (`username` like ? or `cell_phone` like ?)"
+		args = append(args, "%"+keyword+"%", "%"+keyword+"%")
+	}
+	query += " order by `id` desc limit ?, ?"
+	args = append(args, offset, limit)
+	var resp []*User
+	if err := m.QueryRowsNoCacheCtx(ctx, &resp, query, args...); err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+// CountByCondition 按类型统计用户数。
+func (m *customUserModel) CountByCondition(ctx context.Context, userType int64, keyword string) (int64, error) {
+	query := fmt.Sprintf("select count(*) from %s where `type` = ?", m.table)
+	args := []interface{}{userType}
+	if keyword != "" {
+		query += " and (`username` like ? or `cell_phone` like ?)"
+		args = append(args, "%"+keyword+"%", "%"+keyword+"%")
+	}
+	var count int64
+	if err := m.QueryRowNoCacheCtx(ctx, &count, query, args...); err != nil {
+		return 0, err
+	}
+	return count, nil
 }

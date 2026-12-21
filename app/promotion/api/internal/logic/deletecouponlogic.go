@@ -5,9 +5,12 @@ package logic
 
 import (
 	"context"
+	"strconv"
+
+	"tianji/app/promotion/api/internal/svc"
+	"tianji/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
-	"tianji/app/promotion/api/internal/svc"
 )
 
 type DeleteCouponLogic struct {
@@ -24,8 +27,14 @@ func NewDeleteCouponLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Dele
 	}
 }
 
-func (l *DeleteCouponLogic) DeleteCoupon() error {
-	// todo: add your logic here and delete this line
-
+// DeleteCoupon 删除优惠券。
+func (l *DeleteCouponLogic) DeleteCoupon(idStr string) error {
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		return errcode.ErrParamIllegal
+	}
+	if err := l.svcCtx.CouponModel.Delete(l.ctx, id); err != nil {
+		return errcode.ErrDbDelete
+	}
 	return nil
 }

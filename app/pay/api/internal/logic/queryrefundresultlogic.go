@@ -8,6 +8,7 @@ import (
 
 	"tianji/app/pay/api/internal/svc"
 	"tianji/app/pay/api/internal/types"
+	"tianji/app/pay/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,8 +27,21 @@ func NewQueryRefundResultLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 	}
 }
 
-func (l *QueryRefundResultLogic) QueryRefundResult() (resp *types.RefundResultDTO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+// QueryRefundResult 查询退款结果。
+func (l *QueryRefundResultLogic) QueryRefundResult(bizRefundOrderIdStr string) (resp *types.RefundResultDTO, err error) {
+	bizRefundOrderId, err := parseInt64(bizRefundOrderIdStr)
+	if err != nil {
+		return nil, errcodeNew("参数不合法")
+	}
+	refundOrder, err := l.svcCtx.RefundOrderModel.FindByBizRefundOrderNo(l.ctx, bizRefundOrderId)
+	if err != nil {
+		if err == model.ErrNotFound {
+			return nil, errcodeNew("退款单不存在")
+		}
+		return nil, err
+	}
+	return &types.RefundResultDTO{
+		Status:   int(refundOrder.Status),
+		RefundNo: int64ToStr(refundOrder.RefundOrderNo),
+	}, nil
 }

@@ -26,8 +26,15 @@ func NewQueryQuestionScoresByBizIdsLogic(ctx context.Context, svcCtx *svc.Servic
 	}
 }
 
+// QueryQuestionScoresByBizIds 查询业务 id 对应题目分数。
 func (l *QueryQuestionScoresByBizIdsLogic) QueryQuestionScoresByBizIds(req *types.IdsReq) (resp *types.ScoreMap, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	scoreMap, err := l.svcCtx.QuestionBizModel.FindScoresByBizIds(l.ctx, req.Ids)
+	if err != nil {
+		return nil, err
+	}
+	m := make(map[int64]int, len(scoreMap))
+	for k, v := range scoreMap {
+		m[k] = int(v)
+	}
+	return &types.ScoreMap{Map: m}, nil
 }

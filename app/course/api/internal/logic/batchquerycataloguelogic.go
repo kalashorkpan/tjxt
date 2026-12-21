@@ -27,7 +27,13 @@ func NewBatchQueryCatalogueLogic(ctx context.Context, svcCtx *svc.ServiceContext
 }
 
 func (l *BatchQueryCatalogueLogic) BatchQueryCatalogue(req *types.IdsReq) (resp []types.CataSimpleInfoVO, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	list, err := l.svcCtx.CourseCatalogueModel.FindByIds(l.ctx, req.Ids)
+	if err != nil {
+		return nil, err
+	}
+	resp = make([]types.CataSimpleInfoVO, 0, len(list))
+	for _, c := range list {
+		resp = append(resp, cataSimpleToVO(c))
+	}
+	return resp, nil
 }
