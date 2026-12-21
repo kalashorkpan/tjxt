@@ -1,6 +1,7 @@
 package config
 
 import (
+	"tianji/pkg/asynqx"
 	"tianji/pkg/dtmx"
 
 	"github.com/zeromicro/go-zero/core/stores/cache"
@@ -22,6 +23,7 @@ type Config struct {
 	Snowflake    SnowflakeConf
 	Trade        TradeConf
 	Dtm          dtmx.Conf
+	Asynq        asynqx.Conf
 }
 
 type JwtAuthConf struct {
@@ -42,4 +44,8 @@ type TradeConf struct {
 	RefundJobBatchSize int
 	// MaxCourseAmount 购物车最大课程数量，默认 10
 	MaxCourseAmount int
+	// OrderTimeoutMinutes 订单未支付超时时间（分钟），默认 30
+	OrderTimeoutMinutes int
+	// OrderTimeoutBatchSize 每轮超时关闭处理的最大条数，默认 50
+	OrderTimeoutBatchSize int
 }

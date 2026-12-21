@@ -3,6 +3,7 @@ package svc
 import (
 	"database/sql"
 
+	"github.com/hibiken/asynq"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 	"github.com/zeromicro/go-zero/zrpc"
 	"tianji/app/course/rpc/client/courseservice"
@@ -24,6 +25,7 @@ type ServiceContext struct {
 	PayRpc           payservice.PayService
 	LearningRpc      learningservice.LearningService
 	PromotionRpc     promotionservice.PromotionService
+	AsynqClient      *asynq.Client
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -44,5 +46,6 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		PayRpc:           payservice.NewPayService(zrpc.MustNewClient(c.PayRpc)),
 		LearningRpc:      learningservice.NewLearningService(zrpc.MustNewClient(c.LearningRpc)),
 		PromotionRpc:     promotionservice.NewPromotionService(zrpc.MustNewClient(c.PromotionRpc)),
+		AsynqClient:      asynq.NewClient(c.Asynq.RedisOpt()),
 	}
 }

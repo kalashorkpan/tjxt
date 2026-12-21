@@ -24,6 +24,8 @@ type (
 		UpdateStatus(ctx context.Context, id, newStatus, oldStatus int64, message string) (bool, error)
 		// MarkPaySuccess 支付成功：更新状态为已支付 + 支付渠道 + 支付单号 + 支付时间
 		MarkPaySuccess(ctx context.Context, id int64, payChannel string, payOrderNo int64, payTime interface{}) error
+		// ListExpiredNoPayOrders 查询超时未支付订单（定时任务用）
+		ListExpiredNoPayOrders(ctx context.Context, expireBefore string, limit int64) ([]*Order, error)
 	}
 
 	customOrderModel struct {
@@ -100,4 +102,12 @@ func (m *customOrderModel) MarkPaySuccess(ctx context.Context, id int64, payChan
 		return conn.ExecCtx(ctx, query, payChannel, payOrderNo, payTime, id)
 	}, orderIdKey)
 	return err
+}
+
+// ListExpiredNoPayOrders 查询创建时间早于 expireBefore 的待支付订单（定时任务用）。
+func (m *customOrderModel) ListExpiredNoPayOrders(ctx context.Context, expireBefore string, limit int64) ([]*Order, error) {
+	query := fmt.Sprintf("select %s from %s where `status` = 1 and `create_time` < ? and `deleted` = 0 order by `create_time` asc limit ?", orderRows, m.table)
+	var list []*Order
+	err := m.QueryRowsNoCacheCtx(ctx, &list, query, expireBefore, limit)
+	return list, err
 }

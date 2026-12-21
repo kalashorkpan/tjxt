@@ -4,10 +4,8 @@
 package main
 
 import (
-	"context"
 	"flag"
 	"fmt"
-	"time"
 
 	"tianji/app/trade/api/internal/config"
 	"tianji/app/trade/api/internal/handler"
@@ -19,7 +17,6 @@ import (
 	"tianji/pkg/snowflake"
 
 	"github.com/zeromicro/go-zero/core/conf"
-	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/rest/chain"
 )
@@ -67,33 +64,9 @@ func main() {
 	// 注册 DTM SAGA 分支回调端点（独立注册，不改 goctl 生成的 routes.go）
 	handler.RegisterDtmHandlers(server, ctx)
 
-	// 启动退款定时任务（轮询「同意退款」申请，调用 pay 退款）
-	startRefundJob(c, ctx)
+	// 启动 Asynq 定时任务（退款轮询 + 订单超时关闭）
+	logic.StartAsynqWorkers(ctx)
 
 	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)
 	server.Start()
-}
-
-// startRefundJob 启动退款定时任务 goroutine（对齐 Java RefundJobHandler）。
-func startRefundJob(c config.Config, ctx *svc.ServiceContext) {
-	interval := c.Trade.RefundJobIntervalSeconds
-	if interval <= 0 {
-		interval = 30
-	}
-	batchSize := c.Trade.RefundJobBatchSize
-	if batchSize <= 0 {
-		batchSize = 2
-	}
-
-	go func() {
-		ticker := time.NewTicker(time.Duration(interval) * time.Second)
-		defer ticker.Stop()
-		for range ticker.C {
-			// 定时任务上下文（不受请求取消影响）
-			jobCtx := context.Background()
-			if err := logic.ProcessAgreedRefunds(jobCtx, ctx, batchSize); err != nil {
-				logx.Errorf("退款定时任务执行失败: %v", err)
-			}
-		}
-	}()
 }
