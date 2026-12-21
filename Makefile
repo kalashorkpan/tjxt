@@ -1,4 +1,4 @@
-.PHONY: gen gen-api gen-rpc gen-model build test tidy run-dev
+.PHONY: gen gen-api gen-rpc gen-model build test tidy run-dev run-api run-rpc run-gateway
 
 # goctl 路径，默认从 GOPATH/bin 查找
 GOCTL := $(shell go env GOPATH)/bin/goctl
@@ -40,3 +40,23 @@ test:
 
 run-dev:
 	@echo ">> usage: go run app/user/api/user.go -f app/user/api/etc/user-api.yaml"
+
+# 启动所有 HTTP API 服务（前台，适合开发联调）
+run-api:
+	@for svc in auth user search media message course pay trade exam learning remark promotion data; do \
+		echo ">> start $$svc api"; \
+		(go run app/$$svc/api/$$svc.go -f app/$$svc/api/etc/$$svc-api.yaml &) ; \
+	done; \
+	wait
+
+# 启动所有 RPC 服务（前台）
+run-rpc:
+	@for svc in auth user search course trade exam learning remark promotion; do \
+		echo ">> start $$svc rpc"; \
+		(go run app/$$svc/rpc/$$svc.go -f app/$$svc/rpc/etc/$$svc.yaml &) ; \
+	done; \
+	wait
+
+# 启动 Nginx 网关（需先 run-api，且本机 docker daemon 运行）
+run-gateway:
+	docker compose -f deployments/nginx/docker-compose.yml up -d

@@ -63,6 +63,30 @@ tianji/
 └── go.mod
 ```
 
+## 服务端口与网关
+
+Nginx 网关监听 `10010`，按前缀路由到各服务（strip 1 层前缀），端口沿用 Java 原规划：
+
+| 前缀 | 服务 | HTTP 端口 | RPC 端口 |
+|------|------|----------|---------|
+| `/as` | auth | 8081 | 20081 |
+| `/us` | user | 8082 | 20082 |
+| `/ss` | search | 8083 | 20083 |
+| `/ms` | media | 8084 | - |
+| `/sms` | message | 8085 | - |
+| `/cs` | course | 8086 | 20086 |
+| `/ps` | pay | 8087 | - |
+| `/ts` | trade | 8088 | 20088 |
+| `/es` | exam | 8089 | 20089 |
+| `/ls` | learning | 8090 | 20090 |
+| `/rs` | remark | 8091 | 20091 |
+| `/prs` | promotion | 8092 | 20092 |
+| `/ds` | data | 8093 | - |
+
+> 完整端口对照见 `docs/服务端口规划.md`；网关配置见 `deployments/nginx/nginx.conf`。
+
+路径链路：`前端 /us/users/me → Nginx strip → user(8082) /users/me`
+
 ## 快速开始
 
 ```bash
@@ -81,6 +105,11 @@ make build
 
 # 4. 启动单个服务（示例 user）
 go run app/user/api/user.go -f app/user/api/etc/user-api.yaml
+
+# 5. 一键启动全部 API / RPC / 网关
+make run-rpc      # 启动全部 RPC（Etcd 注册）
+make run-api      # 启动全部 HTTP API
+make run-gateway  # 启动 Nginx 网关（10010，需 docker）
 ```
 
 ## 生成 Model（需 DDL）
@@ -101,6 +130,8 @@ make gen-model DDL=app/user/model/user.sql DIR=app/user/model
 - [x] 公共库对齐（返回结构/错误码/requestId/分页/鉴权）
 - [x] 13 个服务 .api 定义 + 生成（230 个 handler）
 - [x] 9 个服务 zRPC proto + 生成（Feign 契约转换）
+- [x] 阶段1 P0 主链路（注册登录/课程查询/搜索推荐/学习进度）
+- [x] Nginx 网关（前缀路由 + StripPrefix，端口分配）
 - [ ] model 生成（待 DDL 上传）
 - [ ] logic 层业务实现（按模块推进）
 - [ ] DTM 事务接入（trade/pay）
