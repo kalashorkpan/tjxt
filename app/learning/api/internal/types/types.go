@@ -10,35 +10,61 @@ type LearningLessonPageDTO struct {
 }
 
 type LearningLessonVO struct {
-	Id         int64 `json:"id"`
-	CourseId   int64 `json:"courseId"`
-	Status     int   `json:"status"`
-	ExpireTime int64 `json:"expireTime,optional"`
+	Id                 int64  `json:"id"`
+	CourseId           int64  `json:"courseId"`
+	CourseName         string `json:"courseName"`
+	CourseCoverUrl     string `json:"courseCoverUrl"`
+	Sections           int    `json:"sections"`
+	Status             int    `json:"status"`
+	LearnedSections    int    `json:"learnedSections"`
+	CourseAmount       int    `json:"courseAmount"`
+	WeekFreq           int    `json:"weekFreq"`
+	PlanStatus         int    `json:"planStatus"`
+	LatestSectionName  string `json:"latestSectionName"`
+	LatestSectionIndex int    `json:"latestSectionIndex"`
+}
+
+type LearningLessonDTO struct {
+	Id              int64               `json:"id"`
+	LatestSectionId int64               `json:"latestSectionId"`
+	Records         []LearningRecordDTO `json:"records"`
+}
+
+type LearningRecordDTO struct {
+	SectionId int64 `json:"sectionId"`
+	Moment    int   `json:"moment"`
+	Finished  bool  `json:"finished"`
 }
 
 type LearningPlanDTO struct {
 	CourseId int64 `json:"courseId"`
 	WeekFreq int   `json:"weekFreq"`
-	PlanMin  int   `json:"planMin"`
 }
 
 type LearningPlanPageVO struct {
-	Total int64            `json:"total"`
-	Pages int64            `json:"pages"`
-	List  []LearningPlanVO `json:"list"`
+	Total         int64            `json:"total"`
+	Pages         int64            `json:"pages"`
+	WeekFinished  int              `json:"weekFinished"`
+	WeekTotalPlan int              `json:"weekTotalPlan"`
+	List          []LearningPlanVO `json:"list"`
 }
 
 type LearningPlanVO struct {
-	Id       int64 `json:"id"`
-	CourseId int64 `json:"courseId"`
-	WeekFreq int   `json:"weekFreq"`
+	Id                  int64  `json:"id"`
+	CourseId            int64  `json:"courseId"`
+	CourseName          string `json:"courseName"`
+	WeekFreq            int    `json:"weekFreq"`
+	Sections            int    `json:"sections"`
+	WeekLearnedSections int    `json:"weekLearnedSections"`
+	LearnedSections     int    `json:"learnedSections"`
 }
 
 type LearningRecordFormDTO struct {
-	LessonId  int64 `json:"lessonId"`
-	SectionId int64 `json:"sectionId"`
-	Moment    int   `json:"moment"`
-	Duration  int   `json:"duration,optional"`
+	LessonId    int64 `json:"lessonId"`
+	SectionId   int64 `json:"sectionId"`
+	Moment      int   `json:"moment"`
+	Duration    int   `json:"duration,optional"`
+	SectionType int   `json:"sectionType,optional"` // 1视频，2考试
 }
 
 type NoteAdminDetailVO struct {

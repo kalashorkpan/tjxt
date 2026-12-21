@@ -25,7 +25,19 @@ func NewGetCourseInfoByIdLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 
 // 查询课程完整信息
 func (l *GetCourseInfoByIdLogic) GetCourseInfoById(in *course.GetCourseInfoByIdReq) (*course.GetCourseInfoByIdResp, error) {
-	// todo: add your logic here and delete this line
+	c, err := l.svcCtx.CourseModel.FindOne(l.ctx, in.GetId())
+	if err != nil {
+		return nil, err
+	}
 
-	return &course.GetCourseInfoByIdResp{}, nil
+	resp := &course.GetCourseInfoByIdResp{
+		Id:            c.Id,
+		Name:          c.Name,
+		CoverUrl:      c.CoverUrl,
+		ValidDuration: c.ValidDuration,
+	}
+	if c.SectionNum.Valid {
+		resp.SectionNum = c.SectionNum.Int64
+	}
+	return resp, nil
 }

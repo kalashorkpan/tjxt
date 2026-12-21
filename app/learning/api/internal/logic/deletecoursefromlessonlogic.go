@@ -5,9 +5,11 @@ package logic
 
 import (
 	"context"
+	"strconv"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"tianji/app/learning/api/internal/svc"
+	"tianji/pkg/authctx"
 )
 
 type DeleteCourseFromLessonLogic struct {
@@ -24,8 +26,13 @@ func NewDeleteCourseFromLessonLogic(ctx context.Context, svcCtx *svc.ServiceCont
 	}
 }
 
-func (l *DeleteCourseFromLessonLogic) DeleteCourseFromLesson() error {
-	// todo: add your logic here and delete this line
+// DeleteCourseFromLesson 删除指定课程信息，对齐 Java LearningLessonServiceImpl.deleteCourseFromLesson。
+func (l *DeleteCourseFromLessonLogic) DeleteCourseFromLesson(courseId string) error {
+	cid, err := strconv.ParseInt(courseId, 10, 64)
+	if err != nil {
+		return nil
+	}
 
-	return nil
+	userId := authctx.UserID(l.ctx)
+	return l.svcCtx.LearningLessonModel.DeleteByUserAndCourseId(l.ctx, userId, cid)
 }

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v5.28.2
-// source: app/course/rpc/course.proto
+// source: course.proto
 
 package course
 
@@ -29,7 +29,7 @@ type EmptyReq struct {
 
 func (x *EmptyReq) Reset() {
 	*x = EmptyReq{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[0]
+	mi := &file_course_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -41,7 +41,7 @@ func (x *EmptyReq) String() string {
 func (*EmptyReq) ProtoMessage() {}
 
 func (x *EmptyReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[0]
+	mi := &file_course_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -54,7 +54,7 @@ func (x *EmptyReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmptyReq.ProtoReflect.Descriptor instead.
 func (*EmptyReq) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{0}
+	return file_course_proto_rawDescGZIP(), []int{0}
 }
 
 type InfoByTeacherIdsReq struct {
@@ -66,7 +66,7 @@ type InfoByTeacherIdsReq struct {
 
 func (x *InfoByTeacherIdsReq) Reset() {
 	*x = InfoByTeacherIdsReq{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[1]
+	mi := &file_course_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -78,7 +78,7 @@ func (x *InfoByTeacherIdsReq) String() string {
 func (*InfoByTeacherIdsReq) ProtoMessage() {}
 
 func (x *InfoByTeacherIdsReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[1]
+	mi := &file_course_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -91,7 +91,7 @@ func (x *InfoByTeacherIdsReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfoByTeacherIdsReq.ProtoReflect.Descriptor instead.
 func (*InfoByTeacherIdsReq) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{1}
+	return file_course_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *InfoByTeacherIdsReq) GetTeacherIds() []int64 {
@@ -111,7 +111,7 @@ type InfoByTeacherIdsResp struct {
 
 func (x *InfoByTeacherIdsResp) Reset() {
 	*x = InfoByTeacherIdsResp{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[2]
+	mi := &file_course_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -123,7 +123,7 @@ func (x *InfoByTeacherIdsResp) String() string {
 func (*InfoByTeacherIdsResp) ProtoMessage() {}
 
 func (x *InfoByTeacherIdsResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[2]
+	mi := &file_course_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -136,7 +136,7 @@ func (x *InfoByTeacherIdsResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfoByTeacherIdsResp.ProtoReflect.Descriptor instead.
 func (*InfoByTeacherIdsResp) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{2}
+	return file_course_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *InfoByTeacherIdsResp) GetSubjectNums() map[int64]int32 {
@@ -162,7 +162,7 @@ type SectionInfoReq struct {
 
 func (x *SectionInfoReq) Reset() {
 	*x = SectionInfoReq{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[3]
+	mi := &file_course_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -174,7 +174,7 @@ func (x *SectionInfoReq) String() string {
 func (*SectionInfoReq) ProtoMessage() {}
 
 func (x *SectionInfoReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[3]
+	mi := &file_course_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -187,7 +187,7 @@ func (x *SectionInfoReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SectionInfoReq.ProtoReflect.Descriptor instead.
 func (*SectionInfoReq) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{3}
+	return file_course_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *SectionInfoReq) GetId() int64 {
@@ -207,7 +207,7 @@ type SectionInfoResp struct {
 
 func (x *SectionInfoResp) Reset() {
 	*x = SectionInfoResp{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[4]
+	mi := &file_course_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -219,7 +219,7 @@ func (x *SectionInfoResp) String() string {
 func (*SectionInfoResp) ProtoMessage() {}
 
 func (x *SectionInfoResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[4]
+	mi := &file_course_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -232,7 +232,7 @@ func (x *SectionInfoResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SectionInfoResp.ProtoReflect.Descriptor instead.
 func (*SectionInfoResp) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{4}
+	return file_course_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *SectionInfoResp) GetId() int64 {
@@ -258,7 +258,7 @@ type MediaUseInfoReq struct {
 
 func (x *MediaUseInfoReq) Reset() {
 	*x = MediaUseInfoReq{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[5]
+	mi := &file_course_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -270,7 +270,7 @@ func (x *MediaUseInfoReq) String() string {
 func (*MediaUseInfoReq) ProtoMessage() {}
 
 func (x *MediaUseInfoReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[5]
+	mi := &file_course_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -283,7 +283,7 @@ func (x *MediaUseInfoReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaUseInfoReq.ProtoReflect.Descriptor instead.
 func (*MediaUseInfoReq) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{5}
+	return file_course_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *MediaUseInfoReq) GetMediaIds() []int64 {
@@ -302,7 +302,7 @@ type MediaUseInfoResp struct {
 
 func (x *MediaUseInfoResp) Reset() {
 	*x = MediaUseInfoResp{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[6]
+	mi := &file_course_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -314,7 +314,7 @@ func (x *MediaUseInfoResp) String() string {
 func (*MediaUseInfoResp) ProtoMessage() {}
 
 func (x *MediaUseInfoResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[6]
+	mi := &file_course_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -327,7 +327,7 @@ func (x *MediaUseInfoResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaUseInfoResp.ProtoReflect.Descriptor instead.
 func (*MediaUseInfoResp) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{6}
+	return file_course_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *MediaUseInfoResp) GetQuoteNums() map[int64]int32 {
@@ -346,7 +346,7 @@ type GetSearchInfoReq struct {
 
 func (x *GetSearchInfoReq) Reset() {
 	*x = GetSearchInfoReq{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[7]
+	mi := &file_course_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -358,7 +358,7 @@ func (x *GetSearchInfoReq) String() string {
 func (*GetSearchInfoReq) ProtoMessage() {}
 
 func (x *GetSearchInfoReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[7]
+	mi := &file_course_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -371,7 +371,7 @@ func (x *GetSearchInfoReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSearchInfoReq.ProtoReflect.Descriptor instead.
 func (*GetSearchInfoReq) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{7}
+	return file_course_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetSearchInfoReq) GetId() int64 {
@@ -391,7 +391,7 @@ type GetSearchInfoResp struct {
 
 func (x *GetSearchInfoResp) Reset() {
 	*x = GetSearchInfoResp{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[8]
+	mi := &file_course_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -403,7 +403,7 @@ func (x *GetSearchInfoResp) String() string {
 func (*GetSearchInfoResp) ProtoMessage() {}
 
 func (x *GetSearchInfoResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[8]
+	mi := &file_course_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -416,7 +416,7 @@ func (x *GetSearchInfoResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSearchInfoResp.ProtoReflect.Descriptor instead.
 func (*GetSearchInfoResp) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{8}
+	return file_course_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetSearchInfoResp) GetId() int64 {
@@ -442,7 +442,7 @@ type GetCourseInfoByIdReq struct {
 
 func (x *GetCourseInfoByIdReq) Reset() {
 	*x = GetCourseInfoByIdReq{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[9]
+	mi := &file_course_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -454,7 +454,7 @@ func (x *GetCourseInfoByIdReq) String() string {
 func (*GetCourseInfoByIdReq) ProtoMessage() {}
 
 func (x *GetCourseInfoByIdReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[9]
+	mi := &file_course_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -467,7 +467,7 @@ func (x *GetCourseInfoByIdReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCourseInfoByIdReq.ProtoReflect.Descriptor instead.
 func (*GetCourseInfoByIdReq) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{9}
+	return file_course_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetCourseInfoByIdReq) GetId() int64 {
@@ -481,13 +481,16 @@ type GetCourseInfoByIdResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	CoverUrl      string                 `protobuf:"bytes,3,opt,name=coverUrl,proto3" json:"coverUrl,omitempty"`            // 封面地址
+	SectionNum    int64                  `protobuf:"varint,4,opt,name=sectionNum,proto3" json:"sectionNum,omitempty"`       // 课程总小节数
+	ValidDuration int64                  `protobuf:"varint,5,opt,name=validDuration,proto3" json:"validDuration,omitempty"` // 有效期，单位月
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetCourseInfoByIdResp) Reset() {
 	*x = GetCourseInfoByIdResp{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[10]
+	mi := &file_course_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -499,7 +502,7 @@ func (x *GetCourseInfoByIdResp) String() string {
 func (*GetCourseInfoByIdResp) ProtoMessage() {}
 
 func (x *GetCourseInfoByIdResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[10]
+	mi := &file_course_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -512,7 +515,7 @@ func (x *GetCourseInfoByIdResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCourseInfoByIdResp.ProtoReflect.Descriptor instead.
 func (*GetCourseInfoByIdResp) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{10}
+	return file_course_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetCourseInfoByIdResp) GetId() int64 {
@@ -529,6 +532,27 @@ func (x *GetCourseInfoByIdResp) GetName() string {
 	return ""
 }
 
+func (x *GetCourseInfoByIdResp) GetCoverUrl() string {
+	if x != nil {
+		return x.CoverUrl
+	}
+	return ""
+}
+
+func (x *GetCourseInfoByIdResp) GetSectionNum() int64 {
+	if x != nil {
+		return x.SectionNum
+	}
+	return 0
+}
+
+func (x *GetCourseInfoByIdResp) GetValidDuration() int64 {
+	if x != nil {
+		return x.ValidDuration
+	}
+	return 0
+}
+
 type BatchQueryCatalogueReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []int64                `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
@@ -538,7 +562,7 @@ type BatchQueryCatalogueReq struct {
 
 func (x *BatchQueryCatalogueReq) Reset() {
 	*x = BatchQueryCatalogueReq{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[11]
+	mi := &file_course_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -550,7 +574,7 @@ func (x *BatchQueryCatalogueReq) String() string {
 func (*BatchQueryCatalogueReq) ProtoMessage() {}
 
 func (x *BatchQueryCatalogueReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[11]
+	mi := &file_course_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -563,7 +587,7 @@ func (x *BatchQueryCatalogueReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchQueryCatalogueReq.ProtoReflect.Descriptor instead.
 func (*BatchQueryCatalogueReq) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{11}
+	return file_course_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *BatchQueryCatalogueReq) GetIds() []int64 {
@@ -577,13 +601,14 @@ type CataSimpleInfo struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	CIndex        int64                  `protobuf:"varint,3,opt,name=cIndex,proto3" json:"cIndex,omitempty"` // 章节排序
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CataSimpleInfo) Reset() {
 	*x = CataSimpleInfo{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[12]
+	mi := &file_course_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -595,7 +620,7 @@ func (x *CataSimpleInfo) String() string {
 func (*CataSimpleInfo) ProtoMessage() {}
 
 func (x *CataSimpleInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[12]
+	mi := &file_course_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -608,7 +633,7 @@ func (x *CataSimpleInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CataSimpleInfo.ProtoReflect.Descriptor instead.
 func (*CataSimpleInfo) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{12}
+	return file_course_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *CataSimpleInfo) GetId() int64 {
@@ -625,6 +650,13 @@ func (x *CataSimpleInfo) GetName() string {
 	return ""
 }
 
+func (x *CataSimpleInfo) GetCIndex() int64 {
+	if x != nil {
+		return x.CIndex
+	}
+	return 0
+}
+
 type BatchQueryCatalogueResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	List          []*CataSimpleInfo      `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`
@@ -634,7 +666,7 @@ type BatchQueryCatalogueResp struct {
 
 func (x *BatchQueryCatalogueResp) Reset() {
 	*x = BatchQueryCatalogueResp{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[13]
+	mi := &file_course_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -646,7 +678,7 @@ func (x *BatchQueryCatalogueResp) String() string {
 func (*BatchQueryCatalogueResp) ProtoMessage() {}
 
 func (x *BatchQueryCatalogueResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[13]
+	mi := &file_course_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -659,7 +691,7 @@ func (x *BatchQueryCatalogueResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchQueryCatalogueResp.ProtoReflect.Descriptor instead.
 func (*BatchQueryCatalogueResp) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{13}
+	return file_course_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *BatchQueryCatalogueResp) GetList() []*CataSimpleInfo {
@@ -679,7 +711,7 @@ type CategoryBasic struct {
 
 func (x *CategoryBasic) Reset() {
 	*x = CategoryBasic{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[14]
+	mi := &file_course_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -691,7 +723,7 @@ func (x *CategoryBasic) String() string {
 func (*CategoryBasic) ProtoMessage() {}
 
 func (x *CategoryBasic) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[14]
+	mi := &file_course_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -704,7 +736,7 @@ func (x *CategoryBasic) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryBasic.ProtoReflect.Descriptor instead.
 func (*CategoryBasic) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{14}
+	return file_course_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CategoryBasic) GetId() int64 {
@@ -730,7 +762,7 @@ type GetAllOfOneLevelResp struct {
 
 func (x *GetAllOfOneLevelResp) Reset() {
 	*x = GetAllOfOneLevelResp{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[15]
+	mi := &file_course_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -742,7 +774,7 @@ func (x *GetAllOfOneLevelResp) String() string {
 func (*GetAllOfOneLevelResp) ProtoMessage() {}
 
 func (x *GetAllOfOneLevelResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[15]
+	mi := &file_course_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -755,7 +787,7 @@ func (x *GetAllOfOneLevelResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllOfOneLevelResp.ProtoReflect.Descriptor instead.
 func (*GetAllOfOneLevelResp) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{15}
+	return file_course_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetAllOfOneLevelResp) GetList() []*CategoryBasic {
@@ -774,7 +806,7 @@ type GetSimpleInfoListReq struct {
 
 func (x *GetSimpleInfoListReq) Reset() {
 	*x = GetSimpleInfoListReq{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[16]
+	mi := &file_course_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -786,7 +818,7 @@ func (x *GetSimpleInfoListReq) String() string {
 func (*GetSimpleInfoListReq) ProtoMessage() {}
 
 func (x *GetSimpleInfoListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[16]
+	mi := &file_course_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -799,7 +831,7 @@ func (x *GetSimpleInfoListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSimpleInfoListReq.ProtoReflect.Descriptor instead.
 func (*GetSimpleInfoListReq) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{16}
+	return file_course_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetSimpleInfoListReq) GetIds() []int64 {
@@ -813,13 +845,16 @@ type CourseSimpleInfo struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	CoverUrl      string                 `protobuf:"bytes,3,opt,name=coverUrl,proto3" json:"coverUrl,omitempty"`            // 封面地址
+	SectionNum    int64                  `protobuf:"varint,4,opt,name=sectionNum,proto3" json:"sectionNum,omitempty"`       // 课程总小节数
+	ValidDuration int64                  `protobuf:"varint,5,opt,name=validDuration,proto3" json:"validDuration,omitempty"` // 有效期，单位月
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CourseSimpleInfo) Reset() {
 	*x = CourseSimpleInfo{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[17]
+	mi := &file_course_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -831,7 +866,7 @@ func (x *CourseSimpleInfo) String() string {
 func (*CourseSimpleInfo) ProtoMessage() {}
 
 func (x *CourseSimpleInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[17]
+	mi := &file_course_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -844,7 +879,7 @@ func (x *CourseSimpleInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CourseSimpleInfo.ProtoReflect.Descriptor instead.
 func (*CourseSimpleInfo) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{17}
+	return file_course_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CourseSimpleInfo) GetId() int64 {
@@ -861,6 +896,27 @@ func (x *CourseSimpleInfo) GetName() string {
 	return ""
 }
 
+func (x *CourseSimpleInfo) GetCoverUrl() string {
+	if x != nil {
+		return x.CoverUrl
+	}
+	return ""
+}
+
+func (x *CourseSimpleInfo) GetSectionNum() int64 {
+	if x != nil {
+		return x.SectionNum
+	}
+	return 0
+}
+
+func (x *CourseSimpleInfo) GetValidDuration() int64 {
+	if x != nil {
+		return x.ValidDuration
+	}
+	return 0
+}
+
 type GetSimpleInfoListResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	List          []*CourseSimpleInfo    `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`
@@ -870,7 +926,7 @@ type GetSimpleInfoListResp struct {
 
 func (x *GetSimpleInfoListResp) Reset() {
 	*x = GetSimpleInfoListResp{}
-	mi := &file_app_course_rpc_course_proto_msgTypes[18]
+	mi := &file_course_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -882,7 +938,7 @@ func (x *GetSimpleInfoListResp) String() string {
 func (*GetSimpleInfoListResp) ProtoMessage() {}
 
 func (x *GetSimpleInfoListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_course_rpc_course_proto_msgTypes[18]
+	mi := &file_course_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -895,7 +951,7 @@ func (x *GetSimpleInfoListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSimpleInfoListResp.ProtoReflect.Descriptor instead.
 func (*GetSimpleInfoListResp) Descriptor() ([]byte, []int) {
-	return file_app_course_rpc_course_proto_rawDescGZIP(), []int{18}
+	return file_course_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetSimpleInfoListResp) GetList() []*CourseSimpleInfo {
@@ -905,11 +961,11 @@ func (x *GetSimpleInfoListResp) GetList() []*CourseSimpleInfo {
 	return nil
 }
 
-var File_app_course_rpc_course_proto protoreflect.FileDescriptor
+var File_course_proto protoreflect.FileDescriptor
 
-const file_app_course_rpc_course_proto_rawDesc = "" +
+const file_course_proto_rawDesc = "" +
 	"\n" +
-	"\x1bapp/course/rpc/course.proto\x12\x06course\"\n" +
+	"\fcourse.proto\x12\x06course\"\n" +
 	"\n" +
 	"\bEmptyReq\"5\n" +
 	"\x13InfoByTeacherIdsReq\x12\x1e\n" +
@@ -945,15 +1001,21 @@ const file_app_course_rpc_course_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\"&\n" +
 	"\x14GetCourseInfoByIdReq\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\";\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\"\x9d\x01\n" +
 	"\x15GetCourseInfoByIdResp\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"*\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
+	"\bcoverUrl\x18\x03 \x01(\tR\bcoverUrl\x12\x1e\n" +
+	"\n" +
+	"sectionNum\x18\x04 \x01(\x03R\n" +
+	"sectionNum\x12$\n" +
+	"\rvalidDuration\x18\x05 \x01(\x03R\rvalidDuration\"*\n" +
 	"\x16BatchQueryCatalogueReq\x12\x10\n" +
-	"\x03ids\x18\x01 \x03(\x03R\x03ids\"4\n" +
+	"\x03ids\x18\x01 \x03(\x03R\x03ids\"L\n" +
 	"\x0eCataSimpleInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"E\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
+	"\x06cIndex\x18\x03 \x01(\x03R\x06cIndex\"E\n" +
 	"\x17BatchQueryCatalogueResp\x12*\n" +
 	"\x04list\x18\x01 \x03(\v2\x16.course.CataSimpleInfoR\x04list\"3\n" +
 	"\rCategoryBasic\x12\x0e\n" +
@@ -962,10 +1024,15 @@ const file_app_course_rpc_course_proto_rawDesc = "" +
 	"\x14GetAllOfOneLevelResp\x12)\n" +
 	"\x04list\x18\x01 \x03(\v2\x15.course.CategoryBasicR\x04list\"(\n" +
 	"\x14GetSimpleInfoListReq\x12\x10\n" +
-	"\x03ids\x18\x01 \x03(\x03R\x03ids\"6\n" +
+	"\x03ids\x18\x01 \x03(\x03R\x03ids\"\x98\x01\n" +
 	"\x10CourseSimpleInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"E\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
+	"\bcoverUrl\x18\x03 \x01(\tR\bcoverUrl\x12\x1e\n" +
+	"\n" +
+	"sectionNum\x18\x04 \x01(\x03R\n" +
+	"sectionNum\x12$\n" +
+	"\rvalidDuration\x18\x05 \x01(\x03R\rvalidDuration\"E\n" +
 	"\x15GetSimpleInfoListResp\x12,\n" +
 	"\x04list\x18\x01 \x03(\v2\x18.course.CourseSimpleInfoR\x04list2\xe7\x04\n" +
 	"\rCourseService\x12M\n" +
@@ -980,19 +1047,19 @@ const file_app_course_rpc_course_proto_rawDesc = "" +
 	"Z\b./courseb\x06proto3"
 
 var (
-	file_app_course_rpc_course_proto_rawDescOnce sync.Once
-	file_app_course_rpc_course_proto_rawDescData []byte
+	file_course_proto_rawDescOnce sync.Once
+	file_course_proto_rawDescData []byte
 )
 
-func file_app_course_rpc_course_proto_rawDescGZIP() []byte {
-	file_app_course_rpc_course_proto_rawDescOnce.Do(func() {
-		file_app_course_rpc_course_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_app_course_rpc_course_proto_rawDesc), len(file_app_course_rpc_course_proto_rawDesc)))
+func file_course_proto_rawDescGZIP() []byte {
+	file_course_proto_rawDescOnce.Do(func() {
+		file_course_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_course_proto_rawDesc), len(file_course_proto_rawDesc)))
 	})
-	return file_app_course_rpc_course_proto_rawDescData
+	return file_course_proto_rawDescData
 }
 
-var file_app_course_rpc_course_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
-var file_app_course_rpc_course_proto_goTypes = []any{
+var file_course_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_course_proto_goTypes = []any{
 	(*EmptyReq)(nil),                // 0: course.EmptyReq
 	(*InfoByTeacherIdsReq)(nil),     // 1: course.InfoByTeacherIdsReq
 	(*InfoByTeacherIdsResp)(nil),    // 2: course.InfoByTeacherIdsResp
@@ -1016,7 +1083,7 @@ var file_app_course_rpc_course_proto_goTypes = []any{
 	nil,                             // 20: course.InfoByTeacherIdsResp.CourseNumsEntry
 	nil,                             // 21: course.MediaUseInfoResp.QuoteNumsEntry
 }
-var file_app_course_rpc_course_proto_depIdxs = []int32{
+var file_course_proto_depIdxs = []int32{
 	19, // 0: course.InfoByTeacherIdsResp.subjectNums:type_name -> course.InfoByTeacherIdsResp.SubjectNumsEntry
 	20, // 1: course.InfoByTeacherIdsResp.courseNums:type_name -> course.InfoByTeacherIdsResp.CourseNumsEntry
 	21, // 2: course.MediaUseInfoResp.quoteNums:type_name -> course.MediaUseInfoResp.QuoteNumsEntry
@@ -1046,26 +1113,26 @@ var file_app_course_rpc_course_proto_depIdxs = []int32{
 	0,  // [0:6] is the sub-list for field type_name
 }
 
-func init() { file_app_course_rpc_course_proto_init() }
-func file_app_course_rpc_course_proto_init() {
-	if File_app_course_rpc_course_proto != nil {
+func init() { file_course_proto_init() }
+func file_course_proto_init() {
+	if File_course_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_course_rpc_course_proto_rawDesc), len(file_app_course_rpc_course_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_course_proto_rawDesc), len(file_course_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_app_course_rpc_course_proto_goTypes,
-		DependencyIndexes: file_app_course_rpc_course_proto_depIdxs,
-		MessageInfos:      file_app_course_rpc_course_proto_msgTypes,
+		GoTypes:           file_course_proto_goTypes,
+		DependencyIndexes: file_course_proto_depIdxs,
+		MessageInfos:      file_course_proto_msgTypes,
 	}.Build()
-	File_app_course_rpc_course_proto = out.File
-	file_app_course_rpc_course_proto_goTypes = nil
-	file_app_course_rpc_course_proto_depIdxs = nil
+	File_course_proto = out.File
+	file_course_proto_goTypes = nil
+	file_course_proto_depIdxs = nil
 }

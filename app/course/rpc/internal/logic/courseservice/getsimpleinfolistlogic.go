@@ -25,7 +25,25 @@ func NewGetSimpleInfoListLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 
 // 查询课程简单信息列表
 func (l *GetSimpleInfoListLogic) GetSimpleInfoList(in *course.GetSimpleInfoListReq) (*course.GetSimpleInfoListResp, error) {
-	// todo: add your logic here and delete this line
+	list, err := l.svcCtx.CourseModel.FindByIds(l.ctx, in.GetIds())
+	if err != nil {
+		return nil, err
+	}
 
-	return &course.GetSimpleInfoListResp{}, nil
+	resp := &course.GetSimpleInfoListResp{
+		List: make([]*course.CourseSimpleInfo, 0, len(list)),
+	}
+	for _, c := range list {
+		info := &course.CourseSimpleInfo{
+			Id:            c.Id,
+			Name:          c.Name,
+			CoverUrl:      c.CoverUrl,
+			ValidDuration: c.ValidDuration,
+		}
+		if c.SectionNum.Valid {
+			info.SectionNum = c.SectionNum.Int64
+		}
+		resp.List = append(resp.List, info)
+	}
+	return resp, nil
 }

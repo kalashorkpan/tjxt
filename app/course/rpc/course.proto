@@ -68,6 +68,9 @@ message GetCourseInfoByIdReq {
 message GetCourseInfoByIdResp {
   int64 id = 1;
   string name = 2;
+  string coverUrl = 3;      // 封面地址
+  int64 sectionNum = 4;     // 课程总小节数
+  int64 validDuration = 5;  // 有效期，单位月
 }
 
 message BatchQueryCatalogueReq {
@@ -77,6 +80,7 @@ message BatchQueryCatalogueReq {
 message CataSimpleInfo {
   int64 id = 1;
   string name = 2;
+  int64 cIndex = 3;  // 章节排序
 }
 
 message BatchQueryCatalogueResp {
@@ -99,6 +103,9 @@ message GetSimpleInfoListReq {
 message CourseSimpleInfo {
   int64 id = 1;
   string name = 2;
+  string coverUrl = 3;     // 封面地址
+  int64 sectionNum = 4;    // 课程总小节数
+  int64 validDuration = 5; // 有效期，单位月
 }
 
 message GetSimpleInfoListResp {

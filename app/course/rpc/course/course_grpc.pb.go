@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v5.28.2
-// source: app/course/rpc/course.proto
+// source: course.proto
 
 package course
 
@@ -403,5 +403,5 @@ var CourseService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "app/course/rpc/course.proto",
+	Metadata: "course.proto",
 }

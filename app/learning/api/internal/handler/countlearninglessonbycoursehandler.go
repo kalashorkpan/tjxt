@@ -7,14 +7,16 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest/pathvar"
 	"tianji/app/learning/api/internal/logic"
 	"tianji/app/learning/api/internal/svc"
 )
 
 func countLearningLessonByCourseHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		courseId := pathvar.Vars(r)["courseId"]
 		l := logic.NewCountLearningLessonByCourseLogic(r.Context(), svcCtx)
-		resp, err := l.CountLearningLessonByCourse()
+		resp, err := l.CountLearningLessonByCourse(courseId)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {
