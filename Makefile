@@ -1,4 +1,4 @@
-.PHONY: gen gen-api gen-rpc gen-model build test tidy run-dev run-api run-rpc run-gateway
+.PHONY: gen gen-api gen-rpc gen-model build test tidy run-dev run-api run-rpc run-gateway up-infra init-db down-infra
 
 # goctl 路径，默认从 GOPATH/bin 查找
 GOCTL := $(shell go env GOPATH)/bin/goctl
@@ -60,3 +60,15 @@ run-rpc:
 # 启动 Nginx 网关（需先 run-api，且本机 docker daemon 运行）
 run-gateway:
 	docker compose -f deployments/nginx/docker-compose.yml up -d
+
+# 一键拉起基础设施（MySQL/Redis/Etcd/RabbitMQ/DTM）
+up-infra:
+	docker compose -f deployments/infra/docker-compose.yml up -d
+
+# 初始化业务库表结构（需先 up-infra）
+init-db:
+	./scripts/init_db.sh
+
+# 停止基础设施
+down-infra:
+	docker compose -f deployments/infra/docker-compose.yml down

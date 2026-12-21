@@ -137,4 +137,6 @@ make gen-model DDL=app/user/model/user.sql DIR=app/user/model
 - [x] DTM 事务接入（trade 下单 SAGA / pay 回调 MSG，barrier 防悬挂）
 - [x] Asynq 定时任务（退款轮询 + 订单超时关闭，替换手写 ticker）
 - [x] RabbitMQ 异步消息（报名/退课事件，MQ 主 + RPC 兜底）
-- [ ] 部署编排
+- [x] 部署编排（基础设施一键编排 + 建库脚本，见 `docs/验收报告.md`）
+
+> 6 阶段计划全部闭环，静态验收通过（空壳 0 / build / vet）。端到端联调流程见 `docs/验收报告.md`。

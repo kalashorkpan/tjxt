@@ -4,6 +4,8 @@
 # 说明：开发/测试用 boltdb 内嵌存储（零外部依赖）；
 #       生产建议切换 MySQL 存储并初始化 db/dtm_barrier.sql。
 # DTM HTTP API：http://127.0.0.1:36789/api/dtmsvr
+# 注意：本文件仅单独拉起 DTM；若已用 deployments/infra/docker-compose.yml
+#       （已含 DTM），请勿重复启动，避免端口冲突。二者二选一。
 # ============================================================
 services:
   dtm:

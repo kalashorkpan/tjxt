@@ -1,0 +1,79 @@
+# ============================================================
+# 天机学堂 · 基础设施一键编排
+# 用法：docker compose -f deployments/infra/docker-compose.yml up -d
+# 包含：MySQL(业务库) / Redis / Etcd / RabbitMQ / DTM
+# 初始化数据库表结构：./scripts/init_db.sh
+# ============================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: tianji-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: tj_user
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: tianji-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.16
+    container_name: tianji-etcd
+    environment:
+      ETCD_ADVERTISE_CLIENT_URLS: http://0.0.0.0:2379
+      ETCD_LISTEN_CLIENT_URLS: http://0.0.0.0:2379
+      ETCD_NAME: default
+    ports:
+      - "2379:2379"
+    volumes:
+      - etcd_data:/etcd-data
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: tianji-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
+
+  dtm:
+    image: dtm-labs/dtm:latest
+    container_name: tianji-dtm
+    ports:
+      - "36789:36789"
+      - "36790:36790"
+    environment:
+      DTM_STORE_DRIVER: bolt
+      DTM_STORE_HOST: /app/data/dtm.bolt
+      DTM_HTTP_PORT: 36789
+      DTM_GRPC_PORT: 36790
+      DTM_LOG_LEVEL: info
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  redis_data:
+  etcd_data:
+  rabbitmq_data:
