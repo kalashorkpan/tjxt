@@ -28,6 +28,7 @@ type CartsDeleteDTO struct {
 
 type CouponDiscountVO struct {
 	Ids            []int64         `json:"ids"`
+	Rules          []string        `json:"rules,optional"`
 	DiscountAmount int64           `json:"discountAmount"`
 	DiscountDetail map[int64]int64 `json:"discountDetail"`
 }

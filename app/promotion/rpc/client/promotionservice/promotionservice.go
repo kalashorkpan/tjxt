@@ -15,12 +15,14 @@ import (
 
 type (
 	CouponDiscount                 = promotion.CouponDiscount
+	DiscountDetail                 = promotion.DiscountDetail
 	EmptyReq                       = promotion.EmptyReq
 	FindDiscountSolutionReq        = promotion.FindDiscountSolutionReq
 	FindDiscountSolutionResp       = promotion.FindDiscountSolutionResp
 	OrderCourse                    = promotion.OrderCourse
 	QueryDiscountDetailByOrderReq  = promotion.QueryDiscountDetailByOrderReq
 	QueryDiscountDetailByOrderResp = promotion.QueryDiscountDetailByOrderResp
+	QueryDiscountRulesReq          = promotion.QueryDiscountRulesReq
 	QueryDiscountRulesResp         = promotion.QueryDiscountRulesResp
 	RefundCouponReq                = promotion.RefundCouponReq
 	RefundCouponResp               = promotion.RefundCouponResp
@@ -37,7 +39,7 @@ type (
 		// 退还优惠券
 		RefundCoupon(ctx context.Context, in *RefundCouponReq, opts ...grpc.CallOption) (*RefundCouponResp, error)
 		// 查询优惠规则
-		QueryDiscountRules(ctx context.Context, in *EmptyReq, opts ...grpc.CallOption) (*QueryDiscountRulesResp, error)
+		QueryDiscountRules(ctx context.Context, in *QueryDiscountRulesReq, opts ...grpc.CallOption) (*QueryDiscountRulesResp, error)
 	}
 
 	defaultPromotionService struct {
@@ -76,7 +78,7 @@ func (m *defaultPromotionService) RefundCoupon(ctx context.Context, in *RefundCo
 }
 
 // 查询优惠规则
-func (m *defaultPromotionService) QueryDiscountRules(ctx context.Context, in *EmptyReq, opts ...grpc.CallOption) (*QueryDiscountRulesResp, error) {
+func (m *defaultPromotionService) QueryDiscountRules(ctx context.Context, in *QueryDiscountRulesReq, opts ...grpc.CallOption) (*QueryDiscountRulesResp, error) {
 	client := promotion.NewPromotionServiceClient(m.cli.Conn())
 	return client.QueryDiscountRules(ctx, in, opts...)
 }

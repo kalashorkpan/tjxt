@@ -8,17 +8,19 @@ import (
 )
 
 type ServiceContext struct {
-	Config          config.Config
-	UserCouponModel model.UserCouponModel
-	CouponModel     model.CouponModel
+	Config           config.Config
+	UserCouponModel  model.UserCouponModel
+	CouponModel      model.CouponModel
+	CouponScopeModel model.CouponScopeModel
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	conn := sqlx.NewMysql(c.Mysql.DataSource)
 
 	return &ServiceContext{
-		Config:          c,
-		UserCouponModel: model.NewUserCouponModel(conn, c.Cache),
-		CouponModel:     model.NewCouponModel(conn, c.Cache),
+		Config:           c,
+		UserCouponModel:  model.NewUserCouponModel(conn, c.Cache),
+		CouponModel:      model.NewCouponModel(conn, c.Cache),
+		CouponScopeModel: model.NewCouponScopeModel(conn, c.Cache),
 	}
 }

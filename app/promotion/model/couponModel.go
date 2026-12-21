@@ -17,6 +17,8 @@ type (
 		couponModel
 		// IncrUsedNum 更新已使用数量（delta 为增减量：核销 +1，退还 -1）
 		IncrUsedNum(ctx context.Context, couponIds []int64, delta int64) error
+		// FindByIds 批量查询优惠券模板
+		FindByIds(ctx context.Context, ids []int64) ([]*Coupon, error)
 	}
 
 	customCouponModel struct {
@@ -44,4 +46,22 @@ func (m *customCouponModel) IncrUsedNum(ctx context.Context, couponIds []int64, 
 	}
 	_, err := m.ExecNoCacheCtx(ctx, query, args...)
 	return err
+}
+
+// FindByIds 批量查询优惠券模板。
+func (m *customCouponModel) FindByIds(ctx context.Context, ids []int64) ([]*Coupon, error) {
+	if len(ids) == 0 {
+		return nil, nil
+	}
+	query := fmt.Sprintf("select %s from %s where `id` in (%s)", couponRows, m.table, placeholders(len(ids)))
+	args := make([]interface{}, 0, len(ids))
+	for _, id := range ids {
+		args = append(args, id)
+	}
+	var resp []*Coupon
+	err := m.QueryRowsNoCacheCtx(ctx, &resp, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
 }

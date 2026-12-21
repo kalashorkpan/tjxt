@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v5.28.2
-// source: app/promotion/rpc/promotion.proto
+// source: promotion.proto
 
 package promotion
 
@@ -41,7 +41,7 @@ type PromotionServiceClient interface {
 	// 退还优惠券
 	RefundCoupon(ctx context.Context, in *RefundCouponReq, opts ...grpc.CallOption) (*RefundCouponResp, error)
 	// 查询优惠规则
-	QueryDiscountRules(ctx context.Context, in *EmptyReq, opts ...grpc.CallOption) (*QueryDiscountRulesResp, error)
+	QueryDiscountRules(ctx context.Context, in *QueryDiscountRulesReq, opts ...grpc.CallOption) (*QueryDiscountRulesResp, error)
 }
 
 type promotionServiceClient struct {
@@ -92,7 +92,7 @@ func (c *promotionServiceClient) RefundCoupon(ctx context.Context, in *RefundCou
 	return out, nil
 }
 
-func (c *promotionServiceClient) QueryDiscountRules(ctx context.Context, in *EmptyReq, opts ...grpc.CallOption) (*QueryDiscountRulesResp, error) {
+func (c *promotionServiceClient) QueryDiscountRules(ctx context.Context, in *QueryDiscountRulesReq, opts ...grpc.CallOption) (*QueryDiscountRulesResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(QueryDiscountRulesResp)
 	err := c.cc.Invoke(ctx, PromotionService_QueryDiscountRules_FullMethodName, in, out, cOpts...)
@@ -117,7 +117,7 @@ type PromotionServiceServer interface {
 	// 退还优惠券
 	RefundCoupon(context.Context, *RefundCouponReq) (*RefundCouponResp, error)
 	// 查询优惠规则
-	QueryDiscountRules(context.Context, *EmptyReq) (*QueryDiscountRulesResp, error)
+	QueryDiscountRules(context.Context, *QueryDiscountRulesReq) (*QueryDiscountRulesResp, error)
 	mustEmbedUnimplementedPromotionServiceServer()
 }
 
@@ -140,7 +140,7 @@ func (UnimplementedPromotionServiceServer) WriteOffCoupon(context.Context, *Writ
 func (UnimplementedPromotionServiceServer) RefundCoupon(context.Context, *RefundCouponReq) (*RefundCouponResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method RefundCoupon not implemented")
 }
-func (UnimplementedPromotionServiceServer) QueryDiscountRules(context.Context, *EmptyReq) (*QueryDiscountRulesResp, error) {
+func (UnimplementedPromotionServiceServer) QueryDiscountRules(context.Context, *QueryDiscountRulesReq) (*QueryDiscountRulesResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryDiscountRules not implemented")
 }
 func (UnimplementedPromotionServiceServer) mustEmbedUnimplementedPromotionServiceServer() {}
@@ -237,7 +237,7 @@ func _PromotionService_RefundCoupon_Handler(srv interface{}, ctx context.Context
 }
 
 func _PromotionService_QueryDiscountRules_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EmptyReq)
+	in := new(QueryDiscountRulesReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -249,7 +249,7 @@ func _PromotionService_QueryDiscountRules_Handler(srv interface{}, ctx context.C
 		FullMethod: PromotionService_QueryDiscountRules_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PromotionServiceServer).QueryDiscountRules(ctx, req.(*EmptyReq))
+		return srv.(PromotionServiceServer).QueryDiscountRules(ctx, req.(*QueryDiscountRulesReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -283,5 +283,5 @@ var PromotionService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "app/promotion/rpc/promotion.proto",
+	Metadata: "promotion.proto",
 }

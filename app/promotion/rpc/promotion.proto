@@ -15,23 +15,43 @@ service PromotionService {
   // 退还优惠券
   rpc RefundCoupon(RefundCouponReq) returns (RefundCouponResp);
   // 查询优惠规则
-  rpc QueryDiscountRules(EmptyReq) returns (QueryDiscountRulesResp);
+  rpc QueryDiscountRules(QueryDiscountRulesReq) returns (QueryDiscountRulesResp);
 }
 
 message EmptyReq {}
 
 message OrderCourse {
-  int64 courseId = 1;
-  double price = 2;
+  int64 courseId = 1; // 课程id
+  int64 cateId = 2;   // 课程三级分类id（限定范围券需要）
+  int64 price = 3;    // 课程价格，单位分
 }
 
 message FindDiscountSolutionReq {
-  repeated OrderCourse courses = 1;
+  int64 userId = 1;                    // 用户id（查询我的优惠券）
+  repeated OrderCourse courses = 2;    // 订单课程
 }
 
+message QueryDiscountRulesReq {
+  int64 userId = 1;                    // 用户id
+  repeated int64 userCouponIds = 2;    // 用户优惠券id集合
+}
+
+message QueryDiscountRulesResp {
+  repeated string rules = 1;
+}
+
+// 优惠明细：课程id -> 优惠金额
+message DiscountDetail {
+  int64 courseId = 1;
+  int64 discount = 2;
+}
+
+// 优惠方案（对齐 Java CouponDiscountDTO）
 message CouponDiscount {
-  int64 userCouponId = 1;
-  int32 discountAmount = 2;
+  repeated int64 userCouponIds = 1;          // 用户优惠券id集合
+  repeated string rules = 2;                  // 优惠券规则描述
+  int64 discountAmount = 3;                   // 本方案最大优惠金额
+  repeated DiscountDetail discountDetail = 4; // 优惠明细（课程id -> 优惠金额）
 }
 
 message FindDiscountSolutionResp {
@@ -39,13 +59,15 @@ message FindDiscountSolutionResp {
 }
 
 message QueryDiscountDetailByOrderReq {
-  repeated int64 courseIds = 1;
-  repeated int64 couponIds = 2;
+  repeated OrderCourse courses = 1; // 订单课程（含分类、价格）
+  repeated int64 couponIds = 2;     // 用户优惠券id集合
 }
 
 message QueryDiscountDetailByOrderResp {
-  int64 userCouponId = 1;
-  int32 discountAmount = 2;
+  repeated int64 userCouponIds = 1;          // 用户优惠券id集合
+  repeated string rules = 2;                  // 优惠券规则描述
+  int64 discountAmount = 3;                   // 优惠总金额
+  repeated DiscountDetail discountDetail = 4; // 优惠明细（课程id -> 优惠金额）
 }
 
 message WriteOffCouponReq {
@@ -60,6 +82,3 @@ message RefundCouponReq {
 
 message RefundCouponResp {}
 
-message QueryDiscountRulesResp {
-  repeated string rules = 1;
-}

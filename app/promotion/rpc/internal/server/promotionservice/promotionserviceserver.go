@@ -48,7 +48,7 @@ func (s *PromotionServiceServer) RefundCoupon(ctx context.Context, in *promotion
 }
 
 // 查询优惠规则
-func (s *PromotionServiceServer) QueryDiscountRules(ctx context.Context, in *promotion.EmptyReq) (*promotion.QueryDiscountRulesResp, error) {
+func (s *PromotionServiceServer) QueryDiscountRules(ctx context.Context, in *promotion.QueryDiscountRulesReq) (*promotion.QueryDiscountRulesResp, error) {
 	l := promotionservicelogic.NewQueryDiscountRulesLogic(ctx, s.svcCtx)
 	return l.QueryDiscountRules(in)
 }

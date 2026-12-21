@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v5.28.2
-// source: app/promotion/rpc/promotion.proto
+// source: promotion.proto
 
 package promotion
 
@@ -29,7 +29,7 @@ type EmptyReq struct {
 
 func (x *EmptyReq) Reset() {
 	*x = EmptyReq{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[0]
+	mi := &file_promotion_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -41,7 +41,7 @@ func (x *EmptyReq) String() string {
 func (*EmptyReq) ProtoMessage() {}
 
 func (x *EmptyReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[0]
+	mi := &file_promotion_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -54,20 +54,21 @@ func (x *EmptyReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmptyReq.ProtoReflect.Descriptor instead.
 func (*EmptyReq) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{0}
+	return file_promotion_proto_rawDescGZIP(), []int{0}
 }
 
 type OrderCourse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	CourseId      int64                  `protobuf:"varint,1,opt,name=courseId,proto3" json:"courseId,omitempty"`
-	Price         float64                `protobuf:"fixed64,2,opt,name=price,proto3" json:"price,omitempty"`
+	CourseId      int64                  `protobuf:"varint,1,opt,name=courseId,proto3" json:"courseId,omitempty"` // 课程id
+	CateId        int64                  `protobuf:"varint,2,opt,name=cateId,proto3" json:"cateId,omitempty"`     // 课程三级分类id（限定范围券需要）
+	Price         int64                  `protobuf:"varint,3,opt,name=price,proto3" json:"price,omitempty"`       // 课程价格，单位分
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OrderCourse) Reset() {
 	*x = OrderCourse{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[1]
+	mi := &file_promotion_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -79,7 +80,7 @@ func (x *OrderCourse) String() string {
 func (*OrderCourse) ProtoMessage() {}
 
 func (x *OrderCourse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[1]
+	mi := &file_promotion_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -92,7 +93,7 @@ func (x *OrderCourse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderCourse.ProtoReflect.Descriptor instead.
 func (*OrderCourse) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{1}
+	return file_promotion_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *OrderCourse) GetCourseId() int64 {
@@ -102,7 +103,14 @@ func (x *OrderCourse) GetCourseId() int64 {
 	return 0
 }
 
-func (x *OrderCourse) GetPrice() float64 {
+func (x *OrderCourse) GetCateId() int64 {
+	if x != nil {
+		return x.CateId
+	}
+	return 0
+}
+
+func (x *OrderCourse) GetPrice() int64 {
 	if x != nil {
 		return x.Price
 	}
@@ -111,14 +119,15 @@ func (x *OrderCourse) GetPrice() float64 {
 
 type FindDiscountSolutionReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Courses       []*OrderCourse         `protobuf:"bytes,1,rep,name=courses,proto3" json:"courses,omitempty"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=userId,proto3" json:"userId,omitempty"`  // 用户id（查询我的优惠券）
+	Courses       []*OrderCourse         `protobuf:"bytes,2,rep,name=courses,proto3" json:"courses,omitempty"` // 订单课程
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FindDiscountSolutionReq) Reset() {
 	*x = FindDiscountSolutionReq{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[2]
+	mi := &file_promotion_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -130,7 +139,7 @@ func (x *FindDiscountSolutionReq) String() string {
 func (*FindDiscountSolutionReq) ProtoMessage() {}
 
 func (x *FindDiscountSolutionReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[2]
+	mi := &file_promotion_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -143,7 +152,14 @@ func (x *FindDiscountSolutionReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindDiscountSolutionReq.ProtoReflect.Descriptor instead.
 func (*FindDiscountSolutionReq) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{2}
+	return file_promotion_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *FindDiscountSolutionReq) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
 }
 
 func (x *FindDiscountSolutionReq) GetCourses() []*OrderCourse {
@@ -153,17 +169,169 @@ func (x *FindDiscountSolutionReq) GetCourses() []*OrderCourse {
 	return nil
 }
 
+type QueryDiscountRulesReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=userId,proto3" json:"userId,omitempty"`                      // 用户id
+	UserCouponIds []int64                `protobuf:"varint,2,rep,packed,name=userCouponIds,proto3" json:"userCouponIds,omitempty"` // 用户优惠券id集合
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryDiscountRulesReq) Reset() {
+	*x = QueryDiscountRulesReq{}
+	mi := &file_promotion_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryDiscountRulesReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryDiscountRulesReq) ProtoMessage() {}
+
+func (x *QueryDiscountRulesReq) ProtoReflect() protoreflect.Message {
+	mi := &file_promotion_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryDiscountRulesReq.ProtoReflect.Descriptor instead.
+func (*QueryDiscountRulesReq) Descriptor() ([]byte, []int) {
+	return file_promotion_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *QueryDiscountRulesReq) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *QueryDiscountRulesReq) GetUserCouponIds() []int64 {
+	if x != nil {
+		return x.UserCouponIds
+	}
+	return nil
+}
+
+type QueryDiscountRulesResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Rules         []string               `protobuf:"bytes,1,rep,name=rules,proto3" json:"rules,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryDiscountRulesResp) Reset() {
+	*x = QueryDiscountRulesResp{}
+	mi := &file_promotion_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryDiscountRulesResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryDiscountRulesResp) ProtoMessage() {}
+
+func (x *QueryDiscountRulesResp) ProtoReflect() protoreflect.Message {
+	mi := &file_promotion_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryDiscountRulesResp.ProtoReflect.Descriptor instead.
+func (*QueryDiscountRulesResp) Descriptor() ([]byte, []int) {
+	return file_promotion_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *QueryDiscountRulesResp) GetRules() []string {
+	if x != nil {
+		return x.Rules
+	}
+	return nil
+}
+
+// 优惠明细：课程id -> 优惠金额
+type DiscountDetail struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CourseId      int64                  `protobuf:"varint,1,opt,name=courseId,proto3" json:"courseId,omitempty"`
+	Discount      int64                  `protobuf:"varint,2,opt,name=discount,proto3" json:"discount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiscountDetail) Reset() {
+	*x = DiscountDetail{}
+	mi := &file_promotion_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiscountDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiscountDetail) ProtoMessage() {}
+
+func (x *DiscountDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_promotion_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiscountDetail.ProtoReflect.Descriptor instead.
+func (*DiscountDetail) Descriptor() ([]byte, []int) {
+	return file_promotion_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *DiscountDetail) GetCourseId() int64 {
+	if x != nil {
+		return x.CourseId
+	}
+	return 0
+}
+
+func (x *DiscountDetail) GetDiscount() int64 {
+	if x != nil {
+		return x.Discount
+	}
+	return 0
+}
+
+// 优惠方案（对齐 Java CouponDiscountDTO）
 type CouponDiscount struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
-	UserCouponId   int64                  `protobuf:"varint,1,opt,name=userCouponId,proto3" json:"userCouponId,omitempty"`
-	DiscountAmount int32                  `protobuf:"varint,2,opt,name=discountAmount,proto3" json:"discountAmount,omitempty"`
+	UserCouponIds  []int64                `protobuf:"varint,1,rep,packed,name=userCouponIds,proto3" json:"userCouponIds,omitempty"` // 用户优惠券id集合
+	Rules          []string               `protobuf:"bytes,2,rep,name=rules,proto3" json:"rules,omitempty"`                         // 优惠券规则描述
+	DiscountAmount int64                  `protobuf:"varint,3,opt,name=discountAmount,proto3" json:"discountAmount,omitempty"`      // 本方案最大优惠金额
+	DiscountDetail []*DiscountDetail      `protobuf:"bytes,4,rep,name=discountDetail,proto3" json:"discountDetail,omitempty"`       // 优惠明细（课程id -> 优惠金额）
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *CouponDiscount) Reset() {
 	*x = CouponDiscount{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[3]
+	mi := &file_promotion_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -175,7 +343,7 @@ func (x *CouponDiscount) String() string {
 func (*CouponDiscount) ProtoMessage() {}
 
 func (x *CouponDiscount) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[3]
+	mi := &file_promotion_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -188,21 +356,35 @@ func (x *CouponDiscount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CouponDiscount.ProtoReflect.Descriptor instead.
 func (*CouponDiscount) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{3}
+	return file_promotion_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *CouponDiscount) GetUserCouponId() int64 {
+func (x *CouponDiscount) GetUserCouponIds() []int64 {
 	if x != nil {
-		return x.UserCouponId
+		return x.UserCouponIds
 	}
-	return 0
+	return nil
 }
 
-func (x *CouponDiscount) GetDiscountAmount() int32 {
+func (x *CouponDiscount) GetRules() []string {
+	if x != nil {
+		return x.Rules
+	}
+	return nil
+}
+
+func (x *CouponDiscount) GetDiscountAmount() int64 {
 	if x != nil {
 		return x.DiscountAmount
 	}
 	return 0
+}
+
+func (x *CouponDiscount) GetDiscountDetail() []*DiscountDetail {
+	if x != nil {
+		return x.DiscountDetail
+	}
+	return nil
 }
 
 type FindDiscountSolutionResp struct {
@@ -214,7 +396,7 @@ type FindDiscountSolutionResp struct {
 
 func (x *FindDiscountSolutionResp) Reset() {
 	*x = FindDiscountSolutionResp{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[4]
+	mi := &file_promotion_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -226,7 +408,7 @@ func (x *FindDiscountSolutionResp) String() string {
 func (*FindDiscountSolutionResp) ProtoMessage() {}
 
 func (x *FindDiscountSolutionResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[4]
+	mi := &file_promotion_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -239,7 +421,7 @@ func (x *FindDiscountSolutionResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindDiscountSolutionResp.ProtoReflect.Descriptor instead.
 func (*FindDiscountSolutionResp) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{4}
+	return file_promotion_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *FindDiscountSolutionResp) GetList() []*CouponDiscount {
@@ -251,15 +433,15 @@ func (x *FindDiscountSolutionResp) GetList() []*CouponDiscount {
 
 type QueryDiscountDetailByOrderReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	CourseIds     []int64                `protobuf:"varint,1,rep,packed,name=courseIds,proto3" json:"courseIds,omitempty"`
-	CouponIds     []int64                `protobuf:"varint,2,rep,packed,name=couponIds,proto3" json:"couponIds,omitempty"`
+	Courses       []*OrderCourse         `protobuf:"bytes,1,rep,name=courses,proto3" json:"courses,omitempty"`             // 订单课程（含分类、价格）
+	CouponIds     []int64                `protobuf:"varint,2,rep,packed,name=couponIds,proto3" json:"couponIds,omitempty"` // 用户优惠券id集合
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *QueryDiscountDetailByOrderReq) Reset() {
 	*x = QueryDiscountDetailByOrderReq{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[5]
+	mi := &file_promotion_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -271,7 +453,7 @@ func (x *QueryDiscountDetailByOrderReq) String() string {
 func (*QueryDiscountDetailByOrderReq) ProtoMessage() {}
 
 func (x *QueryDiscountDetailByOrderReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[5]
+	mi := &file_promotion_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -284,12 +466,12 @@ func (x *QueryDiscountDetailByOrderReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryDiscountDetailByOrderReq.ProtoReflect.Descriptor instead.
 func (*QueryDiscountDetailByOrderReq) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{5}
+	return file_promotion_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *QueryDiscountDetailByOrderReq) GetCourseIds() []int64 {
+func (x *QueryDiscountDetailByOrderReq) GetCourses() []*OrderCourse {
 	if x != nil {
-		return x.CourseIds
+		return x.Courses
 	}
 	return nil
 }
@@ -303,15 +485,17 @@ func (x *QueryDiscountDetailByOrderReq) GetCouponIds() []int64 {
 
 type QueryDiscountDetailByOrderResp struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
-	UserCouponId   int64                  `protobuf:"varint,1,opt,name=userCouponId,proto3" json:"userCouponId,omitempty"`
-	DiscountAmount int32                  `protobuf:"varint,2,opt,name=discountAmount,proto3" json:"discountAmount,omitempty"`
+	UserCouponIds  []int64                `protobuf:"varint,1,rep,packed,name=userCouponIds,proto3" json:"userCouponIds,omitempty"` // 用户优惠券id集合
+	Rules          []string               `protobuf:"bytes,2,rep,name=rules,proto3" json:"rules,omitempty"`                         // 优惠券规则描述
+	DiscountAmount int64                  `protobuf:"varint,3,opt,name=discountAmount,proto3" json:"discountAmount,omitempty"`      // 优惠总金额
+	DiscountDetail []*DiscountDetail      `protobuf:"bytes,4,rep,name=discountDetail,proto3" json:"discountDetail,omitempty"`       // 优惠明细（课程id -> 优惠金额）
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *QueryDiscountDetailByOrderResp) Reset() {
 	*x = QueryDiscountDetailByOrderResp{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[6]
+	mi := &file_promotion_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -323,7 +507,7 @@ func (x *QueryDiscountDetailByOrderResp) String() string {
 func (*QueryDiscountDetailByOrderResp) ProtoMessage() {}
 
 func (x *QueryDiscountDetailByOrderResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[6]
+	mi := &file_promotion_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -336,21 +520,35 @@ func (x *QueryDiscountDetailByOrderResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryDiscountDetailByOrderResp.ProtoReflect.Descriptor instead.
 func (*QueryDiscountDetailByOrderResp) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{6}
+	return file_promotion_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *QueryDiscountDetailByOrderResp) GetUserCouponId() int64 {
+func (x *QueryDiscountDetailByOrderResp) GetUserCouponIds() []int64 {
 	if x != nil {
-		return x.UserCouponId
+		return x.UserCouponIds
 	}
-	return 0
+	return nil
 }
 
-func (x *QueryDiscountDetailByOrderResp) GetDiscountAmount() int32 {
+func (x *QueryDiscountDetailByOrderResp) GetRules() []string {
+	if x != nil {
+		return x.Rules
+	}
+	return nil
+}
+
+func (x *QueryDiscountDetailByOrderResp) GetDiscountAmount() int64 {
 	if x != nil {
 		return x.DiscountAmount
 	}
 	return 0
+}
+
+func (x *QueryDiscountDetailByOrderResp) GetDiscountDetail() []*DiscountDetail {
+	if x != nil {
+		return x.DiscountDetail
+	}
+	return nil
 }
 
 type WriteOffCouponReq struct {
@@ -362,7 +560,7 @@ type WriteOffCouponReq struct {
 
 func (x *WriteOffCouponReq) Reset() {
 	*x = WriteOffCouponReq{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[7]
+	mi := &file_promotion_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -374,7 +572,7 @@ func (x *WriteOffCouponReq) String() string {
 func (*WriteOffCouponReq) ProtoMessage() {}
 
 func (x *WriteOffCouponReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[7]
+	mi := &file_promotion_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -387,7 +585,7 @@ func (x *WriteOffCouponReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteOffCouponReq.ProtoReflect.Descriptor instead.
 func (*WriteOffCouponReq) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{7}
+	return file_promotion_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *WriteOffCouponReq) GetCouponIds() []int64 {
@@ -405,7 +603,7 @@ type WriteOffCouponResp struct {
 
 func (x *WriteOffCouponResp) Reset() {
 	*x = WriteOffCouponResp{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[8]
+	mi := &file_promotion_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -417,7 +615,7 @@ func (x *WriteOffCouponResp) String() string {
 func (*WriteOffCouponResp) ProtoMessage() {}
 
 func (x *WriteOffCouponResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[8]
+	mi := &file_promotion_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -430,7 +628,7 @@ func (x *WriteOffCouponResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteOffCouponResp.ProtoReflect.Descriptor instead.
 func (*WriteOffCouponResp) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{8}
+	return file_promotion_proto_rawDescGZIP(), []int{11}
 }
 
 type RefundCouponReq struct {
@@ -442,7 +640,7 @@ type RefundCouponReq struct {
 
 func (x *RefundCouponReq) Reset() {
 	*x = RefundCouponReq{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[9]
+	mi := &file_promotion_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -454,7 +652,7 @@ func (x *RefundCouponReq) String() string {
 func (*RefundCouponReq) ProtoMessage() {}
 
 func (x *RefundCouponReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[9]
+	mi := &file_promotion_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -467,7 +665,7 @@ func (x *RefundCouponReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundCouponReq.ProtoReflect.Descriptor instead.
 func (*RefundCouponReq) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{9}
+	return file_promotion_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *RefundCouponReq) GetCouponIds() []int64 {
@@ -485,7 +683,7 @@ type RefundCouponResp struct {
 
 func (x *RefundCouponResp) Reset() {
 	*x = RefundCouponResp{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[10]
+	mi := &file_promotion_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -497,7 +695,7 @@ func (x *RefundCouponResp) String() string {
 func (*RefundCouponResp) ProtoMessage() {}
 
 func (x *RefundCouponResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[10]
+	mi := &file_promotion_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -510,158 +708,131 @@ func (x *RefundCouponResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundCouponResp.ProtoReflect.Descriptor instead.
 func (*RefundCouponResp) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{10}
+	return file_promotion_proto_rawDescGZIP(), []int{13}
 }
 
-type QueryDiscountRulesResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Rules         []string               `protobuf:"bytes,1,rep,name=rules,proto3" json:"rules,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
+var File_promotion_proto protoreflect.FileDescriptor
 
-func (x *QueryDiscountRulesResp) Reset() {
-	*x = QueryDiscountRulesResp{}
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QueryDiscountRulesResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QueryDiscountRulesResp) ProtoMessage() {}
-
-func (x *QueryDiscountRulesResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_promotion_rpc_promotion_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QueryDiscountRulesResp.ProtoReflect.Descriptor instead.
-func (*QueryDiscountRulesResp) Descriptor() ([]byte, []int) {
-	return file_app_promotion_rpc_promotion_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *QueryDiscountRulesResp) GetRules() []string {
-	if x != nil {
-		return x.Rules
-	}
-	return nil
-}
-
-var File_app_promotion_rpc_promotion_proto protoreflect.FileDescriptor
-
-const file_app_promotion_rpc_promotion_proto_rawDesc = "" +
+const file_promotion_proto_rawDesc = "" +
 	"\n" +
-	"!app/promotion/rpc/promotion.proto\x12\tpromotion\"\n" +
+	"\x0fpromotion.proto\x12\tpromotion\"\n" +
 	"\n" +
-	"\bEmptyReq\"?\n" +
+	"\bEmptyReq\"W\n" +
 	"\vOrderCourse\x12\x1a\n" +
-	"\bcourseId\x18\x01 \x01(\x03R\bcourseId\x12\x14\n" +
-	"\x05price\x18\x02 \x01(\x01R\x05price\"K\n" +
-	"\x17FindDiscountSolutionReq\x120\n" +
-	"\acourses\x18\x01 \x03(\v2\x16.promotion.OrderCourseR\acourses\"\\\n" +
-	"\x0eCouponDiscount\x12\"\n" +
-	"\fuserCouponId\x18\x01 \x01(\x03R\fuserCouponId\x12&\n" +
-	"\x0ediscountAmount\x18\x02 \x01(\x05R\x0ediscountAmount\"I\n" +
+	"\bcourseId\x18\x01 \x01(\x03R\bcourseId\x12\x16\n" +
+	"\x06cateId\x18\x02 \x01(\x03R\x06cateId\x12\x14\n" +
+	"\x05price\x18\x03 \x01(\x03R\x05price\"c\n" +
+	"\x17FindDiscountSolutionReq\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\x03R\x06userId\x120\n" +
+	"\acourses\x18\x02 \x03(\v2\x16.promotion.OrderCourseR\acourses\"U\n" +
+	"\x15QueryDiscountRulesReq\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\x03R\x06userId\x12$\n" +
+	"\ruserCouponIds\x18\x02 \x03(\x03R\ruserCouponIds\".\n" +
+	"\x16QueryDiscountRulesResp\x12\x14\n" +
+	"\x05rules\x18\x01 \x03(\tR\x05rules\"H\n" +
+	"\x0eDiscountDetail\x12\x1a\n" +
+	"\bcourseId\x18\x01 \x01(\x03R\bcourseId\x12\x1a\n" +
+	"\bdiscount\x18\x02 \x01(\x03R\bdiscount\"\xb7\x01\n" +
+	"\x0eCouponDiscount\x12$\n" +
+	"\ruserCouponIds\x18\x01 \x03(\x03R\ruserCouponIds\x12\x14\n" +
+	"\x05rules\x18\x02 \x03(\tR\x05rules\x12&\n" +
+	"\x0ediscountAmount\x18\x03 \x01(\x03R\x0ediscountAmount\x12A\n" +
+	"\x0ediscountDetail\x18\x04 \x03(\v2\x19.promotion.DiscountDetailR\x0ediscountDetail\"I\n" +
 	"\x18FindDiscountSolutionResp\x12-\n" +
-	"\x04list\x18\x01 \x03(\v2\x19.promotion.CouponDiscountR\x04list\"[\n" +
-	"\x1dQueryDiscountDetailByOrderReq\x12\x1c\n" +
-	"\tcourseIds\x18\x01 \x03(\x03R\tcourseIds\x12\x1c\n" +
-	"\tcouponIds\x18\x02 \x03(\x03R\tcouponIds\"l\n" +
-	"\x1eQueryDiscountDetailByOrderResp\x12\"\n" +
-	"\fuserCouponId\x18\x01 \x01(\x03R\fuserCouponId\x12&\n" +
-	"\x0ediscountAmount\x18\x02 \x01(\x05R\x0ediscountAmount\"1\n" +
+	"\x04list\x18\x01 \x03(\v2\x19.promotion.CouponDiscountR\x04list\"o\n" +
+	"\x1dQueryDiscountDetailByOrderReq\x120\n" +
+	"\acourses\x18\x01 \x03(\v2\x16.promotion.OrderCourseR\acourses\x12\x1c\n" +
+	"\tcouponIds\x18\x02 \x03(\x03R\tcouponIds\"\xc7\x01\n" +
+	"\x1eQueryDiscountDetailByOrderResp\x12$\n" +
+	"\ruserCouponIds\x18\x01 \x03(\x03R\ruserCouponIds\x12\x14\n" +
+	"\x05rules\x18\x02 \x03(\tR\x05rules\x12&\n" +
+	"\x0ediscountAmount\x18\x03 \x01(\x03R\x0ediscountAmount\x12A\n" +
+	"\x0ediscountDetail\x18\x04 \x03(\v2\x19.promotion.DiscountDetailR\x0ediscountDetail\"1\n" +
 	"\x11WriteOffCouponReq\x12\x1c\n" +
 	"\tcouponIds\x18\x01 \x03(\x03R\tcouponIds\"\x14\n" +
 	"\x12WriteOffCouponResp\"/\n" +
 	"\x0fRefundCouponReq\x12\x1c\n" +
 	"\tcouponIds\x18\x01 \x03(\x03R\tcouponIds\"\x12\n" +
-	"\x10RefundCouponResp\".\n" +
-	"\x16QueryDiscountRulesResp\x12\x14\n" +
-	"\x05rules\x18\x01 \x03(\tR\x05rules2\xcc\x03\n" +
+	"\x10RefundCouponResp2\xd9\x03\n" +
 	"\x10PromotionService\x12_\n" +
 	"\x14FindDiscountSolution\x12\".promotion.FindDiscountSolutionReq\x1a#.promotion.FindDiscountSolutionResp\x12q\n" +
 	"\x1aQueryDiscountDetailByOrder\x12(.promotion.QueryDiscountDetailByOrderReq\x1a).promotion.QueryDiscountDetailByOrderResp\x12M\n" +
 	"\x0eWriteOffCoupon\x12\x1c.promotion.WriteOffCouponReq\x1a\x1d.promotion.WriteOffCouponResp\x12G\n" +
-	"\fRefundCoupon\x12\x1a.promotion.RefundCouponReq\x1a\x1b.promotion.RefundCouponResp\x12L\n" +
-	"\x12QueryDiscountRules\x12\x13.promotion.EmptyReq\x1a!.promotion.QueryDiscountRulesRespB\rZ\v./promotionb\x06proto3"
+	"\fRefundCoupon\x12\x1a.promotion.RefundCouponReq\x1a\x1b.promotion.RefundCouponResp\x12Y\n" +
+	"\x12QueryDiscountRules\x12 .promotion.QueryDiscountRulesReq\x1a!.promotion.QueryDiscountRulesRespB\rZ\v./promotionb\x06proto3"
 
 var (
-	file_app_promotion_rpc_promotion_proto_rawDescOnce sync.Once
-	file_app_promotion_rpc_promotion_proto_rawDescData []byte
+	file_promotion_proto_rawDescOnce sync.Once
+	file_promotion_proto_rawDescData []byte
 )
 
-func file_app_promotion_rpc_promotion_proto_rawDescGZIP() []byte {
-	file_app_promotion_rpc_promotion_proto_rawDescOnce.Do(func() {
-		file_app_promotion_rpc_promotion_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_app_promotion_rpc_promotion_proto_rawDesc), len(file_app_promotion_rpc_promotion_proto_rawDesc)))
+func file_promotion_proto_rawDescGZIP() []byte {
+	file_promotion_proto_rawDescOnce.Do(func() {
+		file_promotion_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_promotion_proto_rawDesc), len(file_promotion_proto_rawDesc)))
 	})
-	return file_app_promotion_rpc_promotion_proto_rawDescData
+	return file_promotion_proto_rawDescData
 }
 
-var file_app_promotion_rpc_promotion_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
-var file_app_promotion_rpc_promotion_proto_goTypes = []any{
+var file_promotion_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_promotion_proto_goTypes = []any{
 	(*EmptyReq)(nil),                       // 0: promotion.EmptyReq
 	(*OrderCourse)(nil),                    // 1: promotion.OrderCourse
 	(*FindDiscountSolutionReq)(nil),        // 2: promotion.FindDiscountSolutionReq
-	(*CouponDiscount)(nil),                 // 3: promotion.CouponDiscount
-	(*FindDiscountSolutionResp)(nil),       // 4: promotion.FindDiscountSolutionResp
-	(*QueryDiscountDetailByOrderReq)(nil),  // 5: promotion.QueryDiscountDetailByOrderReq
-	(*QueryDiscountDetailByOrderResp)(nil), // 6: promotion.QueryDiscountDetailByOrderResp
-	(*WriteOffCouponReq)(nil),              // 7: promotion.WriteOffCouponReq
-	(*WriteOffCouponResp)(nil),             // 8: promotion.WriteOffCouponResp
-	(*RefundCouponReq)(nil),                // 9: promotion.RefundCouponReq
-	(*RefundCouponResp)(nil),               // 10: promotion.RefundCouponResp
-	(*QueryDiscountRulesResp)(nil),         // 11: promotion.QueryDiscountRulesResp
+	(*QueryDiscountRulesReq)(nil),          // 3: promotion.QueryDiscountRulesReq
+	(*QueryDiscountRulesResp)(nil),         // 4: promotion.QueryDiscountRulesResp
+	(*DiscountDetail)(nil),                 // 5: promotion.DiscountDetail
+	(*CouponDiscount)(nil),                 // 6: promotion.CouponDiscount
+	(*FindDiscountSolutionResp)(nil),       // 7: promotion.FindDiscountSolutionResp
+	(*QueryDiscountDetailByOrderReq)(nil),  // 8: promotion.QueryDiscountDetailByOrderReq
+	(*QueryDiscountDetailByOrderResp)(nil), // 9: promotion.QueryDiscountDetailByOrderResp
+	(*WriteOffCouponReq)(nil),              // 10: promotion.WriteOffCouponReq
+	(*WriteOffCouponResp)(nil),             // 11: promotion.WriteOffCouponResp
+	(*RefundCouponReq)(nil),                // 12: promotion.RefundCouponReq
+	(*RefundCouponResp)(nil),               // 13: promotion.RefundCouponResp
 }
-var file_app_promotion_rpc_promotion_proto_depIdxs = []int32{
+var file_promotion_proto_depIdxs = []int32{
 	1,  // 0: promotion.FindDiscountSolutionReq.courses:type_name -> promotion.OrderCourse
-	3,  // 1: promotion.FindDiscountSolutionResp.list:type_name -> promotion.CouponDiscount
-	2,  // 2: promotion.PromotionService.FindDiscountSolution:input_type -> promotion.FindDiscountSolutionReq
-	5,  // 3: promotion.PromotionService.QueryDiscountDetailByOrder:input_type -> promotion.QueryDiscountDetailByOrderReq
-	7,  // 4: promotion.PromotionService.WriteOffCoupon:input_type -> promotion.WriteOffCouponReq
-	9,  // 5: promotion.PromotionService.RefundCoupon:input_type -> promotion.RefundCouponReq
-	0,  // 6: promotion.PromotionService.QueryDiscountRules:input_type -> promotion.EmptyReq
-	4,  // 7: promotion.PromotionService.FindDiscountSolution:output_type -> promotion.FindDiscountSolutionResp
-	6,  // 8: promotion.PromotionService.QueryDiscountDetailByOrder:output_type -> promotion.QueryDiscountDetailByOrderResp
-	8,  // 9: promotion.PromotionService.WriteOffCoupon:output_type -> promotion.WriteOffCouponResp
-	10, // 10: promotion.PromotionService.RefundCoupon:output_type -> promotion.RefundCouponResp
-	11, // 11: promotion.PromotionService.QueryDiscountRules:output_type -> promotion.QueryDiscountRulesResp
-	7,  // [7:12] is the sub-list for method output_type
-	2,  // [2:7] is the sub-list for method input_type
-	2,  // [2:2] is the sub-list for extension type_name
-	2,  // [2:2] is the sub-list for extension extendee
-	0,  // [0:2] is the sub-list for field type_name
+	5,  // 1: promotion.CouponDiscount.discountDetail:type_name -> promotion.DiscountDetail
+	6,  // 2: promotion.FindDiscountSolutionResp.list:type_name -> promotion.CouponDiscount
+	1,  // 3: promotion.QueryDiscountDetailByOrderReq.courses:type_name -> promotion.OrderCourse
+	5,  // 4: promotion.QueryDiscountDetailByOrderResp.discountDetail:type_name -> promotion.DiscountDetail
+	2,  // 5: promotion.PromotionService.FindDiscountSolution:input_type -> promotion.FindDiscountSolutionReq
+	8,  // 6: promotion.PromotionService.QueryDiscountDetailByOrder:input_type -> promotion.QueryDiscountDetailByOrderReq
+	10, // 7: promotion.PromotionService.WriteOffCoupon:input_type -> promotion.WriteOffCouponReq
+	12, // 8: promotion.PromotionService.RefundCoupon:input_type -> promotion.RefundCouponReq
+	3,  // 9: promotion.PromotionService.QueryDiscountRules:input_type -> promotion.QueryDiscountRulesReq
+	7,  // 10: promotion.PromotionService.FindDiscountSolution:output_type -> promotion.FindDiscountSolutionResp
+	9,  // 11: promotion.PromotionService.QueryDiscountDetailByOrder:output_type -> promotion.QueryDiscountDetailByOrderResp
+	11, // 12: promotion.PromotionService.WriteOffCoupon:output_type -> promotion.WriteOffCouponResp
+	13, // 13: promotion.PromotionService.RefundCoupon:output_type -> promotion.RefundCouponResp
+	4,  // 14: promotion.PromotionService.QueryDiscountRules:output_type -> promotion.QueryDiscountRulesResp
+	10, // [10:15] is the sub-list for method output_type
+	5,  // [5:10] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
-func init() { file_app_promotion_rpc_promotion_proto_init() }
-func file_app_promotion_rpc_promotion_proto_init() {
-	if File_app_promotion_rpc_promotion_proto != nil {
+func init() { file_promotion_proto_init() }
+func file_promotion_proto_init() {
+	if File_promotion_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_promotion_rpc_promotion_proto_rawDesc), len(file_app_promotion_rpc_promotion_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_promotion_proto_rawDesc), len(file_promotion_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_app_promotion_rpc_promotion_proto_goTypes,
-		DependencyIndexes: file_app_promotion_rpc_promotion_proto_depIdxs,
-		MessageInfos:      file_app_promotion_rpc_promotion_proto_msgTypes,
+		GoTypes:           file_promotion_proto_goTypes,
+		DependencyIndexes: file_promotion_proto_depIdxs,
+		MessageInfos:      file_promotion_proto_msgTypes,
 	}.Build()
-	File_app_promotion_rpc_promotion_proto = out.File
-	file_app_promotion_rpc_promotion_proto_goTypes = nil
-	file_app_promotion_rpc_promotion_proto_depIdxs = nil
+	File_promotion_proto = out.File
+	file_promotion_proto_goTypes = nil
+	file_promotion_proto_depIdxs = nil
 }
