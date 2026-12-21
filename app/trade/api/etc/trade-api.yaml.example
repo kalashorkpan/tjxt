@@ -44,6 +44,8 @@ Trade:
   RefundJobIntervalSeconds: 30
   RefundJobBatchSize: 2
   MaxCourseAmount: 10
+  OrderTimeoutMinutes: 30
+  OrderTimeoutBatchSize: 50
 
 Dtm:
   Server: http://127.0.0.1:36789/api/dtmsvr

@@ -46,10 +46,10 @@ func main() {
 	}
 	// DTM 分支回调由 DTM server 直接调用，不携带 JWT，加入白名单
 	auth := middleware.NewAuthMiddleware(publicKey,
-		"/dtm/order/create",
-		"/dtm/order/compensate",
-		"/dtm/coupon/writeoff",
-		"/dtm/coupon/refund",
+		"POST:/dtm/order/create",
+		"POST:/dtm/order/compensate",
+		"POST:/dtm/coupon/writeoff",
+		"POST:/dtm/coupon/refund",
 	)
 
 	server := rest.MustNewServer(c.RestConf,

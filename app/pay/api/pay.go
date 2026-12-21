@@ -45,12 +45,12 @@ func main() {
 		panic("load jwt public key failed: " + err.Error())
 	}
 	auth := middleware.NewAuthMiddleware(publicKey,
-		"/notify/aliPay",
-		"/notify/wxPay",
-		"/notify/refund/wxPay",
+		"POST:/notify/aliPay",
+		"POST:/notify/wxPay",
+		"POST:/notify/refund/wxPay",
 		// DTM MSG 分支回调，DTM server 直调无 JWT
-		"/dtm/pay/notify-trade",
-		"/dtm/pay/query-prepared",
+		"POST:/dtm/pay/notify-trade",
+		"GET:/dtm/pay/query-prepared",
 	)
 
 	server := rest.MustNewServer(c.RestConf,

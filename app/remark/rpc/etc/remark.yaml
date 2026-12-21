@@ -5,7 +5,7 @@ Etcd:
   - 127.0.0.1:2379
   Key: remark.rpc
 
-Redis:
+RedisClient:
   Addr: 127.0.0.1:6379
   Pass: ""
   DB: 0
