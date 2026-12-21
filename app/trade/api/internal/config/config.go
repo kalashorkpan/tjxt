@@ -11,13 +11,14 @@ type Config struct {
 	Mysql struct {
 		DataSource string
 	}
-	Cache       cache.CacheConf
-	CourseRpc   zrpc.RpcClientConf
-	PayRpc      zrpc.RpcClientConf
-	LearningRpc zrpc.RpcClientConf
-	JwtAuth     JwtAuthConf
-	Snowflake   SnowflakeConf
-	Trade       TradeConf
+	Cache        cache.CacheConf
+	CourseRpc    zrpc.RpcClientConf
+	PayRpc       zrpc.RpcClientConf
+	LearningRpc  zrpc.RpcClientConf
+	PromotionRpc zrpc.RpcClientConf
+	JwtAuth      JwtAuthConf
+	Snowflake    SnowflakeConf
+	Trade        TradeConf
 }
 
 type JwtAuthConf struct {

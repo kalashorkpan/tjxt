@@ -6,7 +6,9 @@ package logic
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 
+	"tianji/app/promotion/rpc/client/promotionservice"
 	"tianji/app/trade/api/internal/svc"
 	"tianji/app/trade/api/internal/types"
 	"tianji/app/trade/model"
@@ -56,7 +58,14 @@ func (l *PlaceOrderLogic) PlaceOrder(req *types.PlaceOrderDTO) (resp *types.Plac
 	}
 	realAmount := totalAmount
 
-	// 3.封装订单
+	// 3.封装订单（优惠券暂不参与金额计算，仅记录并核销）
+	var couponIdsStr sql.NullString
+	if len(req.CouponIds) > 0 {
+		if b, err := json.Marshal(req.CouponIds); err == nil {
+			couponIdsStr = sql.NullString{String: string(b), Valid: true}
+		}
+	}
+
 	order := &model.Order{
 		Id:             req.OrderId,
 		UserId:         userId,
@@ -65,6 +74,7 @@ func (l *PlaceOrderLogic) PlaceOrder(req *types.PlaceOrderDTO) (resp *types.Plac
 		TotalAmount:    totalAmount,
 		RealAmount:     realAmount,
 		DiscountAmount: 0,
+		CouponIds:      couponIdsStr,
 		Creater:        userId,
 		Updater:        userId,
 	}
@@ -101,7 +111,16 @@ func (l *PlaceOrderLogic) PlaceOrder(req *types.PlaceOrderDTO) (resp *types.Plac
 	// 6.删除购物车
 	_ = l.svcCtx.CartModel.DeleteByUserAndCourseIds(l.ctx, userId, req.CourseIds)
 
-	// 7.构建下单结果
+	// 7.核销优惠券（对齐 Java writeOffCoupon；失败不阻断下单，记日志降级）
+	if len(req.CouponIds) > 0 {
+		if _, err := l.svcCtx.PromotionRpc.WriteOffCoupon(l.ctx, &promotionservice.WriteOffCouponReq{
+			CouponIds: req.CouponIds,
+		}); err != nil {
+			l.Errorf("核销优惠券失败，couponIds=%v err=%v", req.CouponIds, err)
+		}
+	}
+
+	// 8.构建下单结果
 	return &types.PlaceOrderResultVO{
 		OrderId:    req.OrderId,
 		PayAmount:  realAmount,

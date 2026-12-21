@@ -6,6 +6,7 @@ import (
 	"tianji/app/course/rpc/client/courseservice"
 	"tianji/app/learning/rpc/client/learningservice"
 	"tianji/app/pay/rpc/client/payservice"
+	"tianji/app/promotion/rpc/client/promotionservice"
 	"tianji/app/trade/api/internal/config"
 	"tianji/app/trade/model"
 )
@@ -19,6 +20,7 @@ type ServiceContext struct {
 	CourseRpc        courseservice.CourseService
 	PayRpc           payservice.PayService
 	LearningRpc      learningservice.LearningService
+	PromotionRpc     promotionservice.PromotionService
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -33,5 +35,6 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		CourseRpc:        courseservice.NewCourseService(zrpc.MustNewClient(c.CourseRpc)),
 		PayRpc:           payservice.NewPayService(zrpc.MustNewClient(c.PayRpc)),
 		LearningRpc:      learningservice.NewLearningService(zrpc.MustNewClient(c.LearningRpc)),
+		PromotionRpc:     promotionservice.NewPromotionService(zrpc.MustNewClient(c.PromotionRpc)),
 	}
 }

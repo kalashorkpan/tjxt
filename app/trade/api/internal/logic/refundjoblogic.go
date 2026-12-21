@@ -4,9 +4,11 @@ package logic
 
 import (
 	"context"
+	"encoding/json"
 
 	"tianji/app/learning/rpc/client/learningservice"
 	"tianji/app/pay/rpc/client/payservice"
+	"tianji/app/promotion/rpc/client/promotionservice"
 	"tianji/app/trade/api/internal/svc"
 	"tianji/app/trade/model"
 
@@ -82,6 +84,10 @@ func handleRefundResult(ctx context.Context, svcCtx *svc.ServiceContext, apply *
 			// 删课表失败不阻断（记日志降级）
 			logger.Errorf("通知 learning 删除课表失败，refundApplyId=%d err=%v", apply.Id, err)
 		}
+		// 退还优惠券（退款成功，退还订单使用的优惠券）
+		if err := refundCouponForOrder(ctx, svcCtx, apply); err != nil {
+			logger.Errorf("退还优惠券失败，refundApplyId=%d err=%v", apply.Id, err)
+		}
 	} else {
 		// 退款失败
 		if err := svcCtx.RefundApplyModel.UpdateRefundResult(ctx, apply.Id, RefundStatusFailed, 0, "", result.GetMsg(), "退款失败"); err != nil {
@@ -104,6 +110,32 @@ func notifyLearningDeleteLesson(ctx context.Context, svcCtx *svc.ServiceContext,
 	_, err = svcCtx.LearningRpc.DeleteCourseFromLesson(ctx, &learningservice.DeleteCourseFromLessonReq{
 		UserId:   apply.UserId,
 		CourseId: detail.CourseId,
+	})
+	return err
+}
+
+// refundCouponForOrder 退还订单使用的优惠券（退款成功）。
+func refundCouponForOrder(ctx context.Context, svcCtx *svc.ServiceContext, apply *model.RefundApply) error {
+	// 查询订单，获取优惠券 id
+	order, err := svcCtx.OrderModel.FindOne(ctx, apply.OrderId)
+	if err != nil {
+		return err
+	}
+	if !order.CouponIds.Valid || order.CouponIds.String == "" {
+		return nil // 订单未使用优惠券
+	}
+
+	// 反序列化 JSON 数组
+	var couponIds []int64
+	if err := json.Unmarshal([]byte(order.CouponIds.String), &couponIds); err != nil {
+		return err
+	}
+	if len(couponIds) == 0 {
+		return nil
+	}
+
+	_, err = svcCtx.PromotionRpc.RefundCoupon(ctx, &promotionservice.RefundCouponReq{
+		CouponIds: couponIds,
 	})
 	return err
 }
