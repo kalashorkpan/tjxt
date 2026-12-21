@@ -1,18 +1,37 @@
-// Code scaffolded by goctl. Safe to edit.
-// goctl 1.11.0
-
 package svc
 
 import (
 	"tianji/app/auth/api/internal/config"
+	"tianji/pkg/jwt"
 )
 
 type ServiceContext struct {
-	Config config.Config
+	Config       config.Config
+	TokenManager *jwt.TokenManager
+	// PublicKeyBase64 预生成的 X.509 Base64 公钥，供 /jwks 直接返回
+	PublicKeyBase64 string
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
+	// 加载 RSA 公私钥
+	publicKey, err := jwt.LoadPublicKey(c.JwtAuth.PublicKeyPath)
+	if err != nil {
+		panic("load jwt public key failed: " + err.Error())
+	}
+	privateKey, err := jwt.LoadPrivateKey(c.JwtAuth.PrivateKeyPath)
+	if err != nil {
+		panic("load jwt private key failed: " + err.Error())
+	}
+
+	// 预生成 Base64 公钥
+	pubBase64, err := jwt.PublicKeyToBase64(publicKey)
+	if err != nil {
+		panic("encode jwt public key failed: " + err.Error())
+	}
+
 	return &ServiceContext{
-		Config: c,
+		Config:          c,
+		TokenManager:    jwt.NewTokenManager(publicKey, privateKey),
+		PublicKeyBase64: pubBase64,
 	}
 }

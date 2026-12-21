@@ -46,3 +46,8 @@ coverage.html
 
 # Drone / CI
 .drone-secrets.yml
+
+# JWT 密钥（私钥严禁入库，公钥可按需入库）
+keys/*_private*.pem
+keys/private_key.pem
+*.pem.private

@@ -24,8 +24,8 @@ func NewGetJwkLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetJwkLogi
 	}
 }
 
-func (l *GetJwkLogic) GetJwk() (resp string, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+// GetJwk 返回 Base64 X.509 公钥，对齐 Java JwkController.getJwk。
+// 各业务服务通过此接口动态获取公钥用于验签。
+func (l *GetJwkLogic) GetJwk() (string, error) {
+	return l.svcCtx.PublicKeyBase64, nil
 }

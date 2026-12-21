@@ -42,4 +42,11 @@ var (
 	ErrUserFrozen         = New("账号已冻结")
 	ErrPhoneAlreadyExists = New("手机号已存在")
 	ErrInvalidUserStatus  = New("用户状态不正确")
+
+	// 鉴权模块（对齐 AuthErrorInfo）
+	ErrUnauthorized        = NewWithCode(40100, "未登录")
+	ErrForbidden           = NewWithCode(40300, "无访问权限")
+	ErrExpiredToken        = NewWithCode(40101, "token已过期")
+	ErrInvalidToken        = NewWithCode(40102, "无效的token")
+	ErrInvalidTokenPayload = NewWithCode(40102, "token参数格式错误")
 )

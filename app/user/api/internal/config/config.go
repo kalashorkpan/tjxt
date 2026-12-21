@@ -20,6 +20,6 @@ type SnowflakeConf struct {
 }
 
 type JwtAuthConf struct {
-	AccessSecret string
-	AccessExpire int64
+	// PublicKeyPath RSA 公钥文件路径（PEM），验签用
+	PublicKeyPath string
 }

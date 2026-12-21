@@ -19,11 +19,15 @@ type Resp struct {
 
 // Ok 成功响应，code=200
 func Ok(w http.ResponseWriter, r *http.Request, data interface{}) {
+	rid := requestid.FromCtx(r.Context())
+	if rid == "" {
+		rid = requestid.FromRequest(r)
+	}
 	httpx.WriteJson(w, http.StatusOK, &Resp{
 		Code:      int(errcode.Success),
 		Msg:       "OK",
 		Data:      data,
-		RequestId: requestid.FromRequest(r),
+		RequestId: rid,
 	})
 }
 
@@ -43,9 +47,13 @@ func Fail(w http.ResponseWriter, r *http.Request, err error) {
 	if e, ok := err.(*errcode.BizError); ok {
 		code, msg = int(e.Code), e.Msg
 	}
+	rid := requestid.FromCtx(r.Context())
+	if rid == "" {
+		rid = requestid.FromRequest(r)
+	}
 	httpx.WriteJson(w, http.StatusOK, &Resp{
 		Code:      code,
 		Msg:       msg,
-		RequestId: requestid.FromRequest(r),
+		RequestId: rid,
 	})
 }
