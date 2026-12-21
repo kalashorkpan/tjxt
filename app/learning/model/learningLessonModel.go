@@ -34,6 +34,8 @@ type (
 		DeleteByUserAndCourseId(ctx context.Context, userId, courseId int64) error
 		// QueryTotalPlan 统计用户本周计划学习小节总数（sum week_freq）
 		QueryTotalPlan(ctx context.Context, userId int64) (int64, error)
+		// InsertBatch 批量插入课表记录（事务）
+		InsertBatch(ctx context.Context, lessons []*LearningLesson) error
 	}
 
 	customLearningLessonModel struct {
@@ -182,4 +184,20 @@ func (m *customLearningLessonModel) QueryTotalPlan(ctx context.Context, userId i
 		return 0, err
 	}
 	return total, nil
+}
+
+// InsertBatch 批量插入课表记录（事务）。
+func (m *customLearningLessonModel) InsertBatch(ctx context.Context, lessons []*LearningLesson) error {
+	if len(lessons) == 0 {
+		return nil
+	}
+	return m.TransactCtx(ctx, func(ctx context.Context, session sqlx.Session) error {
+		for _, l := range lessons {
+			query := "insert into " + m.table + " (" + learningLessonRowsExpectAutoSet + ") values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+			if _, err := session.ExecCtx(ctx, query, l.Id, l.UserId, l.CourseId, l.Status, l.WeekFreq, l.PlanStatus, l.LearnedSections, l.LatestSectionId, l.LatestLearnTime, l.ExpireTime); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
 }

@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v5.28.2
-// source: app/learning/rpc/learning.proto
+// source: learning.proto
 
 package learning
 
@@ -22,6 +22,7 @@ const (
 	LearningService_CountLearningLessonByCourse_FullMethodName = "/learning.LearningService/CountLearningLessonByCourse"
 	LearningService_IsLessonValid_FullMethodName               = "/learning.LearningService/IsLessonValid"
 	LearningService_QueryLearningRecordByCourse_FullMethodName = "/learning.LearningService/QueryLearningRecordByCourse"
+	LearningService_AddUserLessons_FullMethodName              = "/learning.LearningService/AddUserLessons"
 )
 
 // LearningServiceClient is the client API for LearningService service.
@@ -36,6 +37,8 @@ type LearningServiceClient interface {
 	IsLessonValid(ctx context.Context, in *IsLessonValidReq, opts ...grpc.CallOption) (*IsLessonValidResp, error)
 	// 查询课程学习记录
 	QueryLearningRecordByCourse(ctx context.Context, in *QueryLearningRecordByCourseReq, opts ...grpc.CallOption) (*QueryLearningRecordByCourseResp, error)
+	// 报名成功生成学习课表（trade 支付成功回调，替代 Java 的 MQ 通知）
+	AddUserLessons(ctx context.Context, in *AddUserLessonsReq, opts ...grpc.CallOption) (*AddUserLessonsResp, error)
 }
 
 type learningServiceClient struct {
@@ -76,6 +79,16 @@ func (c *learningServiceClient) QueryLearningRecordByCourse(ctx context.Context,
 	return out, nil
 }
 
+func (c *learningServiceClient) AddUserLessons(ctx context.Context, in *AddUserLessonsReq, opts ...grpc.CallOption) (*AddUserLessonsResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AddUserLessonsResp)
+	err := c.cc.Invoke(ctx, LearningService_AddUserLessons_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // LearningServiceServer is the server API for LearningService service.
 // All implementations must embed UnimplementedLearningServiceServer
 // for forward compatibility.
@@ -88,6 +101,8 @@ type LearningServiceServer interface {
 	IsLessonValid(context.Context, *IsLessonValidReq) (*IsLessonValidResp, error)
 	// 查询课程学习记录
 	QueryLearningRecordByCourse(context.Context, *QueryLearningRecordByCourseReq) (*QueryLearningRecordByCourseResp, error)
+	// 报名成功生成学习课表（trade 支付成功回调，替代 Java 的 MQ 通知）
+	AddUserLessons(context.Context, *AddUserLessonsReq) (*AddUserLessonsResp, error)
 	mustEmbedUnimplementedLearningServiceServer()
 }
 
@@ -106,6 +121,9 @@ func (UnimplementedLearningServiceServer) IsLessonValid(context.Context, *IsLess
 }
 func (UnimplementedLearningServiceServer) QueryLearningRecordByCourse(context.Context, *QueryLearningRecordByCourseReq) (*QueryLearningRecordByCourseResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryLearningRecordByCourse not implemented")
+}
+func (UnimplementedLearningServiceServer) AddUserLessons(context.Context, *AddUserLessonsReq) (*AddUserLessonsResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddUserLessons not implemented")
 }
 func (UnimplementedLearningServiceServer) mustEmbedUnimplementedLearningServiceServer() {}
 func (UnimplementedLearningServiceServer) testEmbeddedByValue()                         {}
@@ -182,6 +200,24 @@ func _LearningService_QueryLearningRecordByCourse_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LearningService_AddUserLessons_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddUserLessonsReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LearningServiceServer).AddUserLessons(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LearningService_AddUserLessons_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LearningServiceServer).AddUserLessons(ctx, req.(*AddUserLessonsReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // LearningService_ServiceDesc is the grpc.ServiceDesc for LearningService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -201,7 +237,11 @@ var LearningService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "QueryLearningRecordByCourse",
 			Handler:    _LearningService_QueryLearningRecordByCourse_Handler,
 		},
+		{
+			MethodName: "AddUserLessons",
+			Handler:    _LearningService_AddUserLessons_Handler,
+		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "app/learning/rpc/learning.proto",
+	Metadata: "learning.proto",
 }

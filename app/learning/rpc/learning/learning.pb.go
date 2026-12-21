@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v5.28.2
-// source: app/learning/rpc/learning.proto
+// source: learning.proto
 
 package learning
 
@@ -30,7 +30,7 @@ type CountLearningLessonByCourseReq struct {
 
 func (x *CountLearningLessonByCourseReq) Reset() {
 	*x = CountLearningLessonByCourseReq{}
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[0]
+	mi := &file_learning_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +42,7 @@ func (x *CountLearningLessonByCourseReq) String() string {
 func (*CountLearningLessonByCourseReq) ProtoMessage() {}
 
 func (x *CountLearningLessonByCourseReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[0]
+	mi := &file_learning_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +55,7 @@ func (x *CountLearningLessonByCourseReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountLearningLessonByCourseReq.ProtoReflect.Descriptor instead.
 func (*CountLearningLessonByCourseReq) Descriptor() ([]byte, []int) {
-	return file_app_learning_rpc_learning_proto_rawDescGZIP(), []int{0}
+	return file_learning_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *CountLearningLessonByCourseReq) GetCourseId() int64 {
@@ -74,7 +74,7 @@ type CountLearningLessonByCourseResp struct {
 
 func (x *CountLearningLessonByCourseResp) Reset() {
 	*x = CountLearningLessonByCourseResp{}
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[1]
+	mi := &file_learning_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +86,7 @@ func (x *CountLearningLessonByCourseResp) String() string {
 func (*CountLearningLessonByCourseResp) ProtoMessage() {}
 
 func (x *CountLearningLessonByCourseResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[1]
+	mi := &file_learning_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +99,7 @@ func (x *CountLearningLessonByCourseResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountLearningLessonByCourseResp.ProtoReflect.Descriptor instead.
 func (*CountLearningLessonByCourseResp) Descriptor() ([]byte, []int) {
-	return file_app_learning_rpc_learning_proto_rawDescGZIP(), []int{1}
+	return file_learning_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *CountLearningLessonByCourseResp) GetCount() int32 {
@@ -118,7 +118,7 @@ type IsLessonValidReq struct {
 
 func (x *IsLessonValidReq) Reset() {
 	*x = IsLessonValidReq{}
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[2]
+	mi := &file_learning_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -130,7 +130,7 @@ func (x *IsLessonValidReq) String() string {
 func (*IsLessonValidReq) ProtoMessage() {}
 
 func (x *IsLessonValidReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[2]
+	mi := &file_learning_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -143,7 +143,7 @@ func (x *IsLessonValidReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IsLessonValidReq.ProtoReflect.Descriptor instead.
 func (*IsLessonValidReq) Descriptor() ([]byte, []int) {
-	return file_app_learning_rpc_learning_proto_rawDescGZIP(), []int{2}
+	return file_learning_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *IsLessonValidReq) GetCourseId() int64 {
@@ -162,7 +162,7 @@ type IsLessonValidResp struct {
 
 func (x *IsLessonValidResp) Reset() {
 	*x = IsLessonValidResp{}
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[3]
+	mi := &file_learning_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -174,7 +174,7 @@ func (x *IsLessonValidResp) String() string {
 func (*IsLessonValidResp) ProtoMessage() {}
 
 func (x *IsLessonValidResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[3]
+	mi := &file_learning_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -187,7 +187,7 @@ func (x *IsLessonValidResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IsLessonValidResp.ProtoReflect.Descriptor instead.
 func (*IsLessonValidResp) Descriptor() ([]byte, []int) {
-	return file_app_learning_rpc_learning_proto_rawDescGZIP(), []int{3}
+	return file_learning_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *IsLessonValidResp) GetValid() int64 {
@@ -206,7 +206,7 @@ type QueryLearningRecordByCourseReq struct {
 
 func (x *QueryLearningRecordByCourseReq) Reset() {
 	*x = QueryLearningRecordByCourseReq{}
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[4]
+	mi := &file_learning_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -218,7 +218,7 @@ func (x *QueryLearningRecordByCourseReq) String() string {
 func (*QueryLearningRecordByCourseReq) ProtoMessage() {}
 
 func (x *QueryLearningRecordByCourseReq) ProtoReflect() protoreflect.Message {
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[4]
+	mi := &file_learning_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -231,7 +231,7 @@ func (x *QueryLearningRecordByCourseReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryLearningRecordByCourseReq.ProtoReflect.Descriptor instead.
 func (*QueryLearningRecordByCourseReq) Descriptor() ([]byte, []int) {
-	return file_app_learning_rpc_learning_proto_rawDescGZIP(), []int{4}
+	return file_learning_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *QueryLearningRecordByCourseReq) GetCourseId() int64 {
@@ -252,7 +252,7 @@ type QueryLearningRecordByCourseResp struct {
 
 func (x *QueryLearningRecordByCourseResp) Reset() {
 	*x = QueryLearningRecordByCourseResp{}
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[5]
+	mi := &file_learning_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -264,7 +264,7 @@ func (x *QueryLearningRecordByCourseResp) String() string {
 func (*QueryLearningRecordByCourseResp) ProtoMessage() {}
 
 func (x *QueryLearningRecordByCourseResp) ProtoReflect() protoreflect.Message {
-	mi := &file_app_learning_rpc_learning_proto_msgTypes[5]
+	mi := &file_learning_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -277,7 +277,7 @@ func (x *QueryLearningRecordByCourseResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryLearningRecordByCourseResp.ProtoReflect.Descriptor instead.
 func (*QueryLearningRecordByCourseResp) Descriptor() ([]byte, []int) {
-	return file_app_learning_rpc_learning_proto_rawDescGZIP(), []int{5}
+	return file_learning_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *QueryLearningRecordByCourseResp) GetLessonId() int64 {
@@ -301,11 +301,107 @@ func (x *QueryLearningRecordByCourseResp) GetStatus() int32 {
 	return 0
 }
 
-var File_app_learning_rpc_learning_proto protoreflect.FileDescriptor
+type AddUserLessonsReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=userId,proto3" json:"userId,omitempty"`              // 学员 id
+	CourseIds     []int64                `protobuf:"varint,2,rep,packed,name=courseIds,proto3" json:"courseIds,omitempty"` // 课程 id 列表
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
 
-const file_app_learning_rpc_learning_proto_rawDesc = "" +
+func (x *AddUserLessonsReq) Reset() {
+	*x = AddUserLessonsReq{}
+	mi := &file_learning_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddUserLessonsReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddUserLessonsReq) ProtoMessage() {}
+
+func (x *AddUserLessonsReq) ProtoReflect() protoreflect.Message {
+	mi := &file_learning_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddUserLessonsReq.ProtoReflect.Descriptor instead.
+func (*AddUserLessonsReq) Descriptor() ([]byte, []int) {
+	return file_learning_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AddUserLessonsReq) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *AddUserLessonsReq) GetCourseIds() []int64 {
+	if x != nil {
+		return x.CourseIds
+	}
+	return nil
+}
+
+type AddUserLessonsResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"` // 是否成功生成课表
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddUserLessonsResp) Reset() {
+	*x = AddUserLessonsResp{}
+	mi := &file_learning_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddUserLessonsResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddUserLessonsResp) ProtoMessage() {}
+
+func (x *AddUserLessonsResp) ProtoReflect() protoreflect.Message {
+	mi := &file_learning_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddUserLessonsResp.ProtoReflect.Descriptor instead.
+func (*AddUserLessonsResp) Descriptor() ([]byte, []int) {
+	return file_learning_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AddUserLessonsResp) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+var File_learning_proto protoreflect.FileDescriptor
+
+const file_learning_proto_rawDesc = "" +
 	"\n" +
-	"\x1fapp/learning/rpc/learning.proto\x12\blearning\"<\n" +
+	"\x0elearning.proto\x12\blearning\"<\n" +
 	"\x1eCountLearningLessonByCourseReq\x12\x1a\n" +
 	"\bcourseId\x18\x01 \x01(\x03R\bcourseId\"7\n" +
 	"\x1fCountLearningLessonByCourseResp\x12\x14\n" +
@@ -319,68 +415,78 @@ const file_app_learning_rpc_learning_proto_rawDesc = "" +
 	"\x1fQueryLearningRecordByCourseResp\x12\x1a\n" +
 	"\blessonId\x18\x01 \x01(\x03R\blessonId\x12\x1a\n" +
 	"\bcourseId\x18\x02 \x01(\x03R\bcourseId\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\x05R\x06status2\xc3\x02\n" +
+	"\x06status\x18\x03 \x01(\x05R\x06status\"I\n" +
+	"\x11AddUserLessonsReq\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\x03R\x06userId\x12\x1c\n" +
+	"\tcourseIds\x18\x02 \x03(\x03R\tcourseIds\".\n" +
+	"\x12AddUserLessonsResp\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess2\x90\x03\n" +
 	"\x0fLearningService\x12r\n" +
 	"\x1bCountLearningLessonByCourse\x12(.learning.CountLearningLessonByCourseReq\x1a).learning.CountLearningLessonByCourseResp\x12H\n" +
 	"\rIsLessonValid\x12\x1a.learning.IsLessonValidReq\x1a\x1b.learning.IsLessonValidResp\x12r\n" +
-	"\x1bQueryLearningRecordByCourse\x12(.learning.QueryLearningRecordByCourseReq\x1a).learning.QueryLearningRecordByCourseRespB\fZ\n" +
+	"\x1bQueryLearningRecordByCourse\x12(.learning.QueryLearningRecordByCourseReq\x1a).learning.QueryLearningRecordByCourseResp\x12K\n" +
+	"\x0eAddUserLessons\x12\x1b.learning.AddUserLessonsReq\x1a\x1c.learning.AddUserLessonsRespB\fZ\n" +
 	"./learningb\x06proto3"
 
 var (
-	file_app_learning_rpc_learning_proto_rawDescOnce sync.Once
-	file_app_learning_rpc_learning_proto_rawDescData []byte
+	file_learning_proto_rawDescOnce sync.Once
+	file_learning_proto_rawDescData []byte
 )
 
-func file_app_learning_rpc_learning_proto_rawDescGZIP() []byte {
-	file_app_learning_rpc_learning_proto_rawDescOnce.Do(func() {
-		file_app_learning_rpc_learning_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_app_learning_rpc_learning_proto_rawDesc), len(file_app_learning_rpc_learning_proto_rawDesc)))
+func file_learning_proto_rawDescGZIP() []byte {
+	file_learning_proto_rawDescOnce.Do(func() {
+		file_learning_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_learning_proto_rawDesc), len(file_learning_proto_rawDesc)))
 	})
-	return file_app_learning_rpc_learning_proto_rawDescData
+	return file_learning_proto_rawDescData
 }
 
-var file_app_learning_rpc_learning_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
-var file_app_learning_rpc_learning_proto_goTypes = []any{
+var file_learning_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_learning_proto_goTypes = []any{
 	(*CountLearningLessonByCourseReq)(nil),  // 0: learning.CountLearningLessonByCourseReq
 	(*CountLearningLessonByCourseResp)(nil), // 1: learning.CountLearningLessonByCourseResp
 	(*IsLessonValidReq)(nil),                // 2: learning.IsLessonValidReq
 	(*IsLessonValidResp)(nil),               // 3: learning.IsLessonValidResp
 	(*QueryLearningRecordByCourseReq)(nil),  // 4: learning.QueryLearningRecordByCourseReq
 	(*QueryLearningRecordByCourseResp)(nil), // 5: learning.QueryLearningRecordByCourseResp
+	(*AddUserLessonsReq)(nil),               // 6: learning.AddUserLessonsReq
+	(*AddUserLessonsResp)(nil),              // 7: learning.AddUserLessonsResp
 }
-var file_app_learning_rpc_learning_proto_depIdxs = []int32{
+var file_learning_proto_depIdxs = []int32{
 	0, // 0: learning.LearningService.CountLearningLessonByCourse:input_type -> learning.CountLearningLessonByCourseReq
 	2, // 1: learning.LearningService.IsLessonValid:input_type -> learning.IsLessonValidReq
 	4, // 2: learning.LearningService.QueryLearningRecordByCourse:input_type -> learning.QueryLearningRecordByCourseReq
-	1, // 3: learning.LearningService.CountLearningLessonByCourse:output_type -> learning.CountLearningLessonByCourseResp
-	3, // 4: learning.LearningService.IsLessonValid:output_type -> learning.IsLessonValidResp
-	5, // 5: learning.LearningService.QueryLearningRecordByCourse:output_type -> learning.QueryLearningRecordByCourseResp
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
+	6, // 3: learning.LearningService.AddUserLessons:input_type -> learning.AddUserLessonsReq
+	1, // 4: learning.LearningService.CountLearningLessonByCourse:output_type -> learning.CountLearningLessonByCourseResp
+	3, // 5: learning.LearningService.IsLessonValid:output_type -> learning.IsLessonValidResp
+	5, // 6: learning.LearningService.QueryLearningRecordByCourse:output_type -> learning.QueryLearningRecordByCourseResp
+	7, // 7: learning.LearningService.AddUserLessons:output_type -> learning.AddUserLessonsResp
+	4, // [4:8] is the sub-list for method output_type
+	0, // [0:4] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_app_learning_rpc_learning_proto_init() }
-func file_app_learning_rpc_learning_proto_init() {
-	if File_app_learning_rpc_learning_proto != nil {
+func init() { file_learning_proto_init() }
+func file_learning_proto_init() {
+	if File_learning_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_learning_rpc_learning_proto_rawDesc), len(file_app_learning_rpc_learning_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_learning_proto_rawDesc), len(file_learning_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_app_learning_rpc_learning_proto_goTypes,
-		DependencyIndexes: file_app_learning_rpc_learning_proto_depIdxs,
-		MessageInfos:      file_app_learning_rpc_learning_proto_msgTypes,
+		GoTypes:           file_learning_proto_goTypes,
+		DependencyIndexes: file_learning_proto_depIdxs,
+		MessageInfos:      file_learning_proto_msgTypes,
 	}.Build()
-	File_app_learning_rpc_learning_proto = out.File
-	file_app_learning_rpc_learning_proto_goTypes = nil
-	file_app_learning_rpc_learning_proto_depIdxs = nil
+	File_learning_proto = out.File
+	file_learning_proto_goTypes = nil
+	file_learning_proto_depIdxs = nil
 }

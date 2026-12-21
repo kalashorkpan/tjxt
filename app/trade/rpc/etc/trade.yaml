@@ -11,3 +11,9 @@ Mysql:
 Cache:
   - Host: 127.0.0.1:6379
     Pass: ""
+
+LearningRpc:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: learning.rpc

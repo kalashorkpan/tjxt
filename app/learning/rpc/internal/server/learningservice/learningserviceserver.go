@@ -40,3 +40,9 @@ func (s *LearningServiceServer) QueryLearningRecordByCourse(ctx context.Context,
 	l := learningservicelogic.NewQueryLearningRecordByCourseLogic(ctx, s.svcCtx)
 	return l.QueryLearningRecordByCourse(in)
 }
+
+// 报名成功生成学习课表（trade 支付成功回调，替代 Java 的 MQ 通知）
+func (s *LearningServiceServer) AddUserLessons(ctx context.Context, in *learning.AddUserLessonsReq) (*learning.AddUserLessonsResp, error) {
+	l := learningservicelogic.NewAddUserLessonsLogic(ctx, s.svcCtx)
+	return l.AddUserLessons(in)
+}

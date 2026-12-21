@@ -14,6 +14,8 @@ import (
 )
 
 type (
+	AddUserLessonsReq               = learning.AddUserLessonsReq
+	AddUserLessonsResp              = learning.AddUserLessonsResp
 	CountLearningLessonByCourseReq  = learning.CountLearningLessonByCourseReq
 	CountLearningLessonByCourseResp = learning.CountLearningLessonByCourseResp
 	IsLessonValidReq                = learning.IsLessonValidReq
@@ -28,6 +30,8 @@ type (
 		IsLessonValid(ctx context.Context, in *IsLessonValidReq, opts ...grpc.CallOption) (*IsLessonValidResp, error)
 		// 查询课程学习记录
 		QueryLearningRecordByCourse(ctx context.Context, in *QueryLearningRecordByCourseReq, opts ...grpc.CallOption) (*QueryLearningRecordByCourseResp, error)
+		// 报名成功生成学习课表（trade 支付成功回调，替代 Java 的 MQ 通知）
+		AddUserLessons(ctx context.Context, in *AddUserLessonsReq, opts ...grpc.CallOption) (*AddUserLessonsResp, error)
 	}
 
 	defaultLearningService struct {
@@ -57,4 +61,10 @@ func (m *defaultLearningService) IsLessonValid(ctx context.Context, in *IsLesson
 func (m *defaultLearningService) QueryLearningRecordByCourse(ctx context.Context, in *QueryLearningRecordByCourseReq, opts ...grpc.CallOption) (*QueryLearningRecordByCourseResp, error) {
 	client := learning.NewLearningServiceClient(m.cli.Conn())
 	return client.QueryLearningRecordByCourse(ctx, in, opts...)
+}
+
+// 报名成功生成学习课表（trade 支付成功回调，替代 Java 的 MQ 通知）
+func (m *defaultLearningService) AddUserLessons(ctx context.Context, in *AddUserLessonsReq, opts ...grpc.CallOption) (*AddUserLessonsResp, error) {
+	client := learning.NewLearningServiceClient(m.cli.Conn())
+	return client.AddUserLessons(ctx, in, opts...)
 }

@@ -12,6 +12,8 @@ service LearningService {
   rpc IsLessonValid(IsLessonValidReq) returns (IsLessonValidResp);
   // 查询课程学习记录
   rpc QueryLearningRecordByCourse(QueryLearningRecordByCourseReq) returns (QueryLearningRecordByCourseResp);
+  // 报名成功生成学习课表（trade 支付成功回调，替代 Java 的 MQ 通知）
+  rpc AddUserLessons(AddUserLessonsReq) returns (AddUserLessonsResp);
 }
 
 message CountLearningLessonByCourseReq {
@@ -38,4 +40,13 @@ message QueryLearningRecordByCourseResp {
   int64 lessonId = 1;
   int64 courseId = 2;
   int32 status = 3;
+}
+
+message AddUserLessonsReq {
+  int64 userId = 1;              // 学员 id
+  repeated int64 courseIds = 2;  // 课程 id 列表
+}
+
+message AddUserLessonsResp {
+  bool success = 1;  // 是否成功生成课表
 }
