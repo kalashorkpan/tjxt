@@ -1,0 +1,104 @@
+{
+  "tj-auth": {
+    "enable": true,
+    "exclude": [],
+    "include": [],
+    "note": "网关层 AccountAuthFilter + 服务自验签"
+  },
+  "tj-course": {
+    "enable": false,
+    "exclude": [],
+    "include": [],
+    "note": "未开启登录拦截"
+  },
+  "tj-data": {
+    "enable": true,
+    "exclude": [],
+    "include": [],
+    "note": "全量拦截"
+  },
+  "tj-exam": {
+    "enable": false,
+    "exclude": [],
+    "include": [],
+    "note": "未开启登录拦截"
+  },
+  "tj-learning": {
+    "enable": true,
+    "exclude": [],
+    "include": [],
+    "note": "全量拦截"
+  },
+  "tj-media": {
+    "enable": true,
+    "exclude": [
+      "/medias/signature/play"
+    ],
+    "include": [],
+    "note": ""
+  },
+  "tj-message": {
+    "enable": true,
+    "exclude": [
+      "/students/register",
+      "/users/detail/{isStaff}",
+      "/users/list",
+      "GET:/users/{id}",
+      "/users/{id}/type",
+      "/users/ids"
+    ],
+    "include": [],
+    "note": "注意:该服务配置沿用了 user 的路径(疑似复制粘贴),需人工复核"
+  },
+  "tj-pay": {
+    "enable": true,
+    "exclude": [],
+    "include": [],
+    "note": "第三方回调由网关放行"
+  },
+  "tj-promotion": {
+    "enable": true,
+    "exclude": [
+      "/coupons/list"
+    ],
+    "include": [],
+    "note": ""
+  },
+  "tj-remark": {
+    "enable": true,
+    "exclude": [],
+    "include": [],
+    "note": ""
+  },
+  "tj-search": {
+    "enable": true,
+    "exclude": [],
+    "include": [
+      "/interests/**",
+      "/courses/admin"
+    ],
+    "note": "白名单模式"
+  },
+  "tj-trade": {
+    "enable": true,
+    "exclude": [
+      "/order-details/enrollNum"
+    ],
+    "include": [],
+    "note": ""
+  },
+  "tj-user": {
+    "enable": true,
+    "exclude": [
+      "/students/register",
+      "/users/detail/{isStaff}",
+      "/users/list",
+      "GET:/users/{id}",
+      "/users/{id}/type",
+      "/users/ids",
+      "/users/me"
+    ],
+    "include": [],
+    "note": ""
+  }
+}

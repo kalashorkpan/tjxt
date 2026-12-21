@@ -1,0 +1,6010 @@
+{
+  "RefundApplyDTO": [
+    {
+      "name": "bizOrderNo",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "bizRefundOrderNo",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "refundAmount",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "PayResultDTO": [
+    {
+      "name": "status",
+      "type": "final int",
+      "desc": ""
+    },
+    {
+      "name": "msg",
+      "type": "final String",
+      "desc": ""
+    },
+    {
+      "name": "bizOrderId",
+      "type": "final Long",
+      "desc": ""
+    },
+    {
+      "name": "payOrderNo",
+      "type": "final Long",
+      "desc": ""
+    },
+    {
+      "name": "payChannel",
+      "type": "final String",
+      "desc": ""
+    },
+    {
+      "name": "successTime",
+      "type": "final LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "RefundResultDTO": [
+    {
+      "name": "status",
+      "type": "int",
+      "desc": ""
+    },
+    {
+      "name": "msg",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "bizPayOrderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "bizRefundOrderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "payOrderNo",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "refundOrderNo",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "payChannel",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundChannel",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "PayChannelDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "channelCode",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "channelPriority",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "channelIcon",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "PayApplyDTO": [
+    {
+      "name": "bizOrderNo",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "bizUserId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "amount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "payChannelCode",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "payType",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "orderInfo",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "OrderDelayQueryDTO": [
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "delayMillis",
+      "type": "List<Long>",
+      "desc": ""
+    }
+  ],
+  "ApproveFormDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "approveOpinion",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "remark",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "PlaceOrderDTO": [
+    {
+      "name": "courseIds",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "couponIds",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "RefundFormDTO": [
+    {
+      "name": "orderDetailId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "refundReason",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "questionDesc",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "PayApplyFormDTO": [
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": "订单id"
+    },
+    {
+      "name": "payChannelCode",
+      "type": "String",
+      "desc": "支付渠道码，wxPay,aliPay"
+    }
+  ],
+  "CartsAddDTO": [
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "RefundCancelDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "orderDetailId",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "OrderPageVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "realAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "totalAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "statusDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "details",
+      "type": "List<OrderDetailVO>",
+      "desc": ""
+    }
+  ],
+  "PlaceOrderResultVO": [
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "payAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "payOutTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "OrderDetailVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "realPayAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "refundStatus",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "couponDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "canRefund",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "OrderVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "realAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "totalAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "couponDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "discountAmount",
+      "type": "Double",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "statusDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "message",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "progressNodes",
+      "type": "List<OrderProgressNodeVO>",
+      "desc": ""
+    },
+    {
+      "name": "details",
+      "type": "List<OrderDetailVO>",
+      "desc": ""
+    }
+  ],
+  "OrderDetailAdminVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "refundApplyId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "payOrderNo",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "refundOrderNo",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "studentName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mobile",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundProposerName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "payChannel",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundChannel",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "failedReason",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundReason",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundMessage",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "remark",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "refundStatus",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "message",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "nodes",
+      "type": "List<OrderProgressNodeVO>",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "realPayAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "couponDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "discountAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "studyValidTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "canRefund",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "OrderProgressNodeVO": [
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "time",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "CartVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "nowPrice",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "expired",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "courseValidDate",
+      "type": "LocalDateTime",
+      "desc": "课程有效期"
+    }
+  ],
+  "OrderCourseVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "OrderDetailPageVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mobile",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "realPayAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "statusDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundStatus",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "refundStatusDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "payChannel",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "OrderConfirmVO": [
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "totalAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "discounts",
+      "type": "List<CouponDiscountDTO>",
+      "desc": ""
+    },
+    {
+      "name": "courses",
+      "type": "List<OrderCourseVO>",
+      "desc": ""
+    }
+  ],
+  "PayChannelVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "channelCode",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "channelPriority",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "channelIcon",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "RefundApplyPageVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "orderDetailId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "refundAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "proposerName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "proposerMobile",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "refundStatusDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "approverName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "approveTime",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundSuccessTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "RefundApplyVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "orderDetailId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "payOrderNo",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "payChannel",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundChannel",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundOrderNo",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "refundReason",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "questionDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "studentName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mobile",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "refundProposerName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "orderTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "paySuccessTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "approveTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "message",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "approveOpinion",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "remark",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "realPayAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "couponDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "discountAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "failedReason",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "OrderDetailPageQuery": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "refundStatus",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "payChannel",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mobile",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "orderStartTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "orderEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "OrderPageQuery": [
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "RefundApplyPageQuery": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "refundStatus",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "orderDetailId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "mobile",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "applyStartTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "applyEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "InterestCategoryVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "分类id"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "分类名称"
+    }
+  ],
+  "CourseVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "课程id"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "课程名称"
+    },
+    {
+      "name": "price",
+      "type": "Long",
+      "desc": "课程价格，单位分"
+    },
+    {
+      "name": "teacher",
+      "type": "String",
+      "desc": "老师名字"
+    },
+    {
+      "name": "icon",
+      "type": "String",
+      "desc": "老师头像"
+    },
+    {
+      "name": "duration",
+      "type": "Integer",
+      "desc": "课程时长，单位秒"
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": "课程封面地址"
+    },
+    {
+      "name": "sections",
+      "type": "Integer",
+      "desc": "课程章节数量"
+    },
+    {
+      "name": "sold",
+      "type": "Integer",
+      "desc": "课程报名人数（销量）"
+    }
+  ],
+  "CoursePageQuery": [
+    {
+      "name": "keyword",
+      "type": "String",
+      "desc": "搜索关键字"
+    },
+    {
+      "name": "firstCateId",
+      "type": "Long",
+      "desc": "课程1级分类id"
+    },
+    {
+      "name": "secondCateId",
+      "type": "Long",
+      "desc": "课程2级分类id"
+    },
+    {
+      "name": "thirdCateId",
+      "type": "Long",
+      "desc": "课程3级分类id"
+    },
+    {
+      "name": "free",
+      "type": "Boolean",
+      "desc": "售卖模式，true：免费，false：收费"
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": "课程状态，1：待上架，2：已上架，3：已下架，4：已完结"
+    },
+    {
+      "name": "courseType",
+      "type": "Integer",
+      "desc": "课程类型，1-录播，2-直播"
+    },
+    {
+      "name": "beginTime",
+      "type": "LocalDateTime",
+      "desc": "更新时间区间的开始时间"
+    },
+    {
+      "name": "endTime",
+      "type": "LocalDateTime",
+      "desc": "更新时间区间的结束时间"
+    }
+  ],
+  "IdNameDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "PageDTO": [],
+  "LoginUserDTO": [
+    {
+      "name": "userId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "roleId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "rememberMe",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "BaseDTO": [
+    {
+      "name": "creater",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "updater",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "PageQuery": [
+    {
+      "name": "pageNo",
+      "type": "Integer",
+      "desc": "页码"
+    },
+    {
+      "name": "pageSize",
+      "type": "Integer",
+      "desc": "每页大小"
+    },
+    {
+      "name": "isAsc",
+      "type": "Boolean",
+      "desc": "是否升序"
+    },
+    {
+      "name": "sortBy",
+      "type": "String",
+      "desc": "排序字段"
+    }
+  ],
+  "QuestionFormDTO": [
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "chapterId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "sectionId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "title",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "description",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "anonymity",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "QuestionPageVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "categories",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "difficulty",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "useTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "answerTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "updater",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "QuestionDetailVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "cateId1",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "cateId2",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "cateId3",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "categories",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "difficulty",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "useTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "correctTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "answerTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "updater",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "options",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "answer",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "analysis",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "QuestionPageQuery": [
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": "课程id"
+    },
+    {
+      "name": "sectionId",
+      "type": "Long",
+      "desc": "小节id"
+    },
+    {
+      "name": "onlyMine",
+      "type": "Boolean",
+      "desc": "是否只查询我的问题"
+    }
+  ],
+  "TodayDataDTO": [
+    {
+      "name": "version",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "visits",
+      "type": "Double",
+      "desc": ""
+    },
+    {
+      "name": "orderAmount",
+      "type": "Double",
+      "desc": ""
+    },
+    {
+      "name": "orderNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "stuNewNum",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "Top10DataSetDTO": [
+    {
+      "name": "version",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "data",
+      "type": "List<Top10DataSetUnitDTO>",
+      "desc": ""
+    },
+    {
+      "name": "category",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "newStuNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "orderAmount",
+      "type": "Double",
+      "desc": ""
+    }
+  ],
+  "BoardDataSetDTO": [
+    {
+      "name": "version",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "data",
+      "type": "List<Double>",
+      "desc": ""
+    }
+  ],
+  "AxisVO": [
+    {
+      "name": "type",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "max",
+      "type": "Double",
+      "desc": ""
+    },
+    {
+      "name": "min",
+      "type": "Double",
+      "desc": ""
+    },
+    {
+      "name": "average",
+      "type": "Double",
+      "desc": ""
+    },
+    {
+      "name": "interval",
+      "type": "Double",
+      "desc": ""
+    }
+  ],
+  "EchartsVO": [
+    {
+      "name": "xAxis",
+      "type": "List<AxisVO>",
+      "desc": ""
+    },
+    {
+      "name": "yAxis",
+      "type": "List<AxisVO>",
+      "desc": ""
+    },
+    {
+      "name": "series",
+      "type": "List<SerierVO>",
+      "desc": ""
+    }
+  ],
+  "TodayDataVO": [
+    {
+      "name": "visits",
+      "type": "Double",
+      "desc": ""
+    },
+    {
+      "name": "orderAmount",
+      "type": "Double",
+      "desc": ""
+    },
+    {
+      "name": "orderNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "stuNewNum",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "SerierVO": [
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "max",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "min",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "Top10DataVO": [
+    {
+      "name": "hot",
+      "type": "List<CourseInfo>",
+      "desc": ""
+    },
+    {
+      "name": "hotSales",
+      "type": "List<CourseInfo>",
+      "desc": ""
+    }
+  ],
+  "MediaUploadResult": [
+    {
+      "name": "fileId",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mediaUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "requestId",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "filename",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "MediaDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "数据库mediaId"
+    },
+    {
+      "name": "filename",
+      "type": "String",
+      "desc": "文件名称"
+    },
+    {
+      "name": "duration",
+      "type": "Float",
+      "desc": "视频时长，单位秒"
+    },
+    {
+      "name": "size",
+      "type": "Long",
+      "desc": "视频大小，单位字节"
+    }
+  ],
+  "MediaUploadResultDTO": [
+    {
+      "name": "fileId",
+      "type": "String",
+      "desc": "文件在云端的唯一标示"
+    }
+  ],
+  "FileDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "文件id"
+    },
+    {
+      "name": "filename",
+      "type": "String",
+      "desc": "文件名称"
+    },
+    {
+      "name": "path",
+      "type": "String",
+      "desc": "文件访问路径"
+    }
+  ],
+  "VideoPlayVO": [
+    {
+      "name": "fileId",
+      "type": "String",
+      "desc": "视频唯一标示"
+    },
+    {
+      "name": "signature",
+      "type": "String",
+      "desc": "视频封面"
+    }
+  ],
+  "MediaVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "id"
+    },
+    {
+      "name": "filename",
+      "type": "String",
+      "desc": "文件名称"
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": "视频封面"
+    },
+    {
+      "name": "duration",
+      "type": "Float",
+      "desc": "视频时长，单位秒"
+    },
+    {
+      "name": "size",
+      "type": "Long",
+      "desc": "视频大小，单位字节"
+    },
+    {
+      "name": "useTimes",
+      "type": "Integer",
+      "desc": "被引用次数"
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": "视频状态：1-上传中，2-已上传，3-处理中"
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "创建时间"
+    },
+    {
+      "name": "creater",
+      "type": "String",
+      "desc": "创建者名称"
+    }
+  ],
+  "MediaQuery": [
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "CouponFormDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "specific",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "scopes",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "discountType",
+      "type": "DiscountType",
+      "desc": ""
+    },
+    {
+      "name": "thresholdAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "discountValue",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "maxDiscountAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "totalNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "userLimit",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "obtainWay",
+      "type": "ObtainType",
+      "desc": ""
+    }
+  ],
+  "CouponIssueFormDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "issueBeginTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "issueEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "termDays",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "termBeginTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "termEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "UserCouponDTO": [
+    {
+      "name": "userId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "couponId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "serialNum",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "ExchangeCodeVO": [
+    {
+      "name": "id",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "code",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "CouponDetailVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "scopes",
+      "type": "List<CouponScopeVO>",
+      "desc": ""
+    },
+    {
+      "name": "discountType",
+      "type": "DiscountType",
+      "desc": ""
+    },
+    {
+      "name": "thresholdAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "discountValue",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "maxDiscountAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "issueBeginTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "issueEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "termDays",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "termBeginTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "termEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "totalNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "userLimit",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "obtainWay",
+      "type": "ObtainType",
+      "desc": ""
+    }
+  ],
+  "CouponPageVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "specific",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "discountType",
+      "type": "DiscountType",
+      "desc": ""
+    },
+    {
+      "name": "thresholdAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "discountValue",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "maxDiscountAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "obtainWay",
+      "type": "ObtainType",
+      "desc": ""
+    },
+    {
+      "name": "usedNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "issueNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "totalNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "issueBeginTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "issueEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "termDays",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "termBeginTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "termEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "CouponStatus",
+      "desc": ""
+    }
+  ],
+  "CouponVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "specific",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "discountType",
+      "type": "DiscountType",
+      "desc": ""
+    },
+    {
+      "name": "thresholdAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "discountValue",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "maxDiscountAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "termDays",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "termEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "available",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "received",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "CouponScopeVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "CodeQuery": [
+    {
+      "name": "couponId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CouponQuery": [
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "UserCouponQuery": [
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CourseTeacherSaveDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "teachers",
+      "type": "List<TeacherInfo>",
+      "desc": ""
+    },
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "isShow",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "CourseIdDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "SubjectSaveDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "cates",
+      "type": "List<List<Long>>",
+      "desc": ""
+    },
+    {
+      "name": "subjectType",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "difficulty",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "courseIds",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "options",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "answers",
+      "type": "List<Integer>",
+      "desc": ""
+    },
+    {
+      "name": "analysis",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "CourseMediaSaveDTO": [
+    {
+      "name": "cataId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "mediaId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "trailer",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "SubjectPageParamDTO": [
+    {
+      "name": "firstCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "secondCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "thirdCateIds",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "difficulty",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "subjectTypes",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "own",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "CategoryListDTO": [
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "CourseBaseInfoSaveDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "thirdCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "free",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "purchaseStartTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "purchaseEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "introduce",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "usePeople",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "detail",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "validDuration",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CategoryUpdateDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CateSimpleInfoDTO": [
+    {
+      "name": "firstCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "secondCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "thirdCateId",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "CataSubjectDTO": [
+    {
+      "name": "subjectIds",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "cataId",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "CategoryAddDTO": [
+    {
+      "name": "parentId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "名称"
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": "分类序号"
+    }
+  ],
+  "CategoryDisableOrEnableDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CourseSimpleInfoListDTO": [
+    {
+      "name": "thirdCataIds",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "ids",
+      "type": "List<Long>",
+      "desc": ""
+    }
+  ],
+  "CourseMediaDTO": [
+    {
+      "name": "cataId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "mediaId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "trailer",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "videoName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mediaDuration",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CataSaveDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "sections",
+      "type": "List<CataSaveDTO>",
+      "desc": ""
+    }
+  ],
+  "SubjectInfoVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "cates",
+      "type": "List<CateSimpleInfoVO>",
+      "desc": ""
+    },
+    {
+      "name": "subjectType",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "difficulty",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "updaterName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "courses",
+      "type": "List<CourseSimpleInfoVO>",
+      "desc": ""
+    },
+    {
+      "name": "options",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "answers",
+      "type": "List<Integer>",
+      "desc": ""
+    },
+    {
+      "name": "analysis",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "courseIds",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "useTimes",
+      "type": "Integer",
+      "desc": "被引用次数"
+    },
+    {
+      "name": "answerTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "correctRate",
+      "type": "Double",
+      "desc": ""
+    }
+  ],
+  "CateSimpleInfoVO": [
+    {
+      "name": "firstCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "firstCateName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "secondCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "secondCateName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "thirdCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "thirdCateName",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "SubjectSimpleVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "options",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "subjectType",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "difficulty",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "analysis",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "SimpleCategoryVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "children",
+      "type": "List<SimpleCategoryVO>",
+      "desc": ""
+    },
+    {
+      "name": "level",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "parentId",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "CourseAndSectionVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "sections",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "teacherIcon",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "teacherName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "lessonId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "latestSectionId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "chapters",
+      "type": "List<ChapterVO>",
+      "desc": ""
+    }
+  ],
+  "CataSimpleInfoVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "cIndex",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "chapterIndex",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "NameExistVO": [
+    {
+      "name": "existed",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "CataSubjectVO": [
+    {
+      "name": "cataId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "cataName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "subjectNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "subjectScore",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CourseSimpleInfoVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "firstCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "secondCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "thirdCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "sectionNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "validDuration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "purchaseEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "ChapterVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mediaDuration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "sections",
+      "type": "List<SectionVO>",
+      "desc": ""
+    }
+  ],
+  "SubjectVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "cates",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "subjectType",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "subjectTypeDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "difficultDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "difficulty",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "useTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "answerTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "updaterName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "options",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "answers",
+      "type": "List<Integer>",
+      "desc": ""
+    },
+    {
+      "name": "analysis",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "accuRate",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "CourseBaseInfoVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "firstCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "secondCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "thirdCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "createrName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "creater",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "updaterName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "updater",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "cataTotalNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "coureScore",
+      "type": "Double",
+      "desc": ""
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "enrollNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "studyNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "refundNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "realPayAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "cateNames",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "purchaseStartTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "purchaseEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "validDuration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "introduce",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "usePeople",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "detail",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "canUpdate",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "free",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "step",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CategoryInfoVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "statusDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "categoryLevel",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "firstCategoryName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "secondCategoryName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CataVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mediaDuration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "trailer",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "mediaName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mediaId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "subjectNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "totalScore",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "canUpdate",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "sections",
+      "type": "List<CataVO>",
+      "desc": ""
+    },
+    {
+      "name": "maxIndexOnShelf",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "maxSectionIndexOnShelf",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CataSimpleSubjectVO": [
+    {
+      "name": "cataId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "subjects",
+      "type": "List<SubjectInfo>",
+      "desc": ""
+    },
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "SectionVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "mediaDuration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "mediaId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "trailer",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "subjectNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "hasTest",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "moment",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "finished",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "CourseSaveVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "CoursePageVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "课程id"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "课程名称"
+    },
+    {
+      "name": "price",
+      "type": "Long",
+      "desc": "课程价格，单位分"
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": "课程封面地址"
+    },
+    {
+      "name": "categories",
+      "type": "String",
+      "desc": "课程分类，三级分类，以/隔开"
+    },
+    {
+      "name": "sections",
+      "type": "Integer",
+      "desc": "课程章节数量"
+    },
+    {
+      "name": "sold",
+      "type": "Integer",
+      "desc": "课程报名人数（销量）"
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": "课程评价得分，45代表4.5星"
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": "课程状态，1：待上架，2：已上架，3：已下架，4：已完结"
+    },
+    {
+      "name": "updaterName",
+      "type": "String",
+      "desc": "更新人名字"
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": "更新时间"
+    },
+    {
+      "name": "step",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "publishTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "purchaseEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "CategoryVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "thirdCategoryNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "courseNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "statusDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "parentId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "level",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "children",
+      "type": "List<CategoryVO>",
+      "desc": ""
+    }
+  ],
+  "CourseStatisticsVO": [
+    {
+      "name": "totalNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "onSaleNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "offShelfNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "noSaleNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "finishedNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "recordNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "liveNum",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CourseCataIdVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "CourseTeacherVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "icon",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "photo",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "introduce",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "isShow",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "job",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "StudentFormDTO": [
+    {
+      "name": "cellPhone",
+      "type": "String",
+      "desc": "手机号"
+    },
+    {
+      "name": "password",
+      "type": "String",
+      "desc": "密码"
+    },
+    {
+      "name": "code",
+      "type": "String",
+      "desc": "验证码"
+    }
+  ],
+  "UserFormDTO": [
+    {
+      "name": "oldPassword",
+      "type": "String",
+      "desc": "原始密码"
+    },
+    {
+      "name": "password",
+      "type": "String",
+      "desc": "新密码"
+    }
+  ],
+  "UserDetailVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "用户id"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "名字"
+    },
+    {
+      "name": "icon",
+      "type": "String",
+      "desc": "头像"
+    },
+    {
+      "name": "cellPhone",
+      "type": "String",
+      "desc": "手机号"
+    },
+    {
+      "name": "username",
+      "type": "String",
+      "desc": "用户名"
+    },
+    {
+      "name": "email",
+      "type": "String",
+      "desc": "邮箱"
+    },
+    {
+      "name": "qq",
+      "type": "String",
+      "desc": "QQ号码"
+    },
+    {
+      "name": "intro",
+      "type": "String",
+      "desc": "个人介绍"
+    },
+    {
+      "name": "province",
+      "type": "String",
+      "desc": "省"
+    },
+    {
+      "name": "city",
+      "type": "String",
+      "desc": "市"
+    },
+    {
+      "name": "district",
+      "type": "String",
+      "desc": "区"
+    },
+    {
+      "name": "gender",
+      "type": "Integer",
+      "desc": "性别：0-男性，1-女性"
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "注册时间"
+    },
+    {
+      "name": "roleName",
+      "type": "String",
+      "desc": "角色名称"
+    }
+  ],
+  "TeacherPageVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "教师id，也是用户id"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "教师名称"
+    },
+    {
+      "name": "icon",
+      "type": "String",
+      "desc": "头像"
+    },
+    {
+      "name": "cellPhone",
+      "type": "String",
+      "desc": "手机号"
+    },
+    {
+      "name": "job",
+      "type": "String",
+      "desc": "岗位"
+    },
+    {
+      "name": "intro",
+      "type": "String",
+      "desc": "介绍"
+    },
+    {
+      "name": "courseAmount",
+      "type": "Integer",
+      "desc": "负责的课程数量"
+    },
+    {
+      "name": "examQuestionAmount",
+      "type": "Integer",
+      "desc": "出题数量"
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "注册时间"
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": "账户状态，0-禁用，1-正常"
+    },
+    {
+      "name": "photo",
+      "type": "String",
+      "desc": "形象照片地址"
+    }
+  ],
+  "UserBasicVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "用户id"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "用户名称/昵称"
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": "用户类型,1-员工,2-普通学员，3-老师"
+    },
+    {
+      "name": "icon",
+      "type": "String",
+      "desc": "头像"
+    }
+  ],
+  "StaffVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "主键"
+    },
+    {
+      "name": "icon",
+      "type": "String",
+      "desc": "头像"
+    },
+    {
+      "name": "cellPhone",
+      "type": "String",
+      "desc": "手机号"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "员工姓名"
+    },
+    {
+      "name": "roleId",
+      "type": "Long",
+      "desc": "角色id"
+    },
+    {
+      "name": "roleName",
+      "type": "String",
+      "desc": "角色名称"
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "注册时间"
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": "账号状态"
+    }
+  ],
+  "UserPageQuery": [
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": "账户状态"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "教师名称"
+    },
+    {
+      "name": "phone",
+      "type": "String",
+      "desc": "手机号码"
+    }
+  ],
+  "IdAndNumDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "num",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "OrderCourseDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "cateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "OrderCouponDTO": [
+    {
+      "name": "userCouponIds",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "courseList",
+      "type": "List<OrderCourseDTO>",
+      "desc": ""
+    }
+  ],
+  "CouponDiscountDTO": [
+    {
+      "name": "ids",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "rules",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "discountAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "discountDetail",
+      "type": "Map<Long, Integer>",
+      "desc": ""
+    }
+  ],
+  "MediaQuoteDTO": [
+    {
+      "name": "mediaId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "quoteNum",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CategoryDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "thirdCategoryNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "courseNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "statusDesc",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "parentId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "level",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "SubNumAndCourseNumDTO": [
+    {
+      "name": "teacherId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "subjectNum",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CategoryBasicDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "分类id"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "分类名称"
+    },
+    {
+      "name": "parentId",
+      "type": "Long",
+      "desc": "父分类id"
+    }
+  ],
+  "CatalogueDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "index",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mediaDuration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "trailer",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "mediaName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "mediaId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "subjectNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "totalScore",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "canUpdate",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "sections",
+      "type": "List<CatalogueDTO>",
+      "desc": ""
+    }
+  ],
+  "CoursePurchaseInfoDTO": [
+    {
+      "name": "enrollNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "refundNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "realPayAmount",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "SectionInfoDTO": [
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "mediaId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "trailer",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "freeDuration",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "SubjectDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "options",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "subjectType",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "difficulty",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "analysis",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "answers",
+      "type": "List<Integer>",
+      "desc": ""
+    }
+  ],
+  "CourseFullInfoDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "firstCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "secondCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "thirdCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "sectionNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "purchaseEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "validDuration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "chapters",
+      "type": "List<CatalogueDTO>",
+      "desc": ""
+    },
+    {
+      "name": "teacherIds",
+      "type": "List<Long>",
+      "desc": ""
+    }
+  ],
+  "CourseSearchDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "categoryIdLv1",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "categoryIdLv2",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "categoryIdLv3",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "free",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "publishTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "sections",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "duration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "teacher",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseType",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "sold",
+      "type": "Integer",
+      "desc": "课程报名人数（销量）"
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": "课程评价得分，45代表4.5星"
+    }
+  ],
+  "CourseDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "categoryIdLv1",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "categoryIdLv2",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "categoryIdLv3",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "updateTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "duration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "validDuration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "free",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "publishTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "sections",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Byte",
+      "desc": ""
+    },
+    {
+      "name": "teacher",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseType",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "updater",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "step",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "sold",
+      "type": "Integer",
+      "desc": "课程报名人数（销量）"
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": "课程评价得分，45代表4.5星"
+    },
+    {
+      "name": "enable",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CourseSimpleInfoDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "coverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "price",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "free",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "firstCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "secondCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "thirdCateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "sectionNum",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "purchaseEndTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "validDuration",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "CataSimpleInfoDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "cIndex",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "SmsInfoDTO": [
+    {
+      "name": "templateCode",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "phones",
+      "type": "Iterable<String>",
+      "desc": ""
+    },
+    {
+      "name": "templateParams",
+      "type": "Map<String, String>",
+      "desc": ""
+    }
+  ],
+  "RoleDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "主键"
+    },
+    {
+      "name": "code",
+      "type": "String",
+      "desc": "角色代号"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "角色名称"
+    }
+  ],
+  "OrderBasicDTO": [
+    {
+      "name": "orderId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "userId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseIds",
+      "type": "List<Long>",
+      "desc": ""
+    },
+    {
+      "name": "finishTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "UserDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "用户id"
+    },
+    {
+      "name": "cellPhone",
+      "type": "String",
+      "desc": "手机"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "用户名称/昵称"
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": "用户类型，1-其他员工,2-普通学员，3-老师"
+    },
+    {
+      "name": "roleId",
+      "type": "Long",
+      "desc": "角色id，老师和学生不用填"
+    },
+    {
+      "name": "icon",
+      "type": "String",
+      "desc": "头像"
+    },
+    {
+      "name": "job",
+      "type": "String",
+      "desc": "岗位"
+    },
+    {
+      "name": "intro",
+      "type": "String",
+      "desc": "个人介绍"
+    },
+    {
+      "name": "photo",
+      "type": "String",
+      "desc": "形象照地址"
+    },
+    {
+      "name": "username",
+      "type": "String",
+      "desc": "用户名"
+    },
+    {
+      "name": "email",
+      "type": "String",
+      "desc": "邮箱"
+    },
+    {
+      "name": "qq",
+      "type": "String",
+      "desc": "QQ号码"
+    },
+    {
+      "name": "province",
+      "type": "String",
+      "desc": "省"
+    },
+    {
+      "name": "city",
+      "type": "String",
+      "desc": "市"
+    },
+    {
+      "name": "district",
+      "type": "String",
+      "desc": "区"
+    },
+    {
+      "name": "gender",
+      "type": "Integer",
+      "desc": "性别：0-男性，1-女性"
+    }
+  ],
+  "LoginFormDTO": [
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": "登录方式：1-密码登录; 2-验证码登录"
+    },
+    {
+      "name": "username",
+      "type": "String",
+      "desc": "用户名"
+    },
+    {
+      "name": "cellPhone",
+      "type": "String",
+      "desc": "手机号"
+    },
+    {
+      "name": "password",
+      "type": "String",
+      "desc": "密码"
+    },
+    {
+      "name": "rememberMe",
+      "type": "Boolean",
+      "desc": "7天免密登录"
+    }
+  ],
+  "LikedTimesDTO": [
+    {
+      "name": "bizId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "likedTimes",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "LearningLessonDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "latestSectionId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "records",
+      "type": "List<LearningRecordDTO>",
+      "desc": ""
+    }
+  ],
+  "LearningRecordDTO": [
+    {
+      "name": "sectionId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "moment",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "finished",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "LearningRecordFormDTO": [
+    {
+      "name": "sectionType",
+      "type": "SectionType",
+      "desc": ""
+    },
+    {
+      "name": "lessonId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "sectionId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "duration",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "moment",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "commitTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "QuestionDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "difficulty",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "score",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "options",
+      "type": "List<String>",
+      "desc": ""
+    },
+    {
+      "name": "answer",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "analysis",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "QuestionBizDTO": [
+    {
+      "name": "bizId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "questionId",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "ReplyDTO": [
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "anonymity",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "questionId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "answerId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "targetReplyId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "targetUserId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "isStudent",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "NoteFormDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "noteMoment",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "isPrivate",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "chapterId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "sectionId",
+      "type": "Long",
+      "desc": ""
+    }
+  ],
+  "LearningPlanDTO": [
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "freq",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "NoteVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "noteMoment",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "isPrivate",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "isGathered",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "authorId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "authorName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "authorIcon",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "笔记发布时间"
+    }
+  ],
+  "PointsStatisticsVO": [
+    {
+      "name": "type",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "points",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "maxPoints",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "NoteAdminDetailVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "chapterName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "sectionName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "categoryNames",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "noteMoment",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "usedTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "hidden",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "authorName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "authorPhone",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "笔记发布时间"
+    },
+    {
+      "name": "gathers",
+      "type": "List<String>",
+      "desc": ""
+    }
+  ],
+  "SignResultVO": [
+    {
+      "name": "signDays",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "signPoints",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "rewardPoints",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "LearningPlanVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "weekFreq",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "sections",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "weekLearnedSections",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "learnedSections",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "latestLearnTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "PointsBoardVO": [
+    {
+      "name": "rank",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "points",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "boardList",
+      "type": "List<PointsBoardItemVO>",
+      "desc": ""
+    }
+  ],
+  "QuestionAdminVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "title",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "description",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "answerTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "创建时间"
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "hidden",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "userName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "userIcon",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "courseName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "teacherName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "chapterName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "sectionName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "categoryName",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "NoteAdminVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "chapterName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "sectionName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "hidden",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "authorName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "笔记发布时间"
+    }
+  ],
+  "QuestionVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "title",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "description",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "answerTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "创建时间"
+    },
+    {
+      "name": "anonymity",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "userId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "userName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "userIcon",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "latestReplyContent",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "latestReplyUser",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "LearningLessonVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "courseName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "courseCoverUrl",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "sections",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "LessonStatus",
+      "desc": ""
+    },
+    {
+      "name": "learnedSections",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "courseAmount",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "expireTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "weekFreq",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "planStatus",
+      "type": "PlanStatus",
+      "desc": ""
+    },
+    {
+      "name": "latestSectionName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "latestSectionIndex",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "PointsBoardSeasonVO": [
+    {
+      "name": "id",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "beginTime",
+      "type": "LocalDate",
+      "desc": ""
+    },
+    {
+      "name": "endTime",
+      "type": "LocalDate",
+      "desc": ""
+    }
+  ],
+  "PointsBoardItemVO": [
+    {
+      "name": "points",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "rank",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "LearningPlanPageVO": [
+    {
+      "name": "weekPoints",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "weekFinished",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "weekTotalPlan",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "ReplyVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "anonymity",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "hidden",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "replyTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "createTime",
+      "type": "LocalDateTime",
+      "desc": "创建时间，也就是回答时间"
+    },
+    {
+      "name": "userId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "userName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "userIcon",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "userType",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "liked",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "likedTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "targetUserName",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "NoteAdminPageQuery": [
+    {
+      "name": "name",
+      "type": "String",
+      "desc": "搜索关键字"
+    },
+    {
+      "name": "hidden",
+      "type": "Boolean",
+      "desc": "笔记是否隐藏：true-隐藏，false-显示"
+    },
+    {
+      "name": "beginTime",
+      "type": "LocalDateTime",
+      "desc": "更新时间区间的开始时间"
+    },
+    {
+      "name": "endTime",
+      "type": "LocalDateTime",
+      "desc": "更新时间区间的结束时间"
+    }
+  ],
+  "QuestionAdminPageQuery": [
+    {
+      "name": "courseName",
+      "type": "String",
+      "desc": "课程名称搜索关键字"
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": "管理端问题状态：0-未查看，1-已查看"
+    },
+    {
+      "name": "beginTime",
+      "type": "LocalDateTime",
+      "desc": "更新时间区间的开始时间"
+    },
+    {
+      "name": "endTime",
+      "type": "LocalDateTime",
+      "desc": "更新时间区间的结束时间"
+    }
+  ],
+  "PointsBoardQuery": [
+    {
+      "name": "season",
+      "type": "Long",
+      "desc": "赛季id，为null或者0则代表查询当前赛季"
+    }
+  ],
+  "ReplyPageQuery": [
+    {
+      "name": "questionId",
+      "type": "Long",
+      "desc": "问题id，不为空则代表根据问题查询回答"
+    },
+    {
+      "name": "answerId",
+      "type": "Long",
+      "desc": "回答id，不为空则代表根据回答查询评论"
+    }
+  ],
+  "NotePageQuery": [
+    {
+      "name": "courseId",
+      "type": "Long",
+      "desc": "课程id"
+    },
+    {
+      "name": "sectionId",
+      "type": "Long",
+      "desc": "小节id"
+    },
+    {
+      "name": "onlyMine",
+      "type": "Boolean",
+      "desc": "是否只查询我的笔记"
+    }
+  ],
+  "SmsThirdPlatformFormDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "code",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "priority",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "NoticeTemplateDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "code",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "title",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "isSmsTemplate",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "NoticeTaskDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "templateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "partial",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "pushTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "maxTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "interval",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "expireTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "finished",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "NoticeTaskFormDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "templateId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "partial",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "pushTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "maxTimes",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "interval",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "expireTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "SmsThirdPlatformDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "code",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "priority",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "NoticeTemplateFormDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "code",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "title",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "isSmsTemplate",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "messageTemplates",
+      "type": "List<MessageTemplateFormDTO>",
+      "desc": ""
+    },
+    {
+      "name": "deleteMessageTemplates",
+      "type": "List<Long>",
+      "desc": ""
+    }
+  ],
+  "UserInboxFormDTO": [
+    {
+      "name": "userId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "MessageTemplateDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "platformCode",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "platformName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "signName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "thirdTemplateCode",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "UserInboxDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "title",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "isRead",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "publisher",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "pushTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "MessageTemplateFormDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "platformCode",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "signName",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "thirdTemplateCode",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "content",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "MessageTemplatePageQuery": [
+    {
+      "name": "thirdPlatformId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "keyword",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "UserInboxQuery": [
+    {
+      "name": "isRead",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "type",
+      "type": "Integer",
+      "desc": ""
+    }
+  ],
+  "NoticeTaskPageQuery": [
+    {
+      "name": "finished",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "keyword",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "minPushTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "maxPushTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    }
+  ],
+  "SmsThirdPlatformPageQuery": [
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "keyword",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "NoticeTemplatePageQuery": [
+    {
+      "name": "status",
+      "type": "Integer",
+      "desc": ""
+    },
+    {
+      "name": "keyword",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "LikeRecordFormDTO": [
+    {
+      "name": "bizId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "bizType",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "liked",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "MenuDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "菜单id"
+    },
+    {
+      "name": "parentId",
+      "type": "Long",
+      "desc": "父菜单id"
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "desc": "菜单文本"
+    },
+    {
+      "name": "path",
+      "type": "String",
+      "desc": "菜单路径"
+    },
+    {
+      "name": "icon",
+      "type": "String",
+      "desc": "菜单图标"
+    },
+    {
+      "name": "priority",
+      "type": "Integer",
+      "desc": "菜单顺序"
+    }
+  ],
+  "PrivilegeDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "权限id"
+    },
+    {
+      "name": "menuId",
+      "type": "Long",
+      "desc": "权限所属菜单id"
+    },
+    {
+      "name": "intro",
+      "type": "String",
+      "desc": "权限说明"
+    },
+    {
+      "name": "method",
+      "type": "String",
+      "desc": "API请求方式"
+    },
+    {
+      "name": "uri",
+      "type": "String",
+      "desc": "API请求路径"
+    },
+    {
+      "name": "internal",
+      "type": "Boolean",
+      "desc": ""
+    }
+  ],
+  "LoginRecordVO": [
+    {
+      "name": "userId",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "loginTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "logoutTime",
+      "type": "LocalDateTime",
+      "desc": ""
+    },
+    {
+      "name": "loginDate",
+      "type": "LocalDate",
+      "desc": ""
+    },
+    {
+      "name": "duration",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "ipv4",
+      "type": "String",
+      "desc": ""
+    }
+  ],
+  "PrivilegeOptionVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "权限id"
+    },
+    {
+      "name": "intro",
+      "type": "String",
+      "desc": "权限说明"
+    },
+    {
+      "name": "checked",
+      "type": "Boolean",
+      "desc": "是否选中"
+    }
+  ],
+  "MenuOptionVO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": "菜单id"
+    },
+    {
+      "name": "parentId",
+      "type": "Long",
+      "desc": "父菜单id"
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "desc": "菜单文本"
+    },
+    {
+      "name": "icon",
+      "type": "String",
+      "desc": "菜单图标"
+    },
+    {
+      "name": "hasChildren",
+      "type": "Boolean",
+      "desc": "是否有子菜单"
+    },
+    {
+      "name": "priority",
+      "type": "Integer",
+      "desc": "菜单顺序"
+    },
+    {
+      "name": "subMenus",
+      "type": "List<MenuOptionVO>",
+      "desc": "子菜单集合"
+    }
+  ],
+  "PrivilegeRoleDTO": [
+    {
+      "name": "id",
+      "type": "Long",
+      "desc": ""
+    },
+    {
+      "name": "antPath",
+      "type": "String",
+      "desc": ""
+    },
+    {
+      "name": "internal",
+      "type": "Boolean",
+      "desc": ""
+    },
+    {
+      "name": "roles",
+      "type": "Set<Long>",
+      "desc": ""
+    }
+  ]
+}
