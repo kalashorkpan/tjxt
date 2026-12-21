@@ -63,12 +63,12 @@ service pay-api {
 
 	// 支付回调
 	@handler handleAliPayNotify
-	post /notify/ali returns (string)
+	post /notify/aliPay returns (string)
 
 	@handler handleWxPayNotify
-	post /notify/wx returns (string)
+	post /notify/wxPay returns (string)
 
 	@handler handleWxPayRefundNotify
-	post /notify/refund/wx returns (string)
+	post /notify/refund/wxPay returns (string)
 }
 

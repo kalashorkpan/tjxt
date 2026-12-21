@@ -59,6 +59,34 @@ type SmsInfoDTO {
 	Content string `json:"content"`
 }
 
+type UserInboxFormDTO {
+	UserId  int64  `json:"userId"`
+	Content string `json:"content"`
+}
+
+type UserInboxDTO {
+	Id        int64  `json:"id"`
+	Type      int    `json:"type"`
+	Title     string `json:"title"`
+	Content   string `json:"content"`
+	IsRead    bool   `json:"isRead"`
+	Publisher int64  `json:"publisher"`
+	PushTime  string `json:"pushTime"`
+}
+
+type UserInboxQuery {
+	PageNo   int  `form:"pageNo,default=1"`
+	PageSize int  `form:"pageSize,default=10"`
+	IsRead   bool `form:"isRead,optional"`
+	Type     int  `form:"type,optional"`
+}
+
+type UserInboxPageDTO {
+	Total int64          `json:"total"`
+	Pages int64          `json:"pages"`
+	List  []UserInboxDTO `json:"list"`
+}
+
 type PageQuery {
 	PageNo   int `form:"pageNo,default=1"`
 	PageSize int `form:"pageSize,default=10"`
@@ -139,5 +167,12 @@ service message-api {
 
 	@handler querySmsThirdPlatform
 	get /sms-platforms/:id returns (SmsThirdPlatformDTO)
+
+	// 用户收件箱（站内信/私信）
+	@handler queryUserInBoxesPage
+	get /inboxes (UserInboxQuery) returns (UserInboxPageDTO)
+
+	@handler sentMessageToUser
+	post /inboxes (UserInboxFormDTO) returns (int64)
 }
 

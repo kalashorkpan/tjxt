@@ -83,3 +83,31 @@ type SmsThirdPlatformPageDTO struct {
 	Pages int64                 `json:"pages"`
 	List  []SmsThirdPlatformDTO `json:"list"`
 }
+
+type UserInboxDTO struct {
+	Id        int64  `json:"id"`
+	Type      int    `json:"type"`
+	Title     string `json:"title"`
+	Content   string `json:"content"`
+	IsRead    bool   `json:"isRead"`
+	Publisher int64  `json:"publisher"`
+	PushTime  string `json:"pushTime"`
+}
+
+type UserInboxFormDTO struct {
+	UserId  int64  `json:"userId"`
+	Content string `json:"content"`
+}
+
+type UserInboxPageDTO struct {
+	Total int64          `json:"total"`
+	Pages int64          `json:"pages"`
+	List  []UserInboxDTO `json:"list"`
+}
+
+type UserInboxQuery struct {
+	PageNo   int  `form:"pageNo,default=1"`
+	PageSize int  `form:"pageSize,default=10"`
+	IsRead   bool `form:"isRead,optional"`
+	Type     int  `form:"type,optional"`
+}

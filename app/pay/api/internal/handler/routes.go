@@ -16,17 +16,17 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		[]rest.Route{
 			{
 				Method:  http.MethodPost,
-				Path:    "/notify/ali",
+				Path:    "/notify/aliPay",
 				Handler: handleAliPayNotifyHandler(serverCtx),
 			},
 			{
 				Method:  http.MethodPost,
-				Path:    "/notify/refund/wx",
+				Path:    "/notify/refund/wxPay",
 				Handler: handleWxPayRefundNotifyHandler(serverCtx),
 			},
 			{
 				Method:  http.MethodPost,
-				Path:    "/notify/wx",
+				Path:    "/notify/wxPay",
 				Handler: handleWxPayNotifyHandler(serverCtx),
 			},
 			{

@@ -89,107 +89,9 @@
     "module": "tj-auth",
     "controller": "MenuController",
     "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
-    "http": "DELETE",
-    "path": "/menus",
-    "method": "deleteMenu",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "MenuController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
-    "http": "DELETE",
-    "path": "/menus",
-    "method": "deleteRoleMenus",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "roleId"
-      },
-      {
-        "annotations": [
-          "ApiParam"
-        ],
-        "type": "List<Long>",
-        "name": "menuIds"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "MenuController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
-    "http": "GET",
-    "path": "/menus",
-    "method": "listMenusByParent",
-    "returns": "List<MenuOptionVO>",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "pid"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "MenuController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
-    "http": "GET",
-    "path": "/menus",
-    "method": "getMenuById",
-    "returns": "MenuOptionVO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "MenuController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
     "http": "GET",
     "path": "/menus",
     "method": "listMenuTree",
-    "returns": "List<MenuOptionVO>",
-    "params": [],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "MenuController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
-    "http": "GET",
-    "path": "/menus",
-    "method": "listMenuTreeByUser",
     "returns": "List<MenuOptionVO>",
     "params": [],
     "auth": []
@@ -217,8 +119,66 @@
     "module": "tj-auth",
     "controller": "MenuController",
     "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
+    "http": "GET",
+    "path": "/menus/me",
+    "method": "listMenuTreeByUser",
+    "returns": "List<MenuOptionVO>",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "MenuController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
+    "http": "GET",
+    "path": "/menus/parent/{pid}",
+    "method": "listMenusByParent",
+    "returns": "List<MenuOptionVO>",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "pid"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "MenuController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
+    "http": "DELETE",
+    "path": "/menus/role/{roleId}",
+    "method": "deleteRoleMenus",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "roleId"
+      },
+      {
+        "annotations": [
+          "ApiParam"
+        ],
+        "type": "List<Long>",
+        "name": "menuIds"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "MenuController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
     "http": "POST",
-    "path": "/menus",
+    "path": "/menus/role/{roleId}",
     "method": "bindRoleMenus",
     "returns": "void",
     "params": [
@@ -244,8 +204,48 @@
     "module": "tj-auth",
     "controller": "MenuController",
     "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
+    "http": "DELETE",
+    "path": "/menus/{id}",
+    "method": "deleteMenu",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "MenuController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
+    "http": "GET",
+    "path": "/menus/{id}",
+    "method": "getMenuById",
+    "returns": "MenuOptionVO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "MenuController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/MenuController.java",
     "http": "PUT",
-    "path": "/menus",
+    "path": "/menus/{id}",
     "method": "updateMenu",
     "returns": "void",
     "params": [
@@ -271,53 +271,6 @@
     "module": "tj-auth",
     "controller": "PrivilegeController",
     "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
-    "http": "DELETE",
-    "path": "/privileges",
-    "method": "removePrivilegeById",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "PrivilegeController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
-    "http": "DELETE",
-    "path": "/privileges",
-    "method": "deleteRolePrivileges",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "roleId"
-      },
-      {
-        "annotations": [
-          "ApiParam"
-        ],
-        "type": "List<Long>",
-        "name": "privilegeIds"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "PrivilegeController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
     "http": "GET",
     "path": "/privileges",
     "method": "listAllPrivileges",
@@ -327,54 +280,6 @@
         "annotations": [],
         "type": "PageQuery",
         "name": "pageQuery"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "PrivilegeController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
-    "http": "GET",
-    "path": "/privileges",
-    "method": "listAllPrivilegesOptionsByMenuId",
-    "returns": "List<PrivilegeOptionVO>",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "menuId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "PrivilegeController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
-    "http": "GET",
-    "path": "/privileges",
-    "method": "listPrivilegeByRoleId",
-    "returns": "List<PrivilegeOptionVO>",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "roleId"
-      },
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "menuId"
       }
     ],
     "auth": []
@@ -403,8 +308,55 @@
     "module": "tj-auth",
     "controller": "PrivilegeController",
     "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
+    "http": "GET",
+    "path": "/privileges/options/{menuId}",
+    "method": "listAllPrivilegesOptionsByMenuId",
+    "returns": "List<PrivilegeOptionVO>",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "menuId"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "PrivilegeController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
+    "http": "DELETE",
+    "path": "/privileges/role/{roleId}",
+    "method": "deleteRolePrivileges",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "roleId"
+      },
+      {
+        "annotations": [
+          "ApiParam"
+        ],
+        "type": "List<Long>",
+        "name": "privilegeIds"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "PrivilegeController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
     "http": "POST",
-    "path": "/privileges",
+    "path": "/privileges/role/{roleId}",
     "method": "bindRolePrivileges",
     "returns": "void",
     "params": [
@@ -430,8 +382,56 @@
     "module": "tj-auth",
     "controller": "PrivilegeController",
     "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
+    "http": "GET",
+    "path": "/privileges/roles/{roleId}/{menuId}",
+    "method": "listPrivilegeByRoleId",
+    "returns": "List<PrivilegeOptionVO>",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "roleId"
+      },
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "menuId"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "PrivilegeController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
+    "http": "DELETE",
+    "path": "/privileges/{id}",
+    "method": "removePrivilegeById",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "PrivilegeController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/PrivilegeController.java",
     "http": "PUT",
-    "path": "/privileges",
+    "path": "/privileges/{id}",
     "method": "updatePrivilege",
     "returns": "PrivilegeDTO",
     "params": [
@@ -457,61 +457,11 @@
     "module": "tj-auth",
     "controller": "RoleController",
     "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/RoleController.java",
-    "http": "DELETE",
-    "path": "/roles",
-    "method": "deleteRole",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "RoleController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/RoleController.java",
-    "http": "GET",
-    "path": "/roles",
-    "method": "listAllRoles",
-    "returns": "List<RoleDTO>",
-    "params": [],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "RoleController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/RoleController.java",
     "http": "GET",
     "path": "/roles",
     "method": "listStaffRoles",
     "returns": "List<RoleDTO>",
     "params": [],
-    "auth": []
-  },
-  {
-    "module": "tj-auth",
-    "controller": "RoleController",
-    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/RoleController.java",
-    "http": "GET",
-    "path": "/roles",
-    "method": "queryRoleById",
-    "returns": "RoleDTO",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
     "auth": []
   },
   {
@@ -537,8 +487,58 @@
     "module": "tj-auth",
     "controller": "RoleController",
     "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/RoleController.java",
+    "http": "GET",
+    "path": "/roles/list",
+    "method": "listAllRoles",
+    "returns": "List<RoleDTO>",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "RoleController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/RoleController.java",
+    "http": "DELETE",
+    "path": "/roles/{id}",
+    "method": "deleteRole",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "RoleController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/RoleController.java",
+    "http": "GET",
+    "path": "/roles/{id}",
+    "method": "queryRoleById",
+    "returns": "RoleDTO",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-auth",
+    "controller": "RoleController",
+    "file": "tj-auth/tj-auth-service/src/main/java/com/tianji/auth/controller/RoleController.java",
     "http": "PUT",
-    "path": "/roles",
+    "path": "/roles/{id}",
     "method": "updateRole",
     "returns": "void",
     "params": [
@@ -565,7 +565,7 @@
     "controller": "CatalogueController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CatalogueController.java",
     "http": "GET",
-    "path": "/catalogues",
+    "path": "/catalogues/batchQuery",
     "method": "batchQuery",
     "returns": "List<CataSimpleInfoVO>",
     "params": [
@@ -584,7 +584,7 @@
     "controller": "CatalogueController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CatalogueController.java",
     "http": "GET",
-    "path": "/catalogues",
+    "path": "/catalogues/querySectionInfoById/{id}",
     "method": "querySectionInfoById",
     "returns": "CataSimpleInfoVO",
     "params": [
@@ -602,93 +602,8 @@
     "module": "tj-course",
     "controller": "CategoryController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
-    "http": "DELETE",
-    "path": "/categorys",
-    "method": "delete",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CategoryController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
-    "http": "GET",
-    "path": "/categorys",
-    "method": "list",
-    "returns": "List<CategoryVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "CategoryListDTO",
-        "name": "categoryListDTO"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CategoryController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
-    "http": "GET",
-    "path": "/categorys",
-    "method": "get",
-    "returns": "CategoryInfoVO",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CategoryController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
-    "http": "GET",
-    "path": "/categorys",
-    "method": "all",
-    "returns": "List<SimpleCategoryVO>",
-    "params": [
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "Boolean",
-        "name": "admin"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CategoryController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
-    "http": "GET",
-    "path": "/categorys",
-    "method": "allOfOneLevel",
-    "returns": "List<CategoryVO>",
-    "params": [],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CategoryController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
     "http": "POST",
-    "path": "/categorys",
+    "path": "/categorys/add",
     "method": "add",
     "returns": "void",
     "params": [
@@ -707,8 +622,27 @@
     "module": "tj-course",
     "controller": "CategoryController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
+    "http": "GET",
+    "path": "/categorys/all",
+    "method": "all",
+    "returns": "List<SimpleCategoryVO>",
+    "params": [
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "Boolean",
+        "name": "admin"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CategoryController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
     "http": "PUT",
-    "path": "/categorys",
+    "path": "/categorys/disableOrEnable",
     "method": "disableOrEnable",
     "returns": "void",
     "params": [
@@ -727,8 +661,36 @@
     "module": "tj-course",
     "controller": "CategoryController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
+    "http": "GET",
+    "path": "/categorys/getAllOfOneLevel",
+    "method": "allOfOneLevel",
+    "returns": "List<CategoryVO>",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CategoryController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
+    "http": "GET",
+    "path": "/categorys/list",
+    "method": "list",
+    "returns": "List<CategoryVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "CategoryListDTO",
+        "name": "categoryListDTO"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CategoryController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
     "http": "PUT",
-    "path": "/categorys",
+    "path": "/categorys/update",
     "method": "updateCategory",
     "returns": "void",
     "params": [
@@ -745,10 +707,67 @@
   },
   {
     "module": "tj-course",
+    "controller": "CategoryController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
+    "http": "DELETE",
+    "path": "/categorys/{id}",
+    "method": "delete",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CategoryController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CategoryController.java",
+    "http": "GET",
+    "path": "/categorys/{id}",
+    "method": "get",
+    "returns": "CategoryInfoVO",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
     "controller": "CourseInfoController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseInfoController.java",
     "http": "GET",
-    "path": "/course",
+    "path": "/course/getCateNameMap",
+    "method": "queryByThirdCateIds",
+    "returns": "Map<Long, String>",
+    "params": [
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "List<Long>",
+        "name": "thirdCateIdList"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseInfoController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseInfoController.java",
+    "http": "GET",
+    "path": "/course/infoByTeacherIds",
     "method": "infoByTeacherIds",
     "returns": "List<SubNumAndCourseNumDTO>",
     "params": [
@@ -767,26 +786,7 @@
     "controller": "CourseInfoController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseInfoController.java",
     "http": "GET",
-    "path": "/course",
-    "method": "sectionInfo",
-    "returns": "SectionInfoDTO",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "sectionId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseInfoController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseInfoController.java",
-    "http": "GET",
-    "path": "/course",
+    "path": "/course/media/useInfo",
     "method": "mediaUserInfo",
     "returns": "List<MediaQuoteDTO>",
     "params": [
@@ -805,17 +805,16 @@
     "controller": "CourseInfoController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseInfoController.java",
     "http": "GET",
-    "path": "/course",
-    "method": "getSearchInfo",
-    "returns": "CourseDTO",
+    "path": "/course/name",
+    "method": "queryCoursesIdByName",
+    "returns": "List<Long>",
     "params": [
       {
         "annotations": [
-          "ApiParam",
-          "PathVariable"
+          "RequestParam"
         ],
-        "type": "Long",
-        "name": "id"
+        "type": "String",
+        "name": "name"
       }
     ],
     "auth": []
@@ -825,7 +824,26 @@
     "controller": "CourseInfoController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseInfoController.java",
     "http": "GET",
-    "path": "/course",
+    "path": "/course/section/{id}",
+    "method": "sectionInfo",
+    "returns": "SectionInfoDTO",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "sectionId"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseInfoController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseInfoController.java",
+    "http": "GET",
+    "path": "/course/{id}",
     "method": "getById",
     "returns": "CourseFullInfoDTO",
     "params": [
@@ -858,50 +876,13 @@
     "controller": "CourseInfoController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseInfoController.java",
     "http": "GET",
-    "path": "/course",
-    "method": "queryByThirdCateIds",
-    "returns": "Map<Long, String>",
+    "path": "/course/{id}/searchInfo",
+    "method": "getSearchInfo",
+    "returns": "CourseDTO",
     "params": [
       {
         "annotations": [
-          "RequestParam"
-        ],
-        "type": "List<Long>",
-        "name": "thirdCateIdList"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseInfoController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseInfoController.java",
-    "http": "GET",
-    "path": "/course",
-    "method": "queryCoursesIdByName",
-    "returns": "List<Long>",
-    "params": [
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "String",
-        "name": "name"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "DELETE",
-    "path": "/courses",
-    "method": "deleteById",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
+          "ApiParam",
           "PathVariable"
         ],
         "type": "Long",
@@ -914,8 +895,28 @@
     "module": "tj-course",
     "controller": "CourseController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "POST",
+    "path": "/courses/baseInfo/save",
+    "method": "save",
+    "returns": "CourseSaveVO",
+    "params": [
+      {
+        "annotations": [
+          "RequestBody",
+          "Validated"
+        ],
+        "type": "CourseBaseInfoSaveDTO",
+        "name": "courseBaseInfoSaveDTO"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
     "http": "GET",
-    "path": "/courses",
+    "path": "/courses/baseInfo/{id}",
     "method": "baseInfo",
     "returns": "CourseBaseInfoVO",
     "params": [
@@ -941,121 +942,7 @@
     "controller": "CourseController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
     "http": "GET",
-    "path": "/courses",
-    "method": "catas",
-    "returns": "List<CataVO>",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      },
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "Boolean",
-        "name": "see"
-      },
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "Boolean",
-        "name": "withPractice"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
-    "method": "getSuject",
-    "returns": "List<CataSimpleSubjectVO>",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
-    "method": "teacher",
-    "returns": "List<CourseTeacherVO>",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      },
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "Boolean",
-        "name": "see"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
-    "method": "checkBeforeUpShelf",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
-    "method": "getSimpleInfoList",
-    "returns": "List<CourseSimpleInfoDTO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "CourseSimpleInfoListDTO",
-        "name": "courseSimpleInfoListDTO"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
+    "path": "/courses/catas/index/list/{id}",
     "method": "catasIndexList",
     "returns": "List<CataSimpleInfoVO>",
     "params": [
@@ -1073,101 +960,8 @@
     "module": "tj-course",
     "controller": "CourseController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
-    "method": "generator",
-    "returns": "CourseCataIdVO",
-    "params": [],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
-    "method": "queryForPage",
-    "returns": "PageDTO<CoursePageVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "CoursePageQuery",
-        "name": "coursePageQuery"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
-    "method": "checkNameExist",
-    "returns": "NameExistVO",
-    "params": [
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "Long",
-        "name": "id"
-      },
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "String",
-        "name": "name"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
-    "method": "queryCourseAndCatalogById",
-    "returns": "CourseAndSectionVO",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "courseId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
     "http": "POST",
-    "path": "/courses",
-    "method": "save",
-    "returns": "CourseSaveVO",
-    "params": [
-      {
-        "annotations": [
-          "RequestBody",
-          "Validated"
-        ],
-        "type": "CourseBaseInfoSaveDTO",
-        "name": "courseBaseInfoSaveDTO"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-course",
-    "controller": "CourseController",
-    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "POST",
-    "path": "/courses",
+    "path": "/courses/catas/save/{id}/{step}",
     "method": "catasSave",
     "returns": "void",
     "params": [
@@ -1200,8 +994,136 @@
     "module": "tj-course",
     "controller": "CourseController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/catas/{id}",
+    "method": "catas",
+    "returns": "List<CataVO>",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      },
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "Boolean",
+        "name": "see"
+      },
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "Boolean",
+        "name": "withPractice"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/checkBeforeUpShelf/{id}",
+    "method": "checkBeforeUpShelf",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/checkName",
+    "method": "checkNameExist",
+    "returns": "NameExistVO",
+    "params": [
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "Long",
+        "name": "id"
+      },
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "String",
+        "name": "name"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "DELETE",
+    "path": "/courses/delete/{id}",
+    "method": "deleteById",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
     "http": "POST",
-    "path": "/courses",
+    "path": "/courses/downShelf",
+    "method": "downShelf",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "RequestBody",
+          "Validated"
+        ],
+        "type": "CourseIdDTO",
+        "name": "courseIdDTO"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/generator",
+    "method": "generator",
+    "returns": "CourseCataIdVO",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "POST",
+    "path": "/courses/media/save/{id}",
     "method": "mediaSave",
     "returns": "void",
     "params": [
@@ -1227,8 +1149,61 @@
     "module": "tj-course",
     "controller": "CourseController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/page",
+    "method": "queryForPage",
+    "returns": "PageDTO<CoursePageVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "CoursePageQuery",
+        "name": "coursePageQuery"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/simpleInfo/list",
+    "method": "getSimpleInfoList",
+    "returns": "List<CourseSimpleInfoDTO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "CourseSimpleInfoListDTO",
+        "name": "courseSimpleInfoListDTO"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/subjects/get/{id}",
+    "method": "getSuject",
+    "returns": "List<CataSimpleSubjectVO>",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
     "http": "POST",
-    "path": "/courses",
+    "path": "/courses/subjects/save/{id}",
     "method": "saveSuject",
     "returns": "void",
     "params": [
@@ -1255,7 +1230,7 @@
     "controller": "CourseController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
     "http": "POST",
-    "path": "/courses",
+    "path": "/courses/teachers/save",
     "method": "teachersSave",
     "returns": "void",
     "params": [
@@ -1274,8 +1249,34 @@
     "module": "tj-course",
     "controller": "CourseController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/teachers/{id}",
+    "method": "teacher",
+    "returns": "List<CourseTeacherVO>",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      },
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "Boolean",
+        "name": "see"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-course",
+    "controller": "CourseController",
+    "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
     "http": "POST",
-    "path": "/courses",
+    "path": "/courses/upShelf",
     "method": "upShelf",
     "returns": "void",
     "params": [
@@ -1294,18 +1295,17 @@
     "module": "tj-course",
     "controller": "CourseController",
     "file": "tj-course/src/main/java/com/tianji/course/controller/CourseController.java",
-    "http": "POST",
-    "path": "/courses",
-    "method": "downShelf",
-    "returns": "void",
+    "http": "GET",
+    "path": "/courses/{id}/catalogs",
+    "method": "queryCourseAndCatalogById",
+    "returns": "CourseAndSectionVO",
     "params": [
       {
         "annotations": [
-          "RequestBody",
-          "Validated"
+          "PathVariable"
         ],
-        "type": "CourseIdDTO",
-        "name": "courseIdDTO"
+        "type": "Long",
+        "name": "courseId"
       }
     ],
     "auth": []
@@ -1334,7 +1334,7 @@
     "controller": "BoardController",
     "file": "tj-data/src/main/java/com/tianji/data/controller/BoardController.java",
     "http": "PUT",
-    "path": "/data/board",
+    "path": "/data/board/set",
     "method": "setBoardData",
     "returns": "void",
     "params": [
@@ -1365,7 +1365,7 @@
     "controller": "TodayDataController",
     "file": "tj-data/src/main/java/com/tianji/data/controller/TodayDataController.java",
     "http": "PUT",
-    "path": "/data/today",
+    "path": "/data/today/set",
     "method": "set",
     "returns": "void",
     "params": [
@@ -1395,7 +1395,7 @@
     "controller": "Top10Controller",
     "file": "tj-data/src/main/java/com/tianji/data/controller/Top10Controller.java",
     "http": "PUT",
-    "path": "/data/top10",
+    "path": "/data/top10/set",
     "method": "setTop10Data",
     "returns": "void",
     "params": [
@@ -1415,27 +1415,7 @@
     "controller": "QuestionBizController",
     "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionBizController.java",
     "http": "GET",
-    "path": "/question-biz",
-    "method": "queryQuestionIdsByBizId",
-    "returns": "List<QuestionBizDTO>",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "bizId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-exam",
-    "controller": "QuestionBizController",
-    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionBizController.java",
-    "http": "GET",
-    "path": "/question-biz",
+    "path": "/question-biz/biz/list",
     "method": "queryQuestionIdsByBizIds",
     "returns": "List<QuestionBizDTO>",
     "params": [
@@ -1455,16 +1435,17 @@
     "controller": "QuestionBizController",
     "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionBizController.java",
     "http": "GET",
-    "path": "/question-biz",
-    "method": "queryQuestionScoresByBizIds",
-    "returns": "Map<Long, Integer>",
+    "path": "/question-biz/biz/{id}",
+    "method": "queryQuestionIdsByBizId",
+    "returns": "List<QuestionBizDTO>",
     "params": [
       {
         "annotations": [
-          "RequestParam"
+          "ApiParam",
+          "PathVariable"
         ],
-        "type": "List<Long>",
-        "name": "bizIds"
+        "type": "Long",
+        "name": "bizId"
       }
     ],
     "auth": []
@@ -1474,7 +1455,7 @@
     "controller": "QuestionBizController",
     "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionBizController.java",
     "http": "POST",
-    "path": "/question-biz",
+    "path": "/question-biz/list",
     "method": "saveQuestionBizInfoBatch",
     "returns": "void",
     "params": [
@@ -1490,156 +1471,19 @@
   },
   {
     "module": "tj-exam",
-    "controller": "QuestionController",
-    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
-    "http": "DELETE",
-    "path": "/questions",
-    "method": "deleteQuestionById",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-exam",
-    "controller": "QuestionController",
-    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
+    "controller": "QuestionBizController",
+    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionBizController.java",
     "http": "GET",
-    "path": "/questions",
-    "method": "queryQuestionByPage",
-    "returns": "PageDTO<QuestionPageVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "QuestionPageQuery",
-        "name": "query"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-exam",
-    "controller": "QuestionController",
-    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
-    "http": "GET",
-    "path": "/questions",
-    "method": "queryQuestionDetailById",
-    "returns": "QuestionDetailVO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-exam",
-    "controller": "QuestionController",
-    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
-    "http": "GET",
-    "path": "/questions",
-    "method": "queryQuestionByIds",
-    "returns": "List<QuestionDTO>",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "RequestParam"
-        ],
-        "type": "List<Long>",
-        "name": "ids"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-exam",
-    "controller": "QuestionController",
-    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
-    "http": "GET",
-    "path": "/questions",
-    "method": "queryQuestionScores",
+    "path": "/question-biz/scores",
+    "method": "queryQuestionScoresByBizIds",
     "returns": "Map<Long, Integer>",
     "params": [
       {
         "annotations": [
-          "ApiParam",
           "RequestParam"
         ],
         "type": "List<Long>",
-        "name": "ids"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-exam",
-    "controller": "QuestionController",
-    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
-    "http": "GET",
-    "path": "/questions",
-    "method": "countSubjectNumOfTeacher",
-    "returns": "Map<Long, Integer>",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "RequestParam"
-        ],
-        "type": "List<Long>",
-        "name": "createrIds"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-exam",
-    "controller": "QuestionController",
-    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
-    "http": "GET",
-    "path": "/questions",
-    "method": "queryQuestionByBizId",
-    "returns": "List<QuestionDTO>",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "RequestParam"
-        ],
-        "type": "Long",
-        "name": "bizId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-exam",
-    "controller": "QuestionController",
-    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
-    "http": "GET",
-    "path": "/questions",
-    "method": "checkNameValid",
-    "returns": "Boolean",
-    "params": [
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "String",
-        "name": "name"
+        "name": "bizIds"
       }
     ],
     "auth": []
@@ -1668,8 +1512,164 @@
     "module": "tj-exam",
     "controller": "QuestionController",
     "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
+    "http": "GET",
+    "path": "/questions/checkName",
+    "method": "checkNameValid",
+    "returns": "Boolean",
+    "params": [
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "String",
+        "name": "name"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-exam",
+    "controller": "QuestionController",
+    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
+    "http": "GET",
+    "path": "/questions/list",
+    "method": "queryQuestionByIds",
+    "returns": "List<QuestionDTO>",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "RequestParam"
+        ],
+        "type": "List<Long>",
+        "name": "ids"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-exam",
+    "controller": "QuestionController",
+    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
+    "http": "GET",
+    "path": "/questions/listOfBiz",
+    "method": "queryQuestionByBizId",
+    "returns": "List<QuestionDTO>",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "RequestParam"
+        ],
+        "type": "Long",
+        "name": "bizId"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-exam",
+    "controller": "QuestionController",
+    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
+    "http": "GET",
+    "path": "/questions/numOfTeacher",
+    "method": "countSubjectNumOfTeacher",
+    "returns": "Map<Long, Integer>",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "RequestParam"
+        ],
+        "type": "List<Long>",
+        "name": "createrIds"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-exam",
+    "controller": "QuestionController",
+    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
+    "http": "GET",
+    "path": "/questions/page",
+    "method": "queryQuestionByPage",
+    "returns": "PageDTO<QuestionPageVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "QuestionPageQuery",
+        "name": "query"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-exam",
+    "controller": "QuestionController",
+    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
+    "http": "GET",
+    "path": "/questions/scores",
+    "method": "queryQuestionScores",
+    "returns": "Map<Long, Integer>",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "RequestParam"
+        ],
+        "type": "List<Long>",
+        "name": "ids"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-exam",
+    "controller": "QuestionController",
+    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
+    "http": "DELETE",
+    "path": "/questions/{id}",
+    "method": "deleteQuestionById",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-exam",
+    "controller": "QuestionController",
+    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
+    "http": "GET",
+    "path": "/questions/{id}",
+    "method": "queryQuestionDetailById",
+    "returns": "QuestionDetailVO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-exam",
+    "controller": "QuestionController",
+    "file": "tj-exam/src/main/java/com/tianji/exam/controller/QuestionController.java",
     "http": "PUT",
-    "path": "/questions",
+    "path": "/questions/{id}",
     "method": "updateQuestion",
     "returns": "void",
     "params": [
@@ -1696,7 +1696,7 @@
     "controller": "NoteAdminController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteAdminController.java",
     "http": "GET",
-    "path": "/admin/notes",
+    "path": "/admin/notes/page",
     "method": "queryNotePageForAdmin",
     "returns": "PageDTO<NoteAdminVO>",
     "params": [
@@ -1713,7 +1713,7 @@
     "controller": "NoteAdminController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteAdminController.java",
     "http": "GET",
-    "path": "/admin/notes",
+    "path": "/admin/notes/{id}",
     "method": "queryNoteDetailForAdmin",
     "returns": "NoteAdminDetailVO",
     "params": [
@@ -1733,7 +1733,7 @@
     "controller": "NoteAdminController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteAdminController.java",
     "http": "PUT",
-    "path": "/admin/notes",
+    "path": "/admin/notes/{id}/hidden/{hidden}",
     "method": "hiddenNote",
     "returns": "void",
     "params": [
@@ -1761,7 +1761,7 @@
     "controller": "InteractionQuestionAdminController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionAdminController.java",
     "http": "GET",
-    "path": "/admin/questions",
+    "path": "/admin/questions/page",
     "method": "queryQuestionPageAdmin",
     "returns": "PageDTO<QuestionAdminVO>",
     "params": [
@@ -1778,7 +1778,7 @@
     "controller": "InteractionQuestionAdminController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionAdminController.java",
     "http": "GET",
-    "path": "/admin/questions",
+    "path": "/admin/questions/{id}",
     "method": "queryQuestionByIdAdmin",
     "returns": "QuestionAdminVO",
     "params": [
@@ -1797,7 +1797,7 @@
     "controller": "InteractionQuestionAdminController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionAdminController.java",
     "http": "PUT",
-    "path": "/admin/questions",
+    "path": "/admin/questions/{id}/hidden/{hidden}",
     "method": "hiddenQuestion",
     "returns": "void",
     "params": [
@@ -1825,7 +1825,7 @@
     "controller": "InteractionReplyAdminController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionReplyAdminController.java",
     "http": "GET",
-    "path": "/admin/replies",
+    "path": "/admin/replies/page",
     "method": "queryReplyPage",
     "returns": "PageDTO<ReplyVO>",
     "params": [
@@ -1842,7 +1842,7 @@
     "controller": "InteractionReplyAdminController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionReplyAdminController.java",
     "http": "GET",
-    "path": "/admin/replies",
+    "path": "/admin/replies/{id}",
     "method": "queryReplyById",
     "returns": "ReplyVO",
     "params": [
@@ -1862,7 +1862,7 @@
     "controller": "InteractionReplyAdminController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionReplyAdminController.java",
     "http": "PUT",
-    "path": "/admin/replies",
+    "path": "/admin/replies/{id}/hidden/{hidden}",
     "method": "hiddenReply",
     "returns": "void",
     "params": [
@@ -1907,30 +1907,10 @@
     "controller": "PointsBoardController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/PointsBoardController.java",
     "http": "GET",
-    "path": "/boards",
+    "path": "/boards/seasons/list",
     "method": "queryPointsBoardSeasons",
     "returns": "List<PointsBoardSeasonVO>",
     "params": [],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "LearningRecordController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningRecordController.java",
-    "http": "GET",
-    "path": "/learning-records",
-    "method": "queryLearningRecordByCourse",
-    "returns": "LearningLessonDTO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "courseId"
-      }
-    ],
     "auth": []
   },
   {
@@ -1954,10 +1934,95 @@
   },
   {
     "module": "tj-learning",
+    "controller": "LearningRecordController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningRecordController.java",
+    "http": "GET",
+    "path": "/learning-records/course/{courseId}",
+    "method": "queryLearningRecordByCourse",
+    "returns": "LearningLessonDTO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "courseId"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "LearningLessonController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
+    "http": "GET",
+    "path": "/lessons/now",
+    "method": "queryMyCurrentLesson",
+    "returns": "LearningLessonVO",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "LearningLessonController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
+    "http": "GET",
+    "path": "/lessons/page",
+    "method": "queryMyLessons",
+    "returns": "PageDTO<LearningLessonVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "PageQuery",
+        "name": "query"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "LearningLessonController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
+    "http": "GET",
+    "path": "/lessons/plans",
+    "method": "queryMyPlans",
+    "returns": "LearningPlanPageVO",
+    "params": [
+      {
+        "annotations": [],
+        "type": "PageQuery",
+        "name": "query"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "LearningLessonController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
+    "http": "POST",
+    "path": "/lessons/plans",
+    "method": "createLearningPlans",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "Valid",
+          "RequestBody"
+        ],
+        "type": "LearningPlanDTO",
+        "name": "planDTO"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
     "controller": "LearningLessonController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
     "http": "DELETE",
-    "path": "/lessons",
+    "path": "/lessons/{courseId}",
     "method": "deleteCourseFromLesson",
     "returns": "void",
     "params": [
@@ -1977,35 +2042,7 @@
     "controller": "LearningLessonController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
     "http": "GET",
-    "path": "/lessons",
-    "method": "queryMyLessons",
-    "returns": "PageDTO<LearningLessonVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "PageQuery",
-        "name": "query"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "LearningLessonController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
-    "http": "GET",
-    "path": "/lessons",
-    "method": "queryMyCurrentLesson",
-    "returns": "LearningLessonVO",
-    "params": [],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "LearningLessonController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
-    "http": "GET",
-    "path": "/lessons",
+    "path": "/lessons/{courseId}",
     "method": "queryLessonByCourseId",
     "returns": "LearningLessonVO",
     "params": [
@@ -2025,7 +2062,7 @@
     "controller": "LearningLessonController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
     "http": "GET",
-    "path": "/lessons",
+    "path": "/lessons/{courseId}/count",
     "method": "countLearningLessonByCourse",
     "returns": "Integer",
     "params": [
@@ -2045,7 +2082,7 @@
     "controller": "LearningLessonController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
     "http": "GET",
-    "path": "/lessons",
+    "path": "/lessons/{courseId}/valid",
     "method": "isLessonValid",
     "returns": "Long",
     "params": [
@@ -2056,102 +2093,6 @@
         ],
         "type": "Long",
         "name": "courseId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "LearningLessonController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
-    "http": "GET",
-    "path": "/lessons",
-    "method": "queryMyPlans",
-    "returns": "LearningPlanPageVO",
-    "params": [
-      {
-        "annotations": [],
-        "type": "PageQuery",
-        "name": "query"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "LearningLessonController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/LearningLessonController.java",
-    "http": "POST",
-    "path": "/lessons",
-    "method": "createLearningPlans",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "Valid",
-          "RequestBody"
-        ],
-        "type": "LearningPlanDTO",
-        "name": "planDTO"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "NoteController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteController.java",
-    "http": "DELETE",
-    "path": "/notes",
-    "method": "removeGatherNote",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "NoteController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteController.java",
-    "http": "DELETE",
-    "path": "/notes",
-    "method": "removeMyNote",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "NoteController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteController.java",
-    "http": "GET",
-    "path": "/notes",
-    "method": "queryNotePage",
-    "returns": "PageDTO<NoteVO>",
-    "params": [
-      {
-        "annotations": [
-          "Valid"
-        ],
-        "type": "NotePageQuery",
-        "name": "query"
       }
     ],
     "auth": []
@@ -2179,8 +2120,28 @@
     "module": "tj-learning",
     "controller": "NoteController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteController.java",
+    "http": "DELETE",
+    "path": "/notes/gathers/{id}",
+    "method": "removeGatherNote",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "NoteController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteController.java",
     "http": "POST",
-    "path": "/notes",
+    "path": "/notes/gathers/{id}",
     "method": "gatherNote",
     "returns": "void",
     "params": [
@@ -2199,8 +2160,47 @@
     "module": "tj-learning",
     "controller": "NoteController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteController.java",
+    "http": "GET",
+    "path": "/notes/page",
+    "method": "queryNotePage",
+    "returns": "PageDTO<NoteVO>",
+    "params": [
+      {
+        "annotations": [
+          "Valid"
+        ],
+        "type": "NotePageQuery",
+        "name": "query"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "NoteController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteController.java",
+    "http": "DELETE",
+    "path": "/notes/{id}",
+    "method": "removeMyNote",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "NoteController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/NoteController.java",
     "http": "PUT",
-    "path": "/notes",
+    "path": "/notes/{id}",
     "method": "updateNote",
     "returns": "void",
     "params": [
@@ -2227,67 +2227,10 @@
     "controller": "PointsRecordController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/PointsRecordController.java",
     "http": "GET",
-    "path": "/points",
+    "path": "/points/today",
     "method": "queryMyPointsToday",
     "returns": "List<PointsStatisticsVO>",
     "params": [],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "InteractionQuestionController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionController.java",
-    "http": "DELETE",
-    "path": "/questions",
-    "method": "deleteQuestion",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "InteractionQuestionController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionController.java",
-    "http": "GET",
-    "path": "/questions",
-    "method": "queryQuestionPage",
-    "returns": "PageDTO<QuestionVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "QuestionPageQuery",
-        "name": "query"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "InteractionQuestionController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionController.java",
-    "http": "GET",
-    "path": "/questions",
-    "method": "queryQuestionById",
-    "returns": "QuestionVO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
     "auth": []
   },
   {
@@ -2314,8 +2257,65 @@
     "module": "tj-learning",
     "controller": "InteractionQuestionController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionController.java",
+    "http": "GET",
+    "path": "/questions/page",
+    "method": "queryQuestionPage",
+    "returns": "PageDTO<QuestionVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "QuestionPageQuery",
+        "name": "query"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "InteractionQuestionController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionController.java",
+    "http": "DELETE",
+    "path": "/questions/{id}",
+    "method": "deleteQuestion",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "InteractionQuestionController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionController.java",
+    "http": "GET",
+    "path": "/questions/{id}",
+    "method": "queryQuestionById",
+    "returns": "QuestionVO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "InteractionQuestionController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionQuestionController.java",
     "http": "PUT",
-    "path": "/questions",
+    "path": "/questions/{id}",
     "method": "updateQuestion",
     "returns": "void",
     "params": [
@@ -2341,23 +2341,6 @@
     "module": "tj-learning",
     "controller": "InteractionReplyController",
     "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionReplyController.java",
-    "http": "GET",
-    "path": "/replies",
-    "method": "queryReplyPage",
-    "returns": "PageDTO<ReplyVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "ReplyPageQuery",
-        "name": "pageQuery"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-learning",
-    "controller": "InteractionReplyController",
-    "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionReplyController.java",
     "http": "POST",
     "path": "/replies",
     "method": "saveReply",
@@ -2369,6 +2352,23 @@
         ],
         "type": "ReplyDTO",
         "name": "replyDTO"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-learning",
+    "controller": "InteractionReplyController",
+    "file": "tj-learning/src/main/java/com/tianji/learning/controller/InteractionReplyController.java",
+    "http": "GET",
+    "path": "/replies/page",
+    "method": "queryReplyPage",
+    "returns": "PageDTO<ReplyVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "ReplyPageQuery",
+        "name": "pageQuery"
       }
     ],
     "auth": []
@@ -2399,8 +2399,28 @@
     "module": "tj-media",
     "controller": "FileController",
     "file": "tj-media/src/main/java/com/tianji/media/controller/FileController.java",
-    "http": "DELETE",
+    "http": "POST",
     "path": "/files",
+    "method": "uploadFile",
+    "returns": "FileDTO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "RequestParam"
+        ],
+        "type": "MultipartFile",
+        "name": "file"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-media",
+    "controller": "FileController",
+    "file": "tj-media/src/main/java/com/tianji/media/controller/FileController.java",
+    "http": "DELETE",
+    "path": "/files/{id}",
     "method": "deleteFileById",
     "returns": "void",
     "params": [
@@ -2420,7 +2440,7 @@
     "controller": "FileController",
     "file": "tj-media/src/main/java/com/tianji/media/controller/FileController.java",
     "http": "GET",
-    "path": "/files",
+    "path": "/files/{id}",
     "method": "getFileInfo",
     "returns": "FileDTO",
     "params": [
@@ -2431,46 +2451,6 @@
         ],
         "type": "Long",
         "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-media",
-    "controller": "FileController",
-    "file": "tj-media/src/main/java/com/tianji/media/controller/FileController.java",
-    "http": "POST",
-    "path": "/files",
-    "method": "uploadFile",
-    "returns": "FileDTO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "RequestParam"
-        ],
-        "type": "MultipartFile",
-        "name": "file"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-media",
-    "controller": "MediaController",
-    "file": "tj-media/src/main/java/com/tianji/media/controller/MediaController.java",
-    "http": "DELETE",
-    "path": "/medias",
-    "method": "deleteMedia",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "mediaId"
       }
     ],
     "auth": []
@@ -2516,11 +2496,19 @@
     "module": "tj-media",
     "controller": "MediaController",
     "file": "tj-media/src/main/java/com/tianji/media/controller/MediaController.java",
-    "http": "GET",
+    "http": "POST",
     "path": "/medias",
-    "method": "getUploadSignature",
-    "returns": "String",
-    "params": [],
+    "method": "saveMedia",
+    "returns": "MediaDTO",
+    "params": [
+      {
+        "annotations": [
+          "RequestBody"
+        ],
+        "type": "MediaUploadResultDTO",
+        "name": "result"
+      }
+    ],
     "auth": []
   },
   {
@@ -2528,7 +2516,7 @@
     "controller": "MediaController",
     "file": "tj-media/src/main/java/com/tianji/media/controller/MediaController.java",
     "http": "GET",
-    "path": "/medias",
+    "path": "/medias/signature/play",
     "method": "getPlaySignature",
     "returns": "VideoPlayVO",
     "params": [
@@ -2548,7 +2536,7 @@
     "controller": "MediaController",
     "file": "tj-media/src/main/java/com/tianji/media/controller/MediaController.java",
     "http": "GET",
-    "path": "/medias",
+    "path": "/medias/signature/preview",
     "method": "getPreviewSignature",
     "returns": "VideoPlayVO",
     "params": [
@@ -2567,17 +2555,29 @@
     "module": "tj-media",
     "controller": "MediaController",
     "file": "tj-media/src/main/java/com/tianji/media/controller/MediaController.java",
-    "http": "POST",
-    "path": "/medias",
-    "method": "saveMedia",
-    "returns": "MediaDTO",
+    "http": "GET",
+    "path": "/medias/signature/upload",
+    "method": "getUploadSignature",
+    "returns": "String",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-media",
+    "controller": "MediaController",
+    "file": "tj-media/src/main/java/com/tianji/media/controller/MediaController.java",
+    "http": "DELETE",
+    "path": "/medias/{mediaId}",
+    "method": "deleteMedia",
+    "returns": "void",
     "params": [
       {
         "annotations": [
-          "RequestBody"
+          "ApiParam",
+          "PathVariable"
         ],
-        "type": "MediaUploadResultDTO",
-        "name": "result"
+        "type": "Long",
+        "name": "mediaId"
       }
     ],
     "auth": []
@@ -2639,26 +2639,6 @@
     "module": "tj-message",
     "controller": "MessageTemplateController",
     "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/MessageTemplateController.java",
-    "http": "GET",
-    "path": "/message-templates",
-    "method": "queryMessageTemplate",
-    "returns": "MessageTemplateDTO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-message",
-    "controller": "MessageTemplateController",
-    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/MessageTemplateController.java",
     "http": "POST",
     "path": "/message-templates",
     "method": "saveMessageTemplate",
@@ -2678,8 +2658,28 @@
     "module": "tj-message",
     "controller": "MessageTemplateController",
     "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/MessageTemplateController.java",
+    "http": "GET",
+    "path": "/message-templates/{id}",
+    "method": "queryMessageTemplate",
+    "returns": "MessageTemplateDTO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-message",
+    "controller": "MessageTemplateController",
+    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/MessageTemplateController.java",
     "http": "PUT",
-    "path": "/message-templates",
+    "path": "/message-templates/{id}",
     "method": "updateMessageTemplate",
     "returns": "void",
     "params": [
@@ -2722,26 +2722,6 @@
     "module": "tj-message",
     "controller": "NoticeTaskController",
     "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/NoticeTaskController.java",
-    "http": "GET",
-    "path": "/notice-tasks",
-    "method": "queryNoticeTask",
-    "returns": "NoticeTaskDTO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-message",
-    "controller": "NoticeTaskController",
-    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/NoticeTaskController.java",
     "http": "POST",
     "path": "/notice-tasks",
     "method": "saveNoticeTask",
@@ -2761,8 +2741,28 @@
     "module": "tj-message",
     "controller": "NoticeTaskController",
     "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/NoticeTaskController.java",
+    "http": "GET",
+    "path": "/notice-tasks/{id}",
+    "method": "queryNoticeTask",
+    "returns": "NoticeTaskDTO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-message",
+    "controller": "NoticeTaskController",
+    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/NoticeTaskController.java",
     "http": "PUT",
-    "path": "/notice-tasks",
+    "path": "/notice-tasks/{id}",
     "method": "updateNoticeTask",
     "returns": "void",
     "params": [
@@ -2805,26 +2805,6 @@
     "module": "tj-message",
     "controller": "NoticeTemplateController",
     "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/NoticeTemplateController.java",
-    "http": "GET",
-    "path": "/notice-templates",
-    "method": "queryNoticeTemplate",
-    "returns": "NoticeTemplateDTO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-message",
-    "controller": "NoticeTemplateController",
-    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/NoticeTemplateController.java",
     "http": "POST",
     "path": "/notice-templates",
     "method": "saveNoticeTemplate",
@@ -2844,8 +2824,28 @@
     "module": "tj-message",
     "controller": "NoticeTemplateController",
     "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/NoticeTemplateController.java",
+    "http": "GET",
+    "path": "/notice-templates/{id}",
+    "method": "queryNoticeTemplate",
+    "returns": "NoticeTemplateDTO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-message",
+    "controller": "NoticeTemplateController",
+    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/NoticeTemplateController.java",
     "http": "PUT",
-    "path": "/notice-templates",
+    "path": "/notice-templates/{id}",
     "method": "updateNoticeTemplate",
     "returns": "void",
     "params": [
@@ -2869,25 +2869,6 @@
   },
   {
     "module": "tj-message",
-    "controller": "SmsController",
-    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/SmsController.java",
-    "http": "POST",
-    "path": "/sms",
-    "method": "sendMessage",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "RequestBody"
-        ],
-        "type": "SmsInfoDTO",
-        "name": "smsInfoDTO"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-message",
     "controller": "SmsThirdPlatformController",
     "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/SmsThirdPlatformController.java",
     "http": "GET",
@@ -2899,26 +2880,6 @@
         "annotations": [],
         "type": "SmsThirdPlatformPageQuery",
         "name": "pageQuery"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-message",
-    "controller": "SmsThirdPlatformController",
-    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/SmsThirdPlatformController.java",
-    "http": "GET",
-    "path": "/sms-platforms",
-    "method": "querySmsThirdPlatform",
-    "returns": "SmsThirdPlatformDTO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
       }
     ],
     "auth": []
@@ -2946,8 +2907,28 @@
     "module": "tj-message",
     "controller": "SmsThirdPlatformController",
     "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/SmsThirdPlatformController.java",
+    "http": "GET",
+    "path": "/sms-platforms/{id}",
+    "method": "querySmsThirdPlatform",
+    "returns": "SmsThirdPlatformDTO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-message",
+    "controller": "SmsThirdPlatformController",
+    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/SmsThirdPlatformController.java",
     "http": "PUT",
-    "path": "/sms-platforms",
+    "path": "/sms-platforms/{id}",
     "method": "updateSmsThirdPlatform",
     "returns": "void",
     "params": [
@@ -2970,11 +2951,30 @@
     "auth": []
   },
   {
+    "module": "tj-message",
+    "controller": "SmsController",
+    "file": "tj-message/tj-message-service/src/main/java/com/tianji/message/controller/SmsController.java",
+    "http": "POST",
+    "path": "/sms/message",
+    "method": "sendMessage",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "RequestBody"
+        ],
+        "type": "SmsInfoDTO",
+        "name": "smsInfoDTO"
+      }
+    ],
+    "auth": []
+  },
+  {
     "module": "tj-pay",
     "controller": "NotifyController",
     "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/NotifyController.java",
     "http": "POST",
-    "path": "/notify",
+    "path": "/notify/aliPay",
     "method": "handleAliPayNotify",
     "returns": "ResponseEntity<String>",
     "params": [
@@ -2991,7 +2991,7 @@
     "controller": "NotifyController",
     "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/NotifyController.java",
     "http": "POST",
-    "path": "/notify",
+    "path": "/notify/wxPay",
     "method": "handleWxPayNotify",
     "returns": "ResponseEntity<Object>",
     "params": [
@@ -3008,7 +3008,7 @@
     "controller": "NotifyController",
     "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/NotifyController.java",
     "http": "POST",
-    "path": "/notify",
+    "path": "/notify/refund/wxPay",
     "method": "handleWxPayRefundNotify",
     "returns": "ResponseEntity<Object>",
     "params": [
@@ -3018,17 +3018,6 @@
         "name": "httpEntity"
       }
     ],
-    "auth": []
-  },
-  {
-    "module": "tj-pay",
-    "controller": "PayChannelController",
-    "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/PayChannelController.java",
-    "http": "GET",
-    "path": "/pay-channels",
-    "method": "listAllPayChannels",
-    "returns": "List<PayChannelDTO>",
-    "params": [],
     "auth": []
   },
   {
@@ -3055,8 +3044,19 @@
     "module": "tj-pay",
     "controller": "PayChannelController",
     "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/PayChannelController.java",
+    "http": "GET",
+    "path": "/pay-channels/list",
+    "method": "listAllPayChannels",
+    "returns": "List<PayChannelDTO>",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-pay",
+    "controller": "PayChannelController",
+    "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/PayChannelController.java",
     "http": "PUT",
-    "path": "/pay-channels",
+    "path": "/pay-channels/{id}",
     "method": "updatePayChannel",
     "returns": "void",
     "params": [
@@ -3082,26 +3082,6 @@
     "module": "tj-pay",
     "controller": "PayOrderController",
     "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/PayOrderController.java",
-    "http": "GET",
-    "path": "/pay-orders",
-    "method": "queryPayResult",
-    "returns": "PayResultDTO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "bizOrderId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-pay",
-    "controller": "PayOrderController",
-    "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/PayOrderController.java",
     "http": "POST",
     "path": "/pay-orders",
     "method": "applyPayOrder",
@@ -3119,12 +3099,12 @@
   },
   {
     "module": "tj-pay",
-    "controller": "RefundOrderController",
-    "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/RefundOrderController.java",
+    "controller": "PayOrderController",
+    "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/PayOrderController.java",
     "http": "GET",
-    "path": "/refund-orders",
-    "method": "queryRefundResult",
-    "returns": "RefundResultDTO",
+    "path": "/pay-orders/{bizOrderId}/status",
+    "method": "queryPayResult",
+    "returns": "PayResultDTO",
     "params": [
       {
         "annotations": [
@@ -3132,7 +3112,7 @@
           "PathVariable"
         ],
         "type": "Long",
-        "name": "bizRefundOrderId"
+        "name": "bizOrderId"
       }
     ],
     "auth": []
@@ -3157,11 +3137,31 @@
     "auth": []
   },
   {
+    "module": "tj-pay",
+    "controller": "RefundOrderController",
+    "file": "tj-pay/tj-pay-service/src/main/java/com/tianji/pay/controller/RefundOrderController.java",
+    "http": "GET",
+    "path": "/refund-orders/{bizRefundOrderId}/status",
+    "method": "queryRefundResult",
+    "returns": "RefundResultDTO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "bizRefundOrderId"
+      }
+    ],
+    "auth": []
+  },
+  {
     "module": "tj-promotion",
     "controller": "ExchangeCodeController",
     "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/ExchangeCodeController.java",
     "http": "GET",
-    "path": "/codes",
+    "path": "/codes/page",
     "method": "queryCodePage",
     "returns": "PageDTO<ExchangeCodeVO>",
     "params": [
@@ -3173,74 +3173,6 @@
         "name": "query"
       }
     ],
-    "auth": []
-  },
-  {
-    "module": "tj-promotion",
-    "controller": "CouponController",
-    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
-    "http": "DELETE",
-    "path": "/coupons",
-    "method": "deleteById",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-promotion",
-    "controller": "CouponController",
-    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
-    "http": "GET",
-    "path": "/coupons",
-    "method": "queryCouponByPage",
-    "returns": "PageDTO<CouponPageVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "CouponQuery",
-        "name": "query"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-promotion",
-    "controller": "CouponController",
-    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
-    "http": "GET",
-    "path": "/coupons",
-    "method": "queryCouponById",
-    "returns": "CouponDetailVO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-promotion",
-    "controller": "CouponController",
-    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
-    "http": "GET",
-    "path": "/coupons",
-    "method": "queryIssuingCoupons",
-    "returns": "List<CouponVO>",
-    "params": [],
     "auth": []
   },
   {
@@ -3267,8 +3199,76 @@
     "module": "tj-promotion",
     "controller": "CouponController",
     "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
+    "http": "GET",
+    "path": "/coupons/list",
+    "method": "queryIssuingCoupons",
+    "returns": "List<CouponVO>",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-promotion",
+    "controller": "CouponController",
+    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
+    "http": "GET",
+    "path": "/coupons/page",
+    "method": "queryCouponByPage",
+    "returns": "PageDTO<CouponPageVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "CouponQuery",
+        "name": "query"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-promotion",
+    "controller": "CouponController",
+    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
+    "http": "DELETE",
+    "path": "/coupons/{id}",
+    "method": "deleteById",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-promotion",
+    "controller": "CouponController",
+    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
+    "http": "GET",
+    "path": "/coupons/{id}",
+    "method": "queryCouponById",
+    "returns": "CouponDetailVO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-promotion",
+    "controller": "CouponController",
+    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
     "http": "PUT",
-    "path": "/coupons",
+    "path": "/coupons/{id}/issue",
     "method": "beginIssue",
     "returns": "void",
     "params": [
@@ -3288,7 +3288,7 @@
     "controller": "CouponController",
     "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/CouponController.java",
     "http": "PUT",
-    "path": "/coupons",
+    "path": "/coupons/{id}/pause",
     "method": "pauseIssue",
     "returns": "void",
     "params": [
@@ -3307,83 +3307,8 @@
     "module": "tj-promotion",
     "controller": "UserCouponController",
     "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
-    "http": "GET",
-    "path": "/user-coupons",
-    "method": "queryMyCouponPage",
-    "returns": "PageDTO<CouponVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "UserCouponQuery",
-        "name": "query"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-promotion",
-    "controller": "UserCouponController",
-    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
-    "http": "GET",
-    "path": "/user-coupons",
-    "method": "queryDiscountRules",
-    "returns": "List<String>",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "RequestParam"
-        ],
-        "type": "List<Long>",
-        "name": "userCouponIds"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-promotion",
-    "controller": "UserCouponController",
-    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
     "http": "POST",
-    "path": "/user-coupons",
-    "method": "receiveCoupon",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "couponId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-promotion",
-    "controller": "UserCouponController",
-    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
-    "http": "POST",
-    "path": "/user-coupons",
-    "method": "exchangeCoupon",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "String",
-        "name": "code"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-promotion",
-    "controller": "UserCouponController",
-    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
-    "http": "POST",
-    "path": "/user-coupons",
+    "path": "/user-coupons/available",
     "method": "findDiscountSolution",
     "returns": "List<CouponDiscountDTO>",
     "params": [
@@ -3402,7 +3327,7 @@
     "controller": "UserCouponController",
     "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
     "http": "POST",
-    "path": "/user-coupons",
+    "path": "/user-coupons/discount",
     "method": "queryDiscountDetailByOrder",
     "returns": "CouponDiscountDTO",
     "params": [
@@ -3420,8 +3345,65 @@
     "module": "tj-promotion",
     "controller": "UserCouponController",
     "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
+    "http": "GET",
+    "path": "/user-coupons/page",
+    "method": "queryMyCouponPage",
+    "returns": "PageDTO<CouponVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "UserCouponQuery",
+        "name": "query"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-promotion",
+    "controller": "UserCouponController",
+    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
     "http": "PUT",
-    "path": "/user-coupons",
+    "path": "/user-coupons/refund",
+    "method": "refundCoupon",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "RequestParam"
+        ],
+        "type": "List<Long>",
+        "name": "userCouponIds"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-promotion",
+    "controller": "UserCouponController",
+    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
+    "http": "GET",
+    "path": "/user-coupons/rules",
+    "method": "queryDiscountRules",
+    "returns": "List<String>",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "RequestParam"
+        ],
+        "type": "List<Long>",
+        "name": "userCouponIds"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-promotion",
+    "controller": "UserCouponController",
+    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
+    "http": "PUT",
+    "path": "/user-coupons/use",
     "method": "writeOffCoupon",
     "returns": "void",
     "params": [
@@ -3440,37 +3422,36 @@
     "module": "tj-promotion",
     "controller": "UserCouponController",
     "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
-    "http": "PUT",
-    "path": "/user-coupons",
-    "method": "refundCoupon",
+    "http": "POST",
+    "path": "/user-coupons/{code}/exchange",
+    "method": "exchangeCoupon",
     "returns": "void",
     "params": [
       {
         "annotations": [
-          "ApiParam",
-          "RequestParam"
+          "PathVariable"
         ],
-        "type": "List<Long>",
-        "name": "userCouponIds"
+        "type": "String",
+        "name": "code"
       }
     ],
     "auth": []
   },
   {
-    "module": "tj-remark",
-    "controller": "LikedRecordController",
-    "file": "tj-remark/src/main/java/com/tianji/remark/controller/LikedRecordController.java",
-    "http": "GET",
-    "path": "/likes",
-    "method": "isBizLiked",
-    "returns": "Set<Long>",
+    "module": "tj-promotion",
+    "controller": "UserCouponController",
+    "file": "tj-promotion/src/main/java/com/tianji/promotion/controller/UserCouponController.java",
+    "http": "POST",
+    "path": "/user-coupons/{couponId}/receive",
+    "method": "receiveCoupon",
+    "returns": "void",
     "params": [
       {
         "annotations": [
-          "RequestParam"
+          "PathVariable"
         ],
-        "type": "List<Long>",
-        "name": "bizIds"
+        "type": "Long",
+        "name": "couponId"
       }
     ],
     "auth": []
@@ -3496,37 +3477,20 @@
     "auth": []
   },
   {
-    "module": "tj-search",
-    "controller": "CourseController",
-    "file": "tj-search/src/main/java/com/tianji/search/controller/CourseController.java",
+    "module": "tj-remark",
+    "controller": "LikedRecordController",
+    "file": "tj-remark/src/main/java/com/tianji/remark/controller/LikedRecordController.java",
     "http": "GET",
-    "path": "/courses",
-    "method": "queryCoursesForPortal",
-    "returns": "PageDTO<CourseVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "CoursePageQuery",
-        "name": "query"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-search",
-    "controller": "CourseController",
-    "file": "tj-search/src/main/java/com/tianji/search/controller/CourseController.java",
-    "http": "GET",
-    "path": "/courses",
-    "method": "queryCoursesIdByName",
-    "returns": "List<Long>",
+    "path": "/likes/list",
+    "method": "isBizLiked",
+    "returns": "Set<Long>",
     "params": [
       {
         "annotations": [
           "RequestParam"
         ],
-        "type": "String",
-        "name": "keyword"
+        "type": "List<Long>",
+        "name": "bizIds"
       }
     ],
     "auth": []
@@ -3536,8 +3500,8 @@
     "controller": "CourseController",
     "file": "tj-search/src/main/java/com/tianji/search/controller/CourseController.java",
     "http": "POST",
-    "path": "/courses",
-    "method": "handleCoursesUp",
+    "path": "/courses/down",
+    "method": "handleCoursesDown",
     "returns": "void",
     "params": [
       {
@@ -3555,9 +3519,45 @@
     "module": "tj-search",
     "controller": "CourseController",
     "file": "tj-search/src/main/java/com/tianji/search/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/name",
+    "method": "queryCoursesIdByName",
+    "returns": "List<Long>",
+    "params": [
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "String",
+        "name": "keyword"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-search",
+    "controller": "CourseController",
+    "file": "tj-search/src/main/java/com/tianji/search/controller/CourseController.java",
+    "http": "GET",
+    "path": "/courses/portal",
+    "method": "queryCoursesForPortal",
+    "returns": "PageDTO<CourseVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "CoursePageQuery",
+        "name": "query"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-search",
+    "controller": "CourseController",
+    "file": "tj-search/src/main/java/com/tianji/search/controller/CourseController.java",
     "http": "POST",
-    "path": "/courses",
-    "method": "handleCoursesDown",
+    "path": "/courses/up",
+    "method": "handleCoursesUp",
     "returns": "void",
     "params": [
       {
@@ -3586,25 +3586,6 @@
     "module": "tj-search",
     "controller": "InterestsController",
     "file": "tj-search/src/main/java/com/tianji/search/controller/InterestsController.java",
-    "http": "GET",
-    "path": "/interests",
-    "method": "queryCourseByCateId",
-    "returns": "List<CourseVO>",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "cateLv2Id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-search",
-    "controller": "InterestsController",
-    "file": "tj-search/src/main/java/com/tianji/search/controller/InterestsController.java",
     "http": "POST",
     "path": "/interests",
     "method": "saveMyInterests",
@@ -3622,10 +3603,29 @@
   },
   {
     "module": "tj-search",
+    "controller": "InterestsController",
+    "file": "tj-search/src/main/java/com/tianji/search/controller/InterestsController.java",
+    "http": "GET",
+    "path": "/interests/{id}/courses",
+    "method": "queryCourseByCateId",
+    "returns": "List<CourseVO>",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "cateLv2Id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-search",
     "controller": "RecommendController",
     "file": "tj-search/src/main/java/com/tianji/search/controller/RecommendController.java",
     "http": "GET",
-    "path": "/recommend",
+    "path": "/recommend/best",
     "method": "queryBestTopN",
     "returns": "List<CourseVO>",
     "params": [],
@@ -3636,8 +3636,8 @@
     "controller": "RecommendController",
     "file": "tj-search/src/main/java/com/tianji/search/controller/RecommendController.java",
     "http": "GET",
-    "path": "/recommend",
-    "method": "queryNewTopN",
+    "path": "/recommend/free",
+    "method": "queryFreeTopN",
     "returns": "List<CourseVO>",
     "params": [],
     "auth": []
@@ -3647,30 +3647,10 @@
     "controller": "RecommendController",
     "file": "tj-search/src/main/java/com/tianji/search/controller/RecommendController.java",
     "http": "GET",
-    "path": "/recommend",
-    "method": "queryFreeTopN",
+    "path": "/recommend/new",
+    "method": "queryNewTopN",
     "returns": "List<CourseVO>",
     "params": [],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "CartController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/CartController.java",
-    "http": "DELETE",
-    "path": "/carts",
-    "method": "deleteCartById",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
     "auth": []
   },
   {
@@ -3726,29 +3706,12 @@
   },
   {
     "module": "tj-trade",
-    "controller": "OrderDetailController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderDetailController.java",
-    "http": "GET",
-    "path": "/order-details",
-    "method": "queryDetailForPage",
-    "returns": "PageDTO<OrderDetailPageVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "OrderDetailPageQuery",
-        "name": "pageQuery"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "OrderDetailController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderDetailController.java",
-    "http": "GET",
-    "path": "/order-details",
-    "method": "queryOrdersDetailProgress",
-    "returns": "OrderDetailAdminVO",
+    "controller": "CartController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/CartController.java",
+    "http": "DELETE",
+    "path": "/carts/{id}",
+    "method": "deleteCartById",
+    "returns": "void",
     "params": [
       {
         "annotations": [
@@ -3766,7 +3729,7 @@
     "controller": "OrderDetailController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderDetailController.java",
     "http": "GET",
-    "path": "/order-details",
+    "path": "/order-details/course/{id}",
     "method": "checkCourseOrderInfo",
     "returns": "Boolean",
     "params": [
@@ -3785,26 +3748,7 @@
     "controller": "OrderDetailController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderDetailController.java",
     "http": "GET",
-    "path": "/order-details",
-    "method": "countEnrollNumOfCourse",
-    "returns": "Map<Long, Integer>",
-    "params": [
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "List<Long>",
-        "name": "courseIdList"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "OrderDetailController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderDetailController.java",
-    "http": "GET",
-    "path": "/order-details",
+    "path": "/order-details/enrollCourse",
     "method": "countEnrollCourseOfStudent",
     "returns": "Map<Long, Integer>",
     "params": [
@@ -3823,7 +3767,43 @@
     "controller": "OrderDetailController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderDetailController.java",
     "http": "GET",
-    "path": "/order-details",
+    "path": "/order-details/enrollNum",
+    "method": "countEnrollNumOfCourse",
+    "returns": "Map<Long, Integer>",
+    "params": [
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "List<Long>",
+        "name": "courseIdList"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
+    "controller": "OrderDetailController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderDetailController.java",
+    "http": "GET",
+    "path": "/order-details/page",
+    "method": "queryDetailForPage",
+    "returns": "PageDTO<OrderDetailPageVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "OrderDetailPageQuery",
+        "name": "pageQuery"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
+    "controller": "OrderDetailController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderDetailController.java",
+    "http": "GET",
+    "path": "/order-details/purchaseInfo",
     "method": "getPurchaseInfoOfCourse",
     "returns": "CoursePurchaseInfoDTO",
     "params": [
@@ -3839,10 +3819,106 @@
   },
   {
     "module": "tj-trade",
+    "controller": "OrderDetailController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderDetailController.java",
+    "http": "GET",
+    "path": "/order-details/{id}",
+    "method": "queryOrdersDetailProgress",
+    "returns": "OrderDetailAdminVO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
+    "controller": "OrderController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
+    "http": "POST",
+    "path": "/orders/freeCourse/{courseId}",
+    "method": "enrolledFreeCourse",
+    "returns": "PlaceOrderResultVO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "courseId"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
+    "controller": "OrderController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
+    "http": "GET",
+    "path": "/orders/page",
+    "method": "queryMyOrderPage",
+    "returns": "PageDTO<OrderPageVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "OrderPageQuery",
+        "name": "pageQuery"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
+    "controller": "OrderController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
+    "http": "POST",
+    "path": "/orders/placeOrder",
+    "method": "placeOrder",
+    "returns": "PlaceOrderResultVO",
+    "params": [
+      {
+        "annotations": [
+          "RequestBody",
+          "Validated"
+        ],
+        "type": "PlaceOrderDTO",
+        "name": "placeOrderDTO"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
+    "controller": "OrderController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
+    "http": "GET",
+    "path": "/orders/prePlaceOrder",
+    "method": "prePlaceOrder",
+    "returns": "OrderConfirmVO",
+    "params": [
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "List<Long>",
+        "name": "courseIds"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
     "controller": "OrderController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
     "http": "DELETE",
-    "path": "/orders",
+    "path": "/orders/{id}",
     "method": "deleteOrder",
     "returns": "void",
     "params": [
@@ -3862,24 +3938,7 @@
     "controller": "OrderController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
     "http": "GET",
-    "path": "/orders",
-    "method": "queryMyOrderPage",
-    "returns": "PageDTO<OrderPageVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "OrderPageQuery",
-        "name": "pageQuery"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "OrderController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
-    "http": "GET",
-    "path": "/orders",
+    "path": "/orders/{id}",
     "method": "queryOrderById",
     "returns": "OrderVO",
     "params": [
@@ -3898,87 +3957,8 @@
     "module": "tj-trade",
     "controller": "OrderController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
-    "http": "GET",
-    "path": "/orders",
-    "method": "queryOrderStatus",
-    "returns": "PlaceOrderResultVO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "orderId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "OrderController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
-    "http": "GET",
-    "path": "/orders",
-    "method": "prePlaceOrder",
-    "returns": "OrderConfirmVO",
-    "params": [
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "List<Long>",
-        "name": "courseIds"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "OrderController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
-    "http": "POST",
-    "path": "/orders",
-    "method": "placeOrder",
-    "returns": "PlaceOrderResultVO",
-    "params": [
-      {
-        "annotations": [
-          "RequestBody",
-          "Validated"
-        ],
-        "type": "PlaceOrderDTO",
-        "name": "placeOrderDTO"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "OrderController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
-    "http": "POST",
-    "path": "/orders",
-    "method": "enrolledFreeCourse",
-    "returns": "PlaceOrderResultVO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "courseId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "OrderController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
     "http": "PUT",
-    "path": "/orders",
+    "path": "/orders/{id}/cancel",
     "method": "cancelOrder",
     "returns": "void",
     "params": [
@@ -3995,10 +3975,30 @@
   },
   {
     "module": "tj-trade",
+    "controller": "OrderController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/OrderController.java",
+    "http": "GET",
+    "path": "/orders/{id}/status",
+    "method": "queryOrderStatus",
+    "returns": "PlaceOrderResultVO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "orderId"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
     "controller": "PayController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/PayController.java",
     "http": "GET",
-    "path": "/pay",
+    "path": "/pay/channels",
     "method": "queryPayChannels",
     "returns": "List<PayChannelVO>",
     "params": [],
@@ -4009,7 +4009,7 @@
     "controller": "PayController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/PayController.java",
     "http": "POST",
-    "path": "/pay",
+    "path": "/pay/order",
     "method": "applyPayOrder",
     "returns": "String",
     "params": [
@@ -4021,74 +4021,6 @@
         "name": "payApply"
       }
     ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "RefundApplyController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
-    "http": "GET",
-    "path": "/refund-apply",
-    "method": "queryRefundApplyByPage",
-    "returns": "PageDTO<RefundApplyPageVO>",
-    "params": [
-      {
-        "annotations": [],
-        "type": "RefundApplyPageQuery",
-        "name": "pageQuery"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "RefundApplyController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
-    "http": "GET",
-    "path": "/refund-apply",
-    "method": "queryRefundDetailById",
-    "returns": "RefundApplyVO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "RefundApplyController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
-    "http": "GET",
-    "path": "/refund-apply",
-    "method": "queryRefundDetailByDetailId",
-    "returns": "RefundApplyVO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "detailId"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-trade",
-    "controller": "RefundApplyController",
-    "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
-    "http": "GET",
-    "path": "/refund-apply",
-    "method": "nextRefundApplyToApprove",
-    "returns": "RefundApplyVO",
-    "params": [],
     "auth": []
   },
   {
@@ -4116,7 +4048,7 @@
     "controller": "RefundApplyController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
     "http": "PUT",
-    "path": "/refund-apply",
+    "path": "/refund-apply/approval",
     "method": "approveRefundApply",
     "returns": "void",
     "params": [
@@ -4136,7 +4068,7 @@
     "controller": "RefundApplyController",
     "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
     "http": "PUT",
-    "path": "/refund-apply",
+    "path": "/refund-apply/cancel",
     "method": "cancelRefundApply",
     "returns": "void",
     "params": [
@@ -4152,11 +4084,79 @@
     "auth": []
   },
   {
+    "module": "tj-trade",
+    "controller": "RefundApplyController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
+    "http": "GET",
+    "path": "/refund-apply/detail/{id}",
+    "method": "queryRefundDetailByDetailId",
+    "returns": "RefundApplyVO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "detailId"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
+    "controller": "RefundApplyController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
+    "http": "GET",
+    "path": "/refund-apply/next",
+    "method": "nextRefundApplyToApprove",
+    "returns": "RefundApplyVO",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
+    "controller": "RefundApplyController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
+    "http": "GET",
+    "path": "/refund-apply/page",
+    "method": "queryRefundApplyByPage",
+    "returns": "PageDTO<RefundApplyPageVO>",
+    "params": [
+      {
+        "annotations": [],
+        "type": "RefundApplyPageQuery",
+        "name": "pageQuery"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-trade",
+    "controller": "RefundApplyController",
+    "file": "tj-trade/src/main/java/com/tianji/trade/controller/RefundApplyController.java",
+    "http": "GET",
+    "path": "/refund-apply/{id}",
+    "method": "queryRefundDetailById",
+    "returns": "RefundApplyVO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
     "module": "tj-user",
     "controller": "StaffController",
     "file": "tj-user/src/main/java/com/tianji/user/controller/StaffController.java",
     "http": "GET",
-    "path": "/staffs",
+    "path": "/staffs/page",
     "method": "queryStaffPage",
     "returns": "PageDTO<StaffVO>",
     "params": [
@@ -4173,7 +4173,7 @@
     "controller": "StudentController",
     "file": "tj-user/src/main/java/com/tianji/user/controller/StudentController.java",
     "http": "GET",
-    "path": "/students",
+    "path": "/students/page",
     "method": "queryStudentPage",
     "returns": "PageDTO<StudentPageVo>",
     "params": [
@@ -4189,9 +4189,9 @@
     "module": "tj-user",
     "controller": "StudentController",
     "file": "tj-user/src/main/java/com/tianji/user/controller/StudentController.java",
-    "http": "POST",
-    "path": "/students",
-    "method": "registerStudent",
+    "http": "PUT",
+    "path": "/students/password",
+    "method": "updateMyPassword",
     "returns": "void",
     "params": [
       {
@@ -4208,9 +4208,9 @@
     "module": "tj-user",
     "controller": "StudentController",
     "file": "tj-user/src/main/java/com/tianji/user/controller/StudentController.java",
-    "http": "PUT",
-    "path": "/students",
-    "method": "updateMyPassword",
+    "http": "POST",
+    "path": "/students/register",
+    "method": "registerStudent",
     "returns": "void",
     "params": [
       {
@@ -4228,7 +4228,7 @@
     "controller": "TeacherController",
     "file": "tj-user/src/main/java/com/tianji/user/controller/TeacherController.java",
     "http": "GET",
-    "path": "/teachers",
+    "path": "/teachers/page",
     "method": "queryTeacherPage",
     "returns": "PageDTO<TeacherPageVO>",
     "params": [
@@ -4236,103 +4236,6 @@
         "annotations": [],
         "type": "UserPageQuery",
         "name": "pageQuery"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-user",
-    "controller": "UserController",
-    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
-    "http": "GET",
-    "path": "/users",
-    "method": "queryUserById",
-    "returns": "UserDTO",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-user",
-    "controller": "UserController",
-    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
-    "http": "GET",
-    "path": "/users",
-    "method": "queryUserByIds",
-    "returns": "List<UserDTO>",
-    "params": [
-      {
-        "annotations": [
-          "ApiParam",
-          "RequestParam"
-        ],
-        "type": "List<Long>",
-        "name": "ids"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-user",
-    "controller": "UserController",
-    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
-    "http": "GET",
-    "path": "/users",
-    "method": "queryUserType",
-    "returns": "Integer",
-    "params": [
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "Long",
-        "name": "id"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-user",
-    "controller": "UserController",
-    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
-    "http": "GET",
-    "path": "/users",
-    "method": "exchangeUserIdWithPhone",
-    "returns": "Long",
-    "params": [
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "String",
-        "name": "phone"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-user",
-    "controller": "UserController",
-    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
-    "http": "GET",
-    "path": "/users",
-    "method": "checkCellPhone",
-    "returns": "Boolean",
-    "params": [
-      {
-        "annotations": [
-          "RequestParam"
-        ],
-        "type": "String",
-        "name": "cellPhone"
       }
     ],
     "auth": []
@@ -4349,52 +4252,6 @@
       {
         "annotations": [
           "Valid",
-          "RequestBody"
-        ],
-        "type": "UserDTO",
-        "name": "userDTO"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-user",
-    "controller": "UserController",
-    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
-    "http": "POST",
-    "path": "/users",
-    "method": "queryUserDetail",
-    "returns": "LoginUserDTO",
-    "params": [
-      {
-        "annotations": [
-          "Valid",
-          "RequestBody"
-        ],
-        "type": "LoginFormDTO",
-        "name": "loginDTO"
-      },
-      {
-        "annotations": [
-          "PathVariable"
-        ],
-        "type": "boolean",
-        "name": "isStaff"
-      }
-    ],
-    "auth": []
-  },
-  {
-    "module": "tj-user",
-    "controller": "UserController",
-    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
-    "http": "PUT",
-    "path": "/users",
-    "method": "updateUser",
-    "returns": "void",
-    "params": [
-      {
-        "annotations": [
           "RequestBody"
         ],
         "type": "UserDTO",
@@ -4427,8 +4284,143 @@
     "module": "tj-user",
     "controller": "UserController",
     "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
+    "http": "GET",
+    "path": "/users/checkCellphone",
+    "method": "checkCellPhone",
+    "returns": "Boolean",
+    "params": [
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "String",
+        "name": "cellPhone"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-user",
+    "controller": "UserController",
+    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
+    "http": "POST",
+    "path": "/users/detail/{isStaff}",
+    "method": "queryUserDetail",
+    "returns": "LoginUserDTO",
+    "params": [
+      {
+        "annotations": [
+          "Valid",
+          "RequestBody"
+        ],
+        "type": "LoginFormDTO",
+        "name": "loginDTO"
+      },
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "boolean",
+        "name": "isStaff"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-user",
+    "controller": "UserController",
+    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
+    "http": "GET",
+    "path": "/users/ids",
+    "method": "exchangeUserIdWithPhone",
+    "returns": "Long",
+    "params": [
+      {
+        "annotations": [
+          "RequestParam"
+        ],
+        "type": "String",
+        "name": "phone"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-user",
+    "controller": "UserController",
+    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
+    "http": "GET",
+    "path": "/users/list",
+    "method": "queryUserByIds",
+    "returns": "List<UserDTO>",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "RequestParam"
+        ],
+        "type": "List<Long>",
+        "name": "ids"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-user",
+    "controller": "UserController",
+    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
+    "http": "GET",
+    "path": "/users/me",
+    "method": "me",
+    "returns": "UserDetailVO",
+    "params": [],
+    "auth": []
+  },
+  {
+    "module": "tj-user",
+    "controller": "UserController",
+    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
+    "http": "GET",
+    "path": "/users/{id}",
+    "method": "queryUserById",
+    "returns": "UserDTO",
+    "params": [
+      {
+        "annotations": [
+          "ApiParam",
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-user",
+    "controller": "UserController",
+    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
     "http": "PUT",
-    "path": "/users",
+    "path": "/users/{id}",
+    "method": "updateUser",
+    "returns": "void",
+    "params": [
+      {
+        "annotations": [
+          "RequestBody"
+        ],
+        "type": "UserDTO",
+        "name": "userDTO"
+      }
+    ],
+    "auth": []
+  },
+  {
+    "module": "tj-user",
+    "controller": "UserController",
+    "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
+    "http": "PUT",
+    "path": "/users/{id}/password/default",
     "method": "resetPassword",
     "returns": "void",
     "params": [
@@ -4448,7 +4440,7 @@
     "controller": "UserController",
     "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
     "http": "PUT",
-    "path": "/users",
+    "path": "/users/{id}/status/{status}",
     "method": "updateUserStatus",
     "returns": "void",
     "params": [
@@ -4476,10 +4468,18 @@
     "controller": "UserController",
     "file": "tj-user/src/main/java/com/tianji/user/controller/UserController.java",
     "http": "GET",
-    "path": "/users/me",
-    "method": "me",
-    "returns": "UserDetailVO",
-    "params": [],
+    "path": "/users/{id}/type",
+    "method": "queryUserType",
+    "returns": "Integer",
+    "params": [
+      {
+        "annotations": [
+          "PathVariable"
+        ],
+        "type": "Long",
+        "name": "id"
+      }
+    ],
     "auth": []
   }
 ]

@@ -72,10 +72,20 @@ def parse_file(path):
                 i += 1
 
             # 解析路径与 method
+            # 支持四种写法：
+            #   @GetMapping("/x")         @GetMapping("x")
+            #   @GetMapping(value="/x")   @GetMapping(path="/x")
+            #   @GetMapping(value={"/x"}) @GetMapping({"/x"})
+            #   @GetMapping              （无路径，方法签名行用 @RequestMapping 的 method 属性）
             path_val = ""
-            pm = re.search(r'(?:value|path)\s*=\s*(?:\{)?\s*["\']([^"\']*)["\']', ann_rest)
+            pm = re.search(r'(?:value|path)\s*=\s*(?:["\']([^"\']*)["\']|\{\s*["\']([^"\']*)["\']\s*\})', ann_rest)
             if pm:
-                path_val = pm.group(1)
+                path_val = pm.group(1) if pm.group(1) is not None else pm.group(2)
+            else:
+                # 裸路径：@GetMapping("/xxx") 或 @GetMapping("{id}") —— 括号里直接是字符串
+                pm2 = re.match(r'\(\s*["\']([^"\']*)["\']\s*\)', ann_rest)
+                if pm2:
+                    path_val = pm2.group(1)
             http = HTTP_ANNO.get(ann_name, "ANY")
             if ann_name == "RequestMapping":
                 mm = re.search(r"method\s*=\s*(?:RequestMethod\.)?(\w+)", ann_rest)

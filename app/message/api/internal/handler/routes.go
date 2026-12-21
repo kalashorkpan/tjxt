@@ -15,6 +15,16 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				Method:  http.MethodGet,
+				Path:    "/inboxes",
+				Handler: queryUserInBoxesPageHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/inboxes",
+				Handler: sentMessageToUserHandler(serverCtx),
+			},
+			{
 				Method:  http.MethodPost,
 				Path:    "/message-templates",
 				Handler: saveMessageTemplateHandler(serverCtx),
