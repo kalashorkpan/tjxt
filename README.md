@@ -99,14 +99,16 @@ go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 make gen-api
 make gen-rpc
 
-# 3. 整理依赖 + 编译
+# 3. 整理依赖 + 编译（build-bin 产出 bin/ 供脚本启动）
 make tidy
 make build
+make build-bin
 
 # 4. 启动单个服务（示例 user）
 go run app/user/api/user.go -f app/user/api/etc/user-api.yaml
 
 # 5. 一键启动全部 API / RPC / 网关
+./scripts/start_all.sh all   # 后台启动全部 RPC + API（推荐，见 docs/使用文档.md）
 make run-rpc      # 启动全部 RPC（Etcd 注册）
 make run-api      # 启动全部 HTTP API
 make run-gateway  # 启动 Nginx 网关（10010，需 docker）
@@ -139,4 +141,4 @@ make gen-model DDL=app/user/model/user.sql DIR=app/user/model
 - [x] RabbitMQ 异步消息（报名/退课事件，MQ 主 + RPC 兜底）
 - [x] 部署编排（基础设施一键编排 + 建库脚本，见 `docs/验收报告.md`）
 
-> 6 阶段计划全部闭环，静态验收通过（空壳 0 / build / vet）。端到端联调流程见 `docs/验收报告.md`。
+> 6 阶段计划全部闭环，静态验收通过（空壳 0 / build / vet）。端到端联调流程见 `docs/验收报告.md`，完整本地启动、配置与接口调用说明见 **`docs/使用文档.md`**。
