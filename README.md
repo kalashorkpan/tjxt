@@ -87,31 +87,76 @@ Nginx 网关监听 `10010`，按前缀路由到各服务（strip 1 层前缀）�
 
 路径链路：`前端 /us/users/me → Nginx strip → user(8082) /users/me`
 
-## 快速开始
+## 快速开始（从 GitHub 克隆到跑通）
+
+**前置依赖**：Go 1.24+、Docker Desktop（含 Compose v2）、MySQL 命令行客户端 `mysql`、`openssl`；冒烟脚本另需 Python 3。需本机端口 `3306 / 6379 / 2379 / 5672 / 36789 / 8081–8093 / 20081–20092 / 10010` 空闲，详见 `docs/使用文档.md` 第一节。
 
 ```bash
-# 1. 安装工具（需 Go 1.24+）
+# 1. 克隆
+git clone https://github.com/kalashorkpan/tjxt.git tianji
+cd tianji
+
+# 2. 准备本地配置与 JWT 密钥（幂等）
+#    - app/*/api/etc/*-api.yaml 实际配置被 .gitignore 忽略，仓库只提供 .example
+#    - setup 会复制模板、把数据库密码改为 infra 默认 root/root
+#    - keys/private_key.pem 不入库，缺失时自动生成 RSA 2048 密钥对
+make setup
+
+# 3. 一键启动基础设施：MySQL / Redis / Etcd / RabbitMQ / DTM
+make up-infra
+
+# 4. 初始化数据库（⚠️ 重建 12 个库 + 导入 DDL + 种子数据；可重复执行，会清空已有数据）
+make init-db
+
+# 5. 编译 23 个服务二进制到 bin/（10 RPC + 13 API）
+make build-bin
+
+# 6. 后台启动全部服务（日志在 /tmp/log/<svc>-<api|rpc>.log）
+./scripts/start_all.sh all
+pgrep -f 'bin/.*-(rpc|api)' | wc -l     # 期望 23
+
+# 7.（可选）启动 Nginx 网关，统一入口 127.0.0.1:10010
+make run-gateway
+
+# 8.（可选）端到端冒烟，期望 17/17 通过
+python3 scripts/smoke_e2e.py
+```
+
+测试账号：`13800000001 / 123456`（注册接口 `POST /students/register` 也可现场新建），种子课程 `1001/1002`、优惠券 `3001`。
+> `scripts/*.sh` 为 bash 脚本：macOS / Linux 直接执行；Windows 请在 WSL2 或 Git Bash 中执行（Docker Desktop 需开启 WSL2 后端）。
+
+完整端口表、curl 调用链路、配置说明、冒烟断言与 FAQ 见 **`docs/使用文档.md`**。
+
+停止服务：
+
+```bash
+pkill -f 'bin/.*-(rpc|api)'
+docker compose -f deployments/nginx/docker-compose.yml down   # 若起了网关
+make down-infra                                               # 停基础设施（保留数据卷）
+```
+
+## 开发：重新生成代码与单服务运行
+
+```bash
+# 安装代码生成工具（需 Go 1.24+）
 go install github.com/zeromicro/go-zero/tools/goctl@latest
 go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 
-# 2. 生成代码（修改 .api/.proto 后重新执行）
+# 修改 .api / .proto 后重新生成（会覆盖骨架，先提交或暂存）
 make gen-api
 make gen-rpc
 
-# 3. 整理依赖 + 编译（build-bin 产出 bin/ 供脚本启动）
+# 整理依赖 / 编译检查
 make tidy
 make build
-make build-bin
 
-# 4. 启动单个服务（示例 user）
+# 启动单个服务（示例 user）
 go run app/user/api/user.go -f app/user/api/etc/user-api.yaml
 
-# 5. 一键启动全部 API / RPC / 网关
-./scripts/start_all.sh all   # 后台启动全部 RPC + API（推荐，见 docs/使用文档.md）
-make run-rpc      # 启动全部 RPC（Etcd 注册）
-make run-api      # 启动全部 HTTP API
-make run-gateway  # 启动 Nginx 网关（10010，需 docker）
+# 其他启动方式
+make run-rpc      # 前台启动全部 RPC（Etcd 注册，Ctrl+C 一并结束）
+make run-api      # 前台启动全部 HTTP API
 ```
 
 ## 生成 Model（需 DDL）

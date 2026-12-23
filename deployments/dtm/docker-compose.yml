@@ -13,9 +13,9 @@ services:
     container_name: tianji-dtm
     network_mode: host
     environment:
-      - DTM_STORE_DRIVER=bolt
-      - DTM_STORE_HOST=./dtm.bolt
-      - DTM_HTTP_PORT=36789
-      - DTM_GRPC_PORT=36790
-      - DTM_LOG_LEVEL=info
+      # 环境变量名 = 配置路径大写下划线（Store.Driver -> STORE_DRIVER）
+      - STORE_DRIVER=boltdb
+      - HTTP_PORT=36789
+      - GRPC_PORT=36790
+      - LOG_LEVEL=info
     restart: unless-stopped

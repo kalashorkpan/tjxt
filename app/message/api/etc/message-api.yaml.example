@@ -1,3 +1,10 @@
 Name: message-api
 Host: 0.0.0.0
 Port: 8085
+
+Mysql:
+  DataSource: root:password@tcp(127.0.0.1:3306)/tj_message?charset=utf8mb4&parseTime=true&loc=Local
+
+Cache:
+  - Host: 127.0.0.1:6379
+    Pass: ""

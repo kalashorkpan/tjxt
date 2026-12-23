@@ -23,4 +23,4 @@ JwtAuth:
 
 Dtm:
   Server: http://127.0.0.1:36789/api/dtmsvr
-  CallbackBaseUrl: http://127.0.0.1:8087
+  CallbackBaseUrl: http://host.docker.internal:8087

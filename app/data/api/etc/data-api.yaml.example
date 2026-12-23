@@ -1,3 +1,8 @@
 Name: data-api
 Host: 0.0.0.0
 Port: 8093
+
+Redis:
+  Addr: 127.0.0.1:6379
+  Pass: ""
+  DB: 0

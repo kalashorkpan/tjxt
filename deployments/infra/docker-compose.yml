@@ -36,13 +36,25 @@ services:
     image: quay.io/coreos/etcd:v3.5.16
     container_name: tianji-etcd
     environment:
-      ETCD_ADVERTISE_CLIENT_URLS: http://0.0.0.0:2379
+      # 单节点配置：advertise 必须是宿主机可达地址（Go 服务经 127.0.0.1:2379 访问），
+      # 不能写 0.0.0.0（否则服务发现拿到的成员地址不可用）
+      ETCD_NAME: tianji
+      ETCD_DATA_DIR: /etcd-data
       ETCD_LISTEN_CLIENT_URLS: http://0.0.0.0:2379
-      ETCD_NAME: default
+      ETCD_ADVERTISE_CLIENT_URLS: http://127.0.0.1:2379
+      ETCD_LISTEN_PEER_URLS: http://0.0.0.0:2380
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://127.0.0.1:2380
+      ETCD_INITIAL_CLUSTER: tianji=http://127.0.0.1:2380
+      ETCD_INITIAL_CLUSTER_STATE: new
     ports:
       - "2379:2379"
     volumes:
       - etcd_data:/etcd-data
+    healthcheck:
+      test: ["CMD", "etcdctl", "--endpoints=http://127.0.0.1:2379", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
 
   rabbitmq:
@@ -64,12 +76,15 @@ services:
     ports:
       - "36789:36789"
       - "36790:36790"
+    extra_hosts:
+      # DTM 在容器内回调宿主机上的 trade(8088)/pay(8087)，Linux 需显式映射
+      - "host.docker.internal:host-gateway"
     environment:
-      DTM_STORE_DRIVER: bolt
-      DTM_STORE_HOST: /app/data/dtm.bolt
-      DTM_HTTP_PORT: 36789
-      DTM_GRPC_PORT: 36790
-      DTM_LOG_LEVEL: info
+      # DTM 服务端按「配置路径大写下划线」读环境变量，如 Store.Driver -> STORE_DRIVER
+      STORE_DRIVER: boltdb
+      HTTP_PORT: 36789
+      GRPC_PORT: 36790
+      LOG_LEVEL: info
     restart: unless-stopped
 
 volumes:

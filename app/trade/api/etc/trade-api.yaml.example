@@ -49,7 +49,7 @@ Trade:
 
 Dtm:
   Server: http://127.0.0.1:36789/api/dtmsvr
-  CallbackBaseUrl: http://127.0.0.1:8088
+  CallbackBaseUrl: http://host.docker.internal:8088
 
 Asynq:
   Addr: 127.0.0.1:6379
